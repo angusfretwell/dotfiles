@@ -29,5 +29,5 @@ Serve anything the user might open in a browser through portless, and keep it ru
 
 ## Exchanging files
 
-`~/dropbox` is shared with the user's laptops, which mount it at `/Volumes/Workbox`. Save files meant for the user there and give them the `/Volumes/Workbox/...` path. When you need a file from the user, ask them to put it in `/Volumes/Workbox` and read it from `~/dropbox`.
+`~/dropbox` is shared with the user's laptops, which mount it at `/Volumes/Workbox`. Save files meant for the user there and give them both the `/Volumes/Workbox/...` path and a link: dufs serves `~/dropbox` at `https://dropbox.wbox.dev/`, so `~/dropbox/<path>` opens at `https://dropbox.wbox.dev/<path>` on any device on the tailnet. Link a folder the same way to give the user its file listing. When you need a file from the user, ask them to put it in `/Volumes/Workbox` and read it from `~/dropbox`.
 {%- endif %}
