@@ -1,6 +1,9 @@
 [tools."github:sigoden/dufs"]
 version = "latest"
 
+[tools."github:angusfretwell/dufs-ui"]
+version = "0.1.0"
+
 [bootstrap.services.dufs]
 scope = "user"
 description = "dufs file server for ~/dropbox"
