@@ -1,0 +1,10 @@
+[task_config]
+includes = ["tasks"]
+
+[bootstrap.settings.macos.defaults."com.superlogical.rex"]
+"Workspace.appearance" = "dark"
+"Workspace.appIconVisibility" = "dockOnly"
+"Workspace.sshAgentChoice" = "1password"
+"Workspace.tabStyle" = "vertical"
+"Workspace.terminalFontName" = "Google Sans Code"
+"Workspace.terminalFontPointSize" = 14.0

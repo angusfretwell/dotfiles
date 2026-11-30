@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#MISE description="Install Rex if missing"
+#MISE dir="{{ env.HOME }}"
+set -euo pipefail
+
+# TODO: Replace this task with "brew-cask:rex" in mise.laptop.toml once Rex has a public release on Homebrew.
+
+if [[ ! -d /Applications/Rex.app ]]; then
+	tmp=$(mktemp -d)
+	trap 'hdiutil detach -quiet "$tmp/mount" 2>/dev/null || true; rm -rf "$tmp"' EXIT
+	curl -fsSL -o "$tmp/rex.dmg" https://blob.superlogical.com/download/rex-app/preview/latest.dmg
+	hdiutil attach -quiet -nobrowse -readonly -mountpoint "$tmp/mount" "$tmp/rex.dmg"
+	ditto "$tmp/mount/Rex.app" /Applications/Rex.app
+fi

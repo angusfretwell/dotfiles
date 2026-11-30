@@ -1,0 +1,15 @@
+[bootstrap.apt.sources.rex]
+uris = "https://pkgs.superlogical.com/rex/apt"
+suites = "preview"
+key = "https://pkgs.superlogical.com/rex/keys/rex-archive-keyring.gpg"
+fingerprint = "E286 36AC 7190 5C6D DE40 C1ED FAA6 B80F 6413 07A7"
+
+[bootstrap.files."/etc/apt/preferences.d/rex"]
+source = "./apt-preferences"
+phase = "pre-packages"
+
+[bootstrap.packages]
+"apt:rex" = "latest"
+
+[bootstrap.services."rex.socket"]
+scope = "user"
