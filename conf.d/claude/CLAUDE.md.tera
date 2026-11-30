@@ -30,4 +30,6 @@ Serve anything the user might open in a browser through portless, and keep it ru
 ## Exchanging files
 
 `~/dropbox` is shared with the user's laptops, which mount it at `/Volumes/Workbox`. Save files meant for the user there and give them the `/Volumes/Workbox/...` path. When you need a file from the user, ask them to put it in `/Volumes/Workbox` and read it from `~/dropbox`.
+
+Group files under a top-level folder named after the repo they belong to, and put each task's files in a subfolder: `~/dropbox/<repo>/<task>/`. Name the repo folder after the main checkout's directory, never a worktree or branch, and the task folder after the ticket ID when there is one (`soc-1231`). Work outside a repo goes under `~/dropbox/misc/`.
 {%- endif %}
