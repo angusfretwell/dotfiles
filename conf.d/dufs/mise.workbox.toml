@@ -1,0 +1,14 @@
+[tools."github:sigoden/dufs"]
+version = "latest"
+
+[bootstrap.services.dufs]
+scope = "user"
+description = "dufs file server for ~/dropbox"
+command = "%h/.local/bin/start-dufs"
+requires_tools = true
+
+[dotfiles]
+"~/.local/bin/start-dufs" = "bin/start-dufs"
+
+[task_config]
+includes = ["tasks"]

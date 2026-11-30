@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec dufs "$HOME/dropbox" --bind 127.0.0.1 --port 8765 --allow-search
