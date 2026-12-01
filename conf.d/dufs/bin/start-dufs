@@ -2,5 +2,5 @@
 set -euo pipefail
 
 exec dufs "$HOME/dropbox" \
-	--bind 127.0.0.1 --port 8765 --allow-search \
+	--bind 127.0.0.1 --port 8765 --allow-search --allow-archive \
 	--assets "$(mise where github:angusfretwell/dufs-ui)"
