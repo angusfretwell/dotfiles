@@ -13,6 +13,7 @@ elif [[ "$(t3 --version)" != *-nightly.* ]]; then
 fi
 
 t3 service install
+t3 connect publish
 systemctl --user daemon-reload
 
 portless alias t3 3773 --force
