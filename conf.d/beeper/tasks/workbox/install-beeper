@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Install Beeper Server and run it at login"
+#MISE dir="{{ env.HOME }}"
+set -euo pipefail
+
+[[ -x $HOME/.beeper/bin/beeper-server ]] || beeper install server --yes
+[[ -f $HOME/.beeper/targets/server.json ]] || beeper targets add server --default --yes
+beeper targets enable server --yes
