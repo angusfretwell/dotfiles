@@ -12,3 +12,8 @@ claudeMcpServers:
       command: "~/.paper/bin/paper"
       args:
         - mcp
+  linux:
+    beeper:
+      type: http
+      url: http://127.0.0.1:23374/v0/mcp
+      headersHelper: "~/.local/bin/beeper-mcp-headers"

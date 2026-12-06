@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+jq -c '{Authorization: "Bearer \(.auth.accessToken)"}' "$HOME/.beeper/targets/server.json"
