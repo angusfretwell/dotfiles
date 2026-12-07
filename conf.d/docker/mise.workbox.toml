@@ -15,6 +15,11 @@ fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
 source = "./daemon.json"
 notify = ["docker"]
 
+[bootstrap.files."/etc/sysctl.d/60-aio.conf"]
+content = """
+fs.aio-max-nr = 1048576
+"""
+
 [bootstrap.groups.docker]
 system = true
 
