@@ -25,23 +25,21 @@ show_recents = false
 apps = [
   "/Applications/Google Chrome.app",
   "/System/Applications/Mail.app",
+  "/System/Applications/Calendar.app",
+  "/Applications/Things3.app",
+  "/Applications/Bear.app",
   "/System/Applications/Messages.app",
   "/Applications/WhatsApp.app",
   "/Applications/Signal.app",
   "/Applications/Slack.app",
-  "/Applications/Grok Bot.app",
-  "/System/Applications/Calendar.app",
-  "/Applications/Things3.app",
-  "/Applications/Bear.app",
   "/System/Applications/Music.app",
   "/Applications/Linear.app",
-  "/Applications/Claude.app",
   "/Applications/Figma.app",
+  "/Applications/Pen.app",
+  "/Applications/Claude.app",
   "/Applications/T3 Code (Nightly).app",
   "/Applications/Cursor.app",
   "/Applications/Rex.app",
-  "/Applications/TablePlus.app",
-  "/System/Applications/System Settings.app",
 ]
 
 [bootstrap.settings.macos.defaults.NSGlobalDomain]
