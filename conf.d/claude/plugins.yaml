@@ -1,9 +1,13 @@
 claudeMarketplaces:
   - anthropics/claude-plugins-official
   - max-sixty/worktrunk
+  - emilkowalski/skills
+  - remotion-dev/claude-code-plugin
 claudePlugins:
-  - worktrunk@worktrunk
   - mattpocock-skills@claude-plugins-official
+  - worktrunk@worktrunk
+  - emil@emilkowalski
+  - remotion@remotion
 claudeMcpServers:
   linux:
     beeper:

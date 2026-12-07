@@ -1,4 +1,15 @@
 skills:
+  vercel-labs/agent-browser:
+    - agent-browser
+  vercel-labs/agent-desktop:
+    - agent-desktop
+    - agent-desktop-macos
+  vercel-labs/agent-skills:
+    - web-design-guidelines
+  humanlayer/skills:
+    - show-me
+  github/gh-stack:
+    - gh-stack
   angusfretwell/skills:
     - address-review
     - attach-media
@@ -19,34 +30,3 @@ skills:
     - to-artifact
     - unblock-pr
     - work-on
-  mattpocock/skills:
-    - claude-handoff
-  vercel-labs/agent-browser:
-    - agent-browser
-  vercel-labs/agent-desktop:
-    - agent-desktop
-    - agent-desktop-macos
-  humanlayer/skills:
-    - show-me
-  github/gh-stack:
-    - gh-stack
-  emilkowalski/skills:
-    - animate
-    - animation-performance
-    - animation-vocabulary
-    - apple-design
-    - ask-emil
-    - break-ui
-    - choreograph
-    - emil-design-eng
-    - find-animation-opportunities
-    - gestures
-    - improve-animations
-    - learn-taste
-    - mobile-native
-    - pick-ui-library
-    - prototype
-    - remove-animations
-    - review-animations
-  vercel-labs/agent-skills:
-    - web-design-guidelines
