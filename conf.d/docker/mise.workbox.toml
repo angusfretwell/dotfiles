@@ -21,16 +21,16 @@ system = true
 [bootstrap.services.docker]
 on_change = "restart"
 
-[bootstrap.linux.systemd.units.docker-image-prune]
-description = "Prune unused Docker images"
+[bootstrap.linux.systemd.units.docker-prune]
+description = "Prune unused Docker images and networks"
 type = "oneshot"
-exec_start = "ionice -c3 docker image prune -af --filter until=168h"
+exec_start = "ionice -c3 sh -c 'docker image prune -af --filter until=168h; docker network prune -f --filter until=24h'"
 nice = 19
 start = false
 wanted_by = []
 
-[bootstrap.linux.systemd.units.docker-image-prune-timer]
+[bootstrap.linux.systemd.units.docker-prune-timer]
 on_calendar = "weekly"
 randomized_delay_sec = "1h"
 persistent = true
-unit = "docker-image-prune"
+unit = "docker-prune"

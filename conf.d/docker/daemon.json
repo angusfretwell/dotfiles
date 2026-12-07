@@ -1,6 +1,7 @@
 {
   "ip": "127.0.0.1",
   "log-driver": "local",
+  "default-address-pools": [{ "base": "172.16.0.0/12", "size": 24 }],
   "builder": {
     "gc": {
       "enabled": true,
