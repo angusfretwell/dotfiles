@@ -4,12 +4,6 @@
 #MISE sources=["{{ env.HOME }}/.config/mise/conf.d/gh/extensions.txt"]
 set -euo pipefail
 
-for prefix in /opt/homebrew /home/linuxbrew/.linuxbrew; do
-	if [[ -x $prefix/bin/brew ]]; then
-		eval "$("$prefix/bin/brew" shellenv)"
-	fi
-done
-
 list="$HOME/.config/mise/conf.d/gh/extensions.txt"
 
 missing=$(comm -13 \
