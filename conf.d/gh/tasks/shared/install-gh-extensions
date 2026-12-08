@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #MISE description="Install missing GitHub CLI extensions"
 #MISE dir="{{ env.HOME }}"
+#MISE sources=["{{ env.HOME }}/.config/mise/conf.d/gh/extensions.txt"]
 set -euo pipefail
 
 for prefix in /opt/homebrew /home/linuxbrew/.linuxbrew; do
@@ -9,12 +10,12 @@ for prefix in /opt/homebrew /home/linuxbrew/.linuxbrew; do
 	fi
 done
 
-extensions=(github/gh-stack)
+list="$HOME/.config/mise/conf.d/gh/extensions.txt"
 
-installed=$(gh extension list | cut -f2)
+missing=$(comm -13 \
+	<(gh extension list | cut -f2 | sort) \
+	<(sort "$list"))
 
-for extension in "${extensions[@]}"; do
-	if ! grep -qx "$extension" <<<"$installed"; then
-		gh extension install "$extension"
-	fi
+for extension in $missing; do
+	gh extension install "$extension"
 done
