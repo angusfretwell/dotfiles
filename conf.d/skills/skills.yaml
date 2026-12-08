@@ -11,7 +11,6 @@ skills:
   github/gh-stack:
     - gh-stack
   angusfretwell/skills:
-    - address-review
     - attach-media
     - browser-qa
     - commit
@@ -24,9 +23,7 @@ skills:
     - record-demo
     - review-pr
     - ship-it
-    - status-report
     - tidy
     - tldr
-    - to-artifact
     - unblock-pr
     - work-on
