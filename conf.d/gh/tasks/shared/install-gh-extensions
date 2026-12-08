@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#MISE description="Install missing GitHub CLI extensions"
+#MISE dir="{{ env.HOME }}"
+set -euo pipefail
+
+for prefix in /opt/homebrew /home/linuxbrew/.linuxbrew; do
+	if [[ -x $prefix/bin/brew ]]; then
+		eval "$("$prefix/bin/brew" shellenv)"
+	fi
+done
+
+extensions=(github/gh-stack)
+
+installed=$(gh extension list | cut -f2)
+
+for extension in "${extensions[@]}"; do
+	if ! grep -qx "$extension" <<<"$installed"; then
+		gh extension install "$extension"
+	fi
+done

@@ -3,3 +3,6 @@
 
 [dotfiles]
 "~/.config/gh/config.yml/shared" = { source = "config.yml", merge = true }
+
+[task_config]
+includes = ["tasks"]
