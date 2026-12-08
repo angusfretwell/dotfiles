@@ -6,4 +6,5 @@ set -euo pipefail
 
 rm -rf .portless/{server.pem,server-key.pem,host-certs}
 portless trust
+HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK=1 brew upgrade ca-certificates
 brew postinstall ca-certificates
