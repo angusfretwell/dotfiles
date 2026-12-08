@@ -24,6 +24,7 @@
 "brew-cask:mattermost" = "latest"
 "brew-cask:notion" = "latest"
 "brew-cask:opal-composer" = "latest"
+"brew-cask:paper-design" = "latest"
 "brew-cask:pen" = "latest"
 "brew-cask:postman" = "latest"
 "brew-cask:proxyman" = "latest"
