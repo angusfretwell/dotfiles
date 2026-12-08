@@ -5,8 +5,6 @@
 #MISE sources=["{{ env.HOME }}/.portless/ca.pem", "{{ env.HOME }}/.local/share/mise/installs/node/latest/bin/node", "{{ env.HOME }}/.local/share/mise/installs/npm-portless/latest/package.json"]
 set -euo pipefail
 
-export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
-
 nssdb="sql:$HOME/.pki/nssdb"
 mkdir -p "$HOME/.pki/nssdb"
 [[ -f "$HOME/.pki/nssdb/cert9.db" ]] || certutil -d "$nssdb" -N --empty-password

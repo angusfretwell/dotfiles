@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="Install missing GitHub CLI extensions"
+#MISE dir="{{ env.HOME }}"
+#MISE sources=["{{ env.HOME }}/.config/mise/conf.d/gh/extensions.txt"]
+set -euo pipefail
+
+list="$HOME/.config/mise/conf.d/gh/extensions.txt"
+
+missing=$(comm -13 \
+	<(gh extension list | cut -f2 | sort) \
+	<(sort "$list"))
+
+for extension in $missing; do
+	gh extension install "$extension"
+done

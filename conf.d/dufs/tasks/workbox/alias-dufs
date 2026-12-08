@@ -4,6 +4,4 @@
 #MISE depends=["workbox:setup-portless"]
 set -euo pipefail
 
-export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
-
 portless alias dropbox 8765 --force

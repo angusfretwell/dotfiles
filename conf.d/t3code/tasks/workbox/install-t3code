@@ -4,8 +4,6 @@
 #MISE depends=["workbox:setup-restic", "workbox:setup-portless"]
 set -euo pipefail
 
-export PATH="/home/linuxbrew/.linuxbrew/bin:$HOME/.local/bin:$PATH"
-
 if ! command -v t3 &>/dev/null; then
 	curl -fsSL https://t3.codes/install.sh | T3CODE_CHANNEL=nightly sh
 elif [[ "$(t3 --version)" != *-nightly.* ]]; then

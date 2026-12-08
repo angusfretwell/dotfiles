@@ -4,12 +4,6 @@
 #MISE sources=["{{ env.HOME }}/.portless/ca.pem", "{{ env.HOME }}/.portless/ca-key.pem"]
 set -euo pipefail
 
-for prefix in /opt/homebrew /home/linuxbrew/.linuxbrew; do
-	if [[ -x $prefix/bin/brew ]]; then
-		eval "$("$prefix/bin/brew" shellenv)"
-	fi
-done
-
 rm -rf .portless/{server.pem,server-key.pem,host-certs}
 portless trust
 brew postinstall ca-certificates

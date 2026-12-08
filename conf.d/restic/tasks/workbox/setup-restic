@@ -3,8 +3,6 @@
 #MISE dir="{{ env.HOME }}"
 set -euo pipefail
 
-export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
-
 set -a
 source "$HOME/.config/restic/env"
 set +a
