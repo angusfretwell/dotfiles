@@ -104,26 +104,36 @@ install_skills() {
 {%- endfor %}
 }
 
+link_skill() {
+	local dir=$1 skill=$2 target=$3
+	if [[ -d $dir/skills/$skill && ! -L $dir/skills/$skill ]]; then
+		rm -rf $dir/skills/$skill
+	fi
+	ln -sfn $target $dir/skills/$skill
+}
+
 link_skills() {
 	local dir=$1 skill
 	local state=$dir/.claudes-skills
+	local -a local_skills=($shared/skills/*(N/:t))
+	local -a linked=($managed_skills $local_skills)
 	mkdir -p $dir/skills
 
 	if [[ -f $state ]]; then
 		for skill in ${(f)"$(<$state)"}; do
-			if (( ! ${managed_skills[(Ie)$skill]} )) && [[ -L $dir/skills/$skill ]]; then
+			if (( ! ${linked[(Ie)$skill]} )) && [[ -L $dir/skills/$skill ]]; then
 				rm $dir/skills/$skill
 			fi
 		done
 	fi
 
 	for skill in $managed_skills; do
-		if [[ -d $dir/skills/$skill && ! -L $dir/skills/$skill ]]; then
-			rm -rf $dir/skills/$skill
-		fi
-		ln -sfn ../../.agents/skills/$skill $dir/skills/$skill
+		link_skill $dir $skill ../../.agents/skills/$skill
 	done
-	print -rl -- $managed_skills >$state
+	for skill in $local_skills; do
+		link_skill $dir $skill $shared/skills/$skill
+	done
+	print -rl -- $linked >$state
 }
 
 sync_accounts() {
