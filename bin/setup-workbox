@@ -67,14 +67,6 @@ print_next_steps() {
 
 		t3-pair
 
-		# sign in to services:
-
-		gh auth login
-
-		fly auth login
-
-		vercel login
-
 		claude
 		\`\`\`
 	EOF

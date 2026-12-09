@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#MISE description="Store the Fly access token that zshenv exports"
+#MISE dir="{{ env.HOME }}"
+set -euo pipefail
+
+token_file="$HOME/.config/fly/access-token"
+
+if [[ ! -s $token_file ]]; then
+	token=$(op read "op://Workbox/Fly/credential")
+	install -d -m 700 "$(dirname "$token_file")"
+	(umask 077 && printf '%s\n' "$token" >"$token_file")
+fi

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#MISE description="Log in to the Vercel CLI if needed"
+#MISE dir="{{ env.HOME }}"
+set -euo pipefail
+
+if [[ $(uname) == Darwin ]]; then
+	dir="$HOME/Library/Application Support/com.vercel.cli"
+else
+	dir="${XDG_DATA_HOME:-$HOME/.local/share}/com.vercel.cli"
+fi
+
+if ! vercel whoami &>/dev/null; then
+	token=$(op read "op://Workbox/Vercel/credential")
+	install -d "$dir"
+	(umask 077 && jq -n --arg token "$token" '{$token}' >"$dir/auth.json")
+fi

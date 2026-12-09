@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Log in to the GitHub CLI if needed"
+#MISE dir="{{ env.HOME }}"
+set -euo pipefail
+
+if ! gh auth status &>/dev/null; then
+	op read "op://Workbox/GitHub/credential" | gh auth login --with-token
+fi

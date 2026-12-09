@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #MISE description="Install missing GitHub CLI extensions"
 #MISE dir="{{ env.HOME }}"
+#MISE depends=["shared:login-gh"]
 #MISE sources=["{{ env.HOME }}/.config/mise/conf.d/gh/extensions.txt"]
 set -euo pipefail
 
