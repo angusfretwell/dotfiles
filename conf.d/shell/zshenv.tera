@@ -5,7 +5,3 @@ eval "$({{ system_brew_prefix }}/bin/brew shellenv)"
 if [[ -r $HOME/.config/op/service-account-token ]]; then
 	export OP_SERVICE_ACCOUNT_TOKEN="$(<$HOME/.config/op/service-account-token)"
 fi
-
-if [[ -r $HOME/.config/fly/access-token ]]; then
-	export FLY_ACCESS_TOKEN="$(<$HOME/.config/fly/access-token)"
-fi

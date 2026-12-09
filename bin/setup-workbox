@@ -67,6 +67,10 @@ print_next_steps() {
 
 		t3-pair
 
+		# sign in to services:
+
+		fly auth login
+
 		claude
 		\`\`\`
 	EOF
