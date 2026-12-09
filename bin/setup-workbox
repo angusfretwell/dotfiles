@@ -69,11 +69,7 @@ print_next_steps() {
 
 		# sign in to services:
 
-		gh auth login
-
 		fly auth login
-
-		vercel login
 
 		claude
 		\`\`\`
