@@ -36,7 +36,6 @@ run = '''
 "brew:yq" = "latest"
 "brew:zoxide" = "latest"
 
-"brew:awscli" = "latest"
 "brew:biome" = "latest"
 "brew:ddev/ddev/ddev" = "latest"
 "brew:flyctl" = "latest"

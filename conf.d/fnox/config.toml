@@ -5,6 +5,7 @@ if_missing = "error"
 type = "1password"
 
 [secrets]
+AWS_CONFIG = { value = "op://Workbox/AWS/config" }
 COMMIT_SIGNING_KEY = { value = "op://Workbox/Commit Signing/private key?ssh-format=openssh" }
 PORTLESS_CA_CERT = { value = "op://Workbox/Workbox CA/workbox-ca.crt" }
 PORTLESS_CA_KEY = { value = "op://Workbox/Workbox CA/workbox-ca.key" }
