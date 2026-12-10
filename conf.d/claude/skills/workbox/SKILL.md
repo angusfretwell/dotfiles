@@ -1,6 +1,6 @@
 ---
 name: workbox
-description: Serve pages and exchange files on the workbox. Use before starting anything the user might open in a browser, saving a file for the user, or asking the user for a file.
+description: Serve pages, exchange files, and sign in to AWS on the workbox. Use before starting anything the user might open in a browser, saving a file for the user, asking the user for a file, or signing in to AWS.
 ---
 
 ## Serving pages
@@ -19,3 +19,7 @@ Serve anything the user might open in a browser through portless, and keep it ru
 - A folder at `~/dropbox/<dir>`: `/Volumes/Workbox/<dir>` and `https://dropbox.wbox.dev/<dir>`, which opens its file listing.
 
 When you need a file from the user, ask them to put it in `/Volumes/Workbox` and read it from `~/dropbox`.
+
+## Signing in to AWS
+
+The browser sign-in `aws sso login` uses by default can't reach this machine. When an AWS command fails because the SSO session has expired or is missing, run `aws sso login --use-device-code --no-browser` in the background, give the user the URL and code it prints, and wait for it to exit.
