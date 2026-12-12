@@ -12,6 +12,7 @@
 
 "brew-cask:1password" = "latest"
 "brew-cask:anomalyco/tap/hex" = "latest"
+"brew-cask:beeper" = "latest"
 "brew-cask:chromedriver" = "latest"
 "brew-cask:cleanshot" = "latest"
 "brew-cask:figma" = "latest"
