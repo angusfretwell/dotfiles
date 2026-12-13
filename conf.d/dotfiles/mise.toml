@@ -1,4 +1,8 @@
 [dotfiles]
-"~/.local/bin/dot-bootstrap" = "bin/dot-bootstrap"
-"~/.local/bin/dot-update" = "bin/dot-update"
-"~/.local/bin/dot-upgrade" = "bin/dot-upgrade"
+"~/.local/bin/dot" = "bin/dot"
+"~/.local/libexec/dot/bootstrap" = "commands/bootstrap"
+"~/.local/libexec/dot/diff" = "commands/diff"
+"~/.local/libexec/dot/secrets.bash" = "commands/secrets.bash"
+"~/.local/libexec/dot/status" = "commands/status"
+"~/.local/libexec/dot/update" = "commands/update"
+"~/.local/libexec/dot/upgrade" = "commands/upgrade"

@@ -1,0 +1,6 @@
+#!/bin/zsh
+#DOT args="<name>"
+#DOT description="Add a Claude account"
+
+source ${0:h}/lib.zsh
+cmd_add "$@"

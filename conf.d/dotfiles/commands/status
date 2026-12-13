@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#DOT description="Show which parts of this machine differ from the config"
+set -euo pipefail
+
+source "$(dirname "$0")/secrets.bash"
+
+with_secrets mise bootstrap status "$@"

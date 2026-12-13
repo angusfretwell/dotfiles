@@ -1,4 +1,5 @@
 #!/bin/zsh
+#DOT description="Mount the workbox share"
 
 mount -t smbfs | grep -q "@workbox/Workbox on " && exit 0
 nc -z -G 2 workbox 445 &>/dev/null || exit 0

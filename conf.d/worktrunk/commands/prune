@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+#DOT description="Prune merged worktrees older than a week"
 set -euo pipefail
 
 status=0

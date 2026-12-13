@@ -1,4 +1,6 @@
 #!/bin/zsh
+#DOT args="[<dir>]"
+#DOT description="Print a Finder link to a workbox directory"
 
 dir=${${1:-.}:A}
 

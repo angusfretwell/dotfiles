@@ -8,8 +8,8 @@ source = "env.tera"
 mode = "template"
 permissions = "0600"
 
-[dotfiles."~/.local/bin/workbox-backup"]
-source = "bin/workbox-backup"
+[dotfiles."~/.local/libexec/dot/workbox/backup"]
+source = "commands/backup"
 
 [bootstrap.secrets]
 restic_password = "RESTIC_PASSWORD"
@@ -22,7 +22,7 @@ restic_credential = "RESTIC_CREDENTIAL"
 description = "Back up T3 Code and Claude Code history to R2"
 type = "oneshot"
 environment_file = ["%h/.config/restic/env"]
-exec_start = "ionice -c3 %h/.local/bin/workbox-backup"
+exec_start = "ionice -c3 %h/.local/libexec/dot/workbox/backup"
 nice = 19
 start = false
 wanted_by = []

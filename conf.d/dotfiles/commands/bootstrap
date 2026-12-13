@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#DOT description="Apply the dotfiles to this machine"
+set -euo pipefail
+
+source "$(dirname "$0")/secrets.bash"
+
+if [[ $(uname) == Darwin && -t 0 ]]; then
+	sudo -v
+fi
+
+with_secrets bash -c '
+	mise bootstrap --skip-dirty "$@" &&
+		exec mise bootstrap --only repos --skip-dirty "$@"
+' dot "$@"

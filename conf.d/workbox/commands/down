@@ -1,4 +1,5 @@
 #!/bin/zsh
+#DOT description="Back up the workbox before replacing it"
 
 unsaved=()
 for repo in $CODE_DIR/*/.git(N:h) $CODE_DIR/.worktrees/*/.git(N:h); do

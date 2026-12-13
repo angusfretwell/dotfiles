@@ -1,0 +1,6 @@
+#!/bin/zsh
+#DOT args="<old> <new>"
+#DOT description="Rename a Claude account"
+
+source ${0:h}/lib.zsh
+cmd_rename "$@"

@@ -1,0 +1,6 @@
+#!/bin/zsh
+#DOT args="[<name>]"
+#DOT description="Apply the managed Claude config to accounts"
+
+source ${0:h}/lib.zsh
+cmd_sync "$@"

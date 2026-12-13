@@ -1,28 +1,14 @@
 {%- set skills_data = read_yaml(path=mise_config_dir ~ "/conf.d/skills/skills.yaml") -%}
 {%- set plugin_data = read_yaml(path=mise_config_dir ~ "/conf.d/claude/plugins.yaml") -%}
 {%- set skills = skills_data.skills -%}
-#!/bin/zsh
 set -euo pipefail
 
 shared=$HOME/.config/claudes
 link=$HOME/.claude
 managed_skills=({% for repo in skills | keys | sort %}{% for skill in skills[repo] %} {{ skill }}{% endfor %}{% endfor %} )
 
-usage() {
-	cat <<-EOF
-		Usage: claudes <command>
-
-		  list                 List accounts
-		  add <name>           Add an account
-		  rename <old> <new>   Rename an account
-		  remove <name>        Remove an account
-		  default <name>       Set the default account
-		  sync [<name>]        Apply the managed config to accounts
-	EOF
-}
-
 die() {
-	print -u2 -r -- "claudes: $*"
+	print -u2 -r -- "dot: $*"
 	exit 1
 }
 
@@ -185,7 +171,7 @@ sync_account() {
 cmd_list() {
 	local default=$(default_account) name
 	if is_unnamed; then
-		print -r -- "~/.claude (unnamed: claudes add names it)"
+		print -r -- "~/.claude (unnamed: dot claude:add names it)"
 	fi
 	accounts
 	for name in $reply; do
@@ -217,7 +203,7 @@ name_existing_account() {
 }
 
 cmd_add() {
-	(( $# == 1 )) || die "usage: claudes add <name>"
+	(( $# == 1 )) || die "usage: dot claude:add <name>"
 	local name=$1 dir=$(account_dir $1)
 	validate_name $name
 	[[ ! -e $dir ]] || die "account already exists: $name"
@@ -236,7 +222,7 @@ cmd_add() {
 }
 
 cmd_rename() {
-	(( $# == 2 )) || die "usage: claudes rename <old> <new>"
+	(( $# == 2 )) || die "usage: dot claude:rename <old> <new>"
 	local old=$1 new=$2 from=$(account_dir $1) to=$(account_dir $2) default=$(default_account)
 	require_account $old
 	validate_name $new
@@ -254,7 +240,7 @@ cmd_rename() {
 }
 
 cmd_remove() {
-	(( $# == 1 )) || die "usage: claudes remove <name>"
+	(( $# == 1 )) || die "usage: dot claude:remove <name>"
 	local name=$1 dir=$(account_dir $1)
 	require_account $name
 	[[ $name != $(default_account) ]] || die "$name is the default account: set another default first"
@@ -267,15 +253,15 @@ cmd_remove() {
 }
 
 cmd_default() {
-	(( $# == 1 )) || die "usage: claudes default <name>"
+	(( $# == 1 )) || die "usage: dot claude:default <name>"
 	require_account $1
-	! is_unnamed || die "~/.claude is still a directory: run claudes add first"
+	! is_unnamed || die "~/.claude is still a directory: run dot claude:add first"
 	ln -sfn .claude-$1 $link
 	print -r -- "Default is now $1. Shells opened from now on will use it."
 }
 
 cmd_sync() {
-	(( $# <= 1 )) || die "usage: claudes sync [<name>]"
+	(( $# <= 1 )) || die "usage: dot claude:sync [<name>]"
 	local -a dirs
 	if (( $# )); then
 		require_account $1
@@ -289,12 +275,3 @@ cmd_sync() {
 	fi
 	sync_accounts $dirs
 }
-
-(( $# )) || { usage; exit 1 }
-command=$1
-shift
-case $command in
-	list | add | rename | remove | default | sync) cmd_$command "$@" ;;
-	-h | --help | help) usage ;;
-	*) usage >&2; exit 1 ;;
-esac

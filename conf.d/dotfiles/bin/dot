@@ -1,0 +1,76 @@
+#!/bin/zsh
+set -euo pipefail
+
+root=$HOME/.local/libexec/dot
+
+field() {
+	sed -n "s/^#DOT $1=\"\(.*\)\"\$/\1/p" $2
+}
+
+command_files() {
+	if [[ -n ${1:-} ]]; then
+		reply=($root/$1/*(N-*))
+	else
+		reply=($root/*(N-*) $root/*/*(N-*))
+	fi
+}
+
+command_name() {
+	print -r -- ${${1#$root/}/\//:}
+}
+
+commands() {
+	local file
+	command_files
+	for file in $reply; do
+		command_name $file
+	done
+}
+
+usage() {
+	local group=${1:-} file name args
+	local -a rows
+	command_files $group
+	for file in $reply; do
+		name=$(command_name $file)
+		args=$(field args $file)
+		rows+=("  ${name}${args:+ $args}"$'\t'"$(field description $file)")
+	done
+	print -r -- "Usage: dot ${group:-[<command>]}${group:+:<command>} [<args>]"
+	print
+	print -rl -- $rows | column -t -s $'\t'
+}
+
+die() {
+	print -u2 -r -- "dot: $*"
+	exit 1
+}
+
+(($#)) || {
+	usage
+	exit
+}
+command=$1
+shift
+
+case $command in
+help | -h | --help)
+	usage
+	exit
+	;;
+--commands)
+	commands
+	exit
+	;;
+esac
+
+[[ $command =~ '^[a-z0-9-]+(:[a-z0-9-]+)?$' ]] || die "unknown command: $command"
+target=$root/${command/://}
+
+if [[ -d $target && $command != *:* ]]; then
+	usage $command
+elif [[ -f $target && -x $target ]]; then
+	exec $target "$@"
+else
+	die "unknown command: $command (run dot help)"
+fi

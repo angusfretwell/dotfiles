@@ -2,9 +2,15 @@
 "~/.config/claudes/settings.json" = "settings.json"
 "~/.config/claudes/CLAUDE.md" = { source = "CLAUDE.md.tera", mode = "template" }
 "~/.local/bin/claude-print" = "bin/claude-print"
-"~/.local/bin/claudes" = { source = "bin/claudes.tera", mode = "template" }
 "~/.local/bin/commit" = "bin/commit"
 "~/.local/bin/help" = "bin/help"
+"~/.local/libexec/dot/claude/lib.zsh" = { source = "commands/lib.zsh.tera", mode = "template" }
+"~/.local/libexec/dot/claude/add" = "commands/add"
+"~/.local/libexec/dot/claude/default" = "commands/default"
+"~/.local/libexec/dot/claude/list" = "commands/list"
+"~/.local/libexec/dot/claude/remove" = "commands/remove"
+"~/.local/libexec/dot/claude/rename" = "commands/rename"
+"~/.local/libexec/dot/claude/sync" = "commands/sync"
 
 [task_config]
 includes = ["tasks"]

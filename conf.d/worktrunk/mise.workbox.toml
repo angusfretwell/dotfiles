@@ -3,7 +3,7 @@
 [bootstrap.linux.systemd.units.worktree-prune]
 description = "Prune merged git worktrees"
 type = "oneshot"
-exec_start = "ionice -c3 %h/.local/bin/worktree-prune"
+exec_start = "ionice -c3 %h/.local/libexec/dot/workbox/prune"
 nice = 19
 start = false
 wanted_by = []
@@ -15,4 +15,4 @@ persistent = true
 unit = "worktree-prune"
 
 [dotfiles]
-"~/.local/bin/worktree-prune" = "bin/worktree-prune"
+"~/.local/libexec/dot/workbox/prune" = "commands/prune"

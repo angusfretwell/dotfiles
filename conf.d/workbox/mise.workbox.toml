@@ -36,8 +36,8 @@ source = "user-manager-oom.conf"
 [dotfiles."~/.config/environment.d/path.conf"]
 source = "user-manager-path.conf"
 
-[dotfiles."~/.local/bin/workbox-down"]
-source = "bin/workbox-down"
+[dotfiles."~/.local/libexec/dot/workbox/down"]
+source = "commands/down"
 
 [task_config]
 includes = ["tasks"]

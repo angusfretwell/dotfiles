@@ -1,11 +1,24 @@
 #!/bin/zsh
 
-alias dot="cd ~/.dotfiles"
+dot() {
+	if (($#)); then
+		command dot "$@"
+	else
+		cd ~/.dotfiles
+	fi
+}
+_dot() {
+	compadd -- ${(f)"$(command dot --commands)"}
+}
+compdef _dot dot
+
 alias mcat="glow"
 
 {% if os() == "macos" -%}
 alias code=cursor
-alias workbox="herdr --remote workbox"
+{%- else -%}
+alias code="dot workbox:code"
+alias open="dot workbox:open"
 {%- endif %}
 
 # Modern replacements for common utils

@@ -1,0 +1,6 @@
+#!/bin/zsh
+#DOT args="<name>"
+#DOT description="Set the default Claude account"
+
+source ${0:h}/lib.zsh
+cmd_default "$@"

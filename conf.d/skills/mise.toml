@@ -1,5 +1,5 @@
 [dotfiles]
-"~/.local/bin/update-skills" = { source = "bin/update-skills.tera", mode = "template" }
+"~/.local/libexec/dot/skills/update" = { source = "commands/update.tera", mode = "template" }
 
 [task_config]
 includes = ["tasks"]

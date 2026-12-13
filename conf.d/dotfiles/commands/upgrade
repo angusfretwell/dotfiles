@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
+#DOT description="Update, upgrade packages and tools, and prune unused packages"
 set -euo pipefail
 
-"$(dirname "$0")/dot-bootstrap" --update --upgrade "$@"
+"$(dirname "$0")/bootstrap" --update --upgrade "$@"
 
 mise bootstrap packages prune
 if [[ $(uname) == Darwin ]]; then

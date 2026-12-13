@@ -1,2 +1,2 @@
 [dotfiles]
-"~/.local/bin/code" = "bin/code"
+"~/.local/libexec/dot/workbox/code" = "commands/code"

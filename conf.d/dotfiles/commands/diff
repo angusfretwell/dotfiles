@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#DOT description="Show what applying the dotfiles would change"
+set -euo pipefail
+
+source "$(dirname "$0")/secrets.bash"
+
+with_secrets mise dotfiles diff "$@"
