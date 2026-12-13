@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-#DOT description="Back up T3 Code and Claude history to R2"
 set -euo pipefail
 
 staging="$HOME/.cache/workbox-backup"

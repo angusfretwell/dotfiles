@@ -1,7 +1,7 @@
 #!/bin/zsh
-#DOT args="[<dir>]"
-#DOT description="Print a Finder link to a workbox directory"
+#USAGE arg "[dir]" help="Directory under your home; the current one when omitted"
 
+cd ${MISE_ORIGINAL_CWD:-.}
 dir=${${1:-.}:A}
 
 if [[ $dir != $HOME && $dir != $HOME/* ]]; then

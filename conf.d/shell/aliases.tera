@@ -1,17 +1,5 @@
 #!/bin/zsh
 
-dot() {
-	if (($#)); then
-		command dot "$@"
-	else
-		cd ~/.dotfiles
-	fi
-}
-_dot() {
-	compadd -- ${(f)"$(command dot --commands)"}
-}
-compdef _dot dot
-
 alias mcat="glow"
 
 {% if os() == "macos" -%}

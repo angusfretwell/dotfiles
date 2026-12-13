@@ -203,7 +203,6 @@ name_existing_account() {
 }
 
 cmd_add() {
-	(( $# == 1 )) || die "usage: dot claude:add <name>"
 	local name=$1 dir=$(account_dir $1)
 	validate_name $name
 	[[ ! -e $dir ]] || die "account already exists: $name"
@@ -222,7 +221,6 @@ cmd_add() {
 }
 
 cmd_rename() {
-	(( $# == 2 )) || die "usage: dot claude:rename <old> <new>"
 	local old=$1 new=$2 from=$(account_dir $1) to=$(account_dir $2) default=$(default_account)
 	require_account $old
 	validate_name $new
@@ -240,7 +238,6 @@ cmd_rename() {
 }
 
 cmd_remove() {
-	(( $# == 1 )) || die "usage: dot claude:remove <name>"
 	local name=$1 dir=$(account_dir $1)
 	require_account $name
 	[[ $name != $(default_account) ]] || die "$name is the default account: set another default first"
@@ -253,7 +250,6 @@ cmd_remove() {
 }
 
 cmd_default() {
-	(( $# == 1 )) || die "usage: dot claude:default <name>"
 	require_account $1
 	! is_unnamed || die "~/.claude is still a directory: run dot claude:add first"
 	ln -sfn .claude-$1 $link
@@ -261,7 +257,6 @@ cmd_default() {
 }
 
 cmd_sync() {
-	(( $# <= 1 )) || die "usage: dot claude:sync [<name>]"
 	local -a dirs
 	if (( $# )); then
 		require_account $1

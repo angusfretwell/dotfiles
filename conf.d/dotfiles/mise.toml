@@ -1,8 +1,19 @@
-[dotfiles]
-"~/.local/bin/dot" = "bin/dot"
-"~/.local/libexec/dot/bootstrap" = "commands/bootstrap"
-"~/.local/libexec/dot/diff" = "commands/diff"
-"~/.local/libexec/dot/secrets.bash" = "commands/secrets.bash"
-"~/.local/libexec/dot/status" = "commands/status"
-"~/.local/libexec/dot/update" = "commands/update"
-"~/.local/libexec/dot/upgrade" = "commands/upgrade"
+[tasks."dot:bootstrap"]
+description = "Apply the dotfiles to this machine"
+file = "commands/bootstrap"
+
+[tasks."dot:diff"]
+description = "Show what applying the dotfiles would change"
+file = "commands/diff"
+
+[tasks."dot:status"]
+description = "Show which parts of this machine differ from the config"
+file = "commands/status"
+
+[tasks."dot:update"]
+description = "Pull the dotfiles and repos, then apply"
+file = "commands/update"
+
+[tasks."dot:upgrade"]
+description = "Update, upgrade packages and tools, and prune unused packages"
+file = "commands/upgrade"

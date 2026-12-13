@@ -1,5 +1,4 @@
 #!/bin/zsh
-#DOT description="Create a T3 Code pairing link and QR code"
 
 url=$(t3 auth pairing create --base-url https://t3.wbox.dev --json "$@" | jq -er .pairUrl) || exit
 

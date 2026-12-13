@@ -1,8 +1,9 @@
 [dotfiles."~/.config/systemd/user/t3code-.scope.d/oom.conf"]
 source = "scope-oom.conf"
 
-[dotfiles."~/.local/libexec/dot/t3/pair"]
-source = "commands/pair"
+[tasks."dot:t3:pair"]
+description = "Create a T3 Code pairing link and QR code"
+file = "commands/pair"
 
 [task_config]
 includes = ["tasks"]

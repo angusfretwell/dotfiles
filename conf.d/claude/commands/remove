@@ -1,6 +1,6 @@
 #!/bin/zsh
-#DOT args="<name>"
-#DOT description="Remove a Claude account"
+#USAGE arg "<name>" help="Account to remove"
+#USAGE complete "name" run="ls -d ~/.claude-*/ | sed 's|.*/.claude-||; s|/$||'"
 
-source ${0:h}/lib.zsh
+source ~/.local/share/dot/claude.zsh
 cmd_remove "$@"

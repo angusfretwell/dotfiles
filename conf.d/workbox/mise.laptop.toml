@@ -1,2 +1,3 @@
-[dotfiles]
-"~/.local/libexec/dot/workbox/up" = "commands/up"
+[tasks."dot:workbox:up"]
+description = "Set up a new workbox"
+file = "commands/up"

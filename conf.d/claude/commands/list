@@ -1,5 +1,4 @@
 #!/bin/zsh
-#DOT description="List Claude accounts"
 
-source ${0:h}/lib.zsh
+source ~/.local/share/dot/claude.zsh
 cmd_list "$@"

@@ -4,13 +4,31 @@
 "~/.local/bin/claude-print" = "bin/claude-print"
 "~/.local/bin/commit" = "bin/commit"
 "~/.local/bin/help" = "bin/help"
-"~/.local/libexec/dot/claude/lib.zsh" = { source = "commands/lib.zsh.tera", mode = "template" }
-"~/.local/libexec/dot/claude/add" = "commands/add"
-"~/.local/libexec/dot/claude/default" = "commands/default"
-"~/.local/libexec/dot/claude/list" = "commands/list"
-"~/.local/libexec/dot/claude/remove" = "commands/remove"
-"~/.local/libexec/dot/claude/rename" = "commands/rename"
-"~/.local/libexec/dot/claude/sync" = "commands/sync"
+"~/.local/share/dot/claude.zsh" = { source = "commands/claude.zsh.tera", mode = "template" }
 
 [task_config]
 includes = ["tasks"]
+
+[tasks."dot:claude:add"]
+description = "Add a Claude account"
+file = "commands/add"
+
+[tasks."dot:claude:default"]
+description = "Set the default Claude account"
+file = "commands/default"
+
+[tasks."dot:claude:list"]
+description = "List Claude accounts"
+file = "commands/list"
+
+[tasks."dot:claude:remove"]
+description = "Remove a Claude account"
+file = "commands/remove"
+
+[tasks."dot:claude:rename"]
+description = "Rename a Claude account"
+file = "commands/rename"
+
+[tasks."dot:claude:sync"]
+description = "Apply the managed Claude config to accounts"
+file = "commands/sync"

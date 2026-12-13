@@ -1,6 +1,7 @@
 #!/bin/zsh
-#DOT args="<old> <new>"
-#DOT description="Rename a Claude account"
+#USAGE arg "<old>" help="Current account name"
+#USAGE arg "<new>" help="New account name"
+#USAGE complete "old" run="ls -d ~/.claude-*/ | sed 's|.*/.claude-||; s|/$||'"
 
-source ${0:h}/lib.zsh
+source ~/.local/share/dot/claude.zsh
 cmd_rename "$@"

@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-#DOT description="Pull the dotfiles and repos, then apply"
 set -euo pipefail
 
 exec "$(dirname "$0")/bootstrap" --update "$@"

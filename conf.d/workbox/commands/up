@@ -1,5 +1,4 @@
 #!/bin/zsh
-#DOT description="Set up a new workbox"
 
 read "ip?New workbox IP: " || exit
 read "ssh_user?SSH user [root]: " || exit

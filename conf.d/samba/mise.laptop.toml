@@ -1,10 +1,11 @@
 [bootstrap.macos.launchd.agents.workbox-mount]
-program = "~/.local/libexec/dot/workbox/mount"
+program = "~/.config/mise/conf.d/samba/commands/mount"
 run_at_load = true
 start_interval = 60
 
-[dotfiles]
-"~/.local/libexec/dot/workbox/mount" = "commands/mount"
+[tasks."dot:workbox:mount"]
+description = "Mount the workbox share"
+file = "commands/mount"
 
 [task_config]
 includes = ["tasks"]

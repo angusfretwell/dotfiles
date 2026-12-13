@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-#DOT description="Update, upgrade packages and tools, and prune unused packages"
 set -euo pipefail
 
 "$(dirname "$0")/bootstrap" --update --upgrade "$@"

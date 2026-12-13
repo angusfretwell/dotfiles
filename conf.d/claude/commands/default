@@ -1,6 +1,6 @@
 #!/bin/zsh
-#DOT args="<name>"
-#DOT description="Set the default Claude account"
+#USAGE arg "<name>" help="Account to make the default"
+#USAGE complete "name" run="ls -d ~/.claude-*/ | sed 's|.*/.claude-||; s|/$||'"
 
-source ${0:h}/lib.zsh
+source ~/.local/share/dot/claude.zsh
 cmd_default "$@"
