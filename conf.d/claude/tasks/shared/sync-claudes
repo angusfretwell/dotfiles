@@ -5,4 +5,4 @@
 #MISE sources=["{{ env.HOME }}/.local/share/dot/claude.zsh", "{{ env.HOME }}/.config/claudes/settings.json", "{{ env.HOME }}/.config/claudes/CLAUDE.md", "{{ env.HOME }}/.config/claudes/skills/*/SKILL.md"]
 set -euo pipefail
 
-"$HOME/.config/mise/conf.d/claude/commands/sync"
+mise run dot:claude:sync

@@ -28,22 +28,16 @@ dot() {
 
 _dot() {
 	local entry
-	local -i i width
-	local -a parts values descriptions display
+	local -a parts candidates
 	local line="mise -C $HOME run dot:${(j: :)words[2,CURRENT]}"
 	for entry in ${(f)"$(mise __complete_word__ --shell zsh --line $line 2>/dev/null)"}; do
 		[[ $entry == $'\001'* ]] && continue
 		parts=("${(@ps:\t:)entry}")
 		((CURRENT == 2)) && parts[1]=${parts[1]#dot:}
-		values+=("${parts[1]}")
-		descriptions+=("${parts[2]}")
-		((${#parts[1]} > width)) && width=${#parts[1]}
+		candidates+=("${parts[1]//:/\\:}${parts[2]:+:${parts[2]}}")
 	done
-	for ((i = 1; i <= ${#values}; i++)); do
-		display+=("${(r:width:)values[i]}${descriptions[i]:+  -- ${descriptions[i]}}")
-	done
-	if ((${#values})); then
-		compadd -l -d display -a values
+	if ((${#candidates})); then
+		_describe -t dot dot candidates
 	elif ((CURRENT > 2)); then
 		_files
 	fi

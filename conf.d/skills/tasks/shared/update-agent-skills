@@ -3,4 +3,4 @@
 #MISE dir="{{ env.HOME }}"
 set -euo pipefail
 
-"$HOME/.local/share/dot/skills-update"
+mise run dot:skills:update
