@@ -1,0 +1,4 @@
+#!/bin/zsh
+
+source ~/.local/share/dot/claude.zsh
+cmd_list "$@"

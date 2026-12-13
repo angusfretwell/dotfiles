@@ -1,2 +1,3 @@
-[dotfiles]
-"~/.local/bin/code" = "bin/code"
+[tasks."dot:workbox:code"]
+description = "Print a Cursor link to a workbox directory"
+file = "commands/code"

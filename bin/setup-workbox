@@ -52,7 +52,7 @@ bootstrap_as_user() {
 		if [[ ! -e $HOME/.config/mise ]]; then
 			ln -s "$repo" "$HOME/.config/mise"
 		fi
-		MISE_ENV=workbox "$repo/conf.d/dotfiles/bin/dot-bootstrap" --yes --save-env --force-dotfiles
+		MISE_ENV=workbox "$repo/conf.d/dotfiles/commands/bootstrap" --yes --save-env --force-dotfiles
 	EOF
 }
 
@@ -65,7 +65,7 @@ print_next_steps() {
 
 		ssh $new_hostname # from laptop, once $new_hostname is back up:
 
-		t3-pair
+		dot t3:pair
 
 		# sign in to services:
 

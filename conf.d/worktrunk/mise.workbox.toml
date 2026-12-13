@@ -3,7 +3,7 @@
 [bootstrap.linux.systemd.units.worktree-prune]
 description = "Prune merged git worktrees"
 type = "oneshot"
-exec_start = "ionice -c3 %h/.local/bin/worktree-prune"
+exec_start = "ionice -c3 %h/.config/mise/conf.d/worktrunk/commands/prune"
 nice = 19
 start = false
 wanted_by = []
@@ -14,5 +14,6 @@ randomized_delay_sec = "1h"
 persistent = true
 unit = "worktree-prune"
 
-[dotfiles]
-"~/.local/bin/worktree-prune" = "bin/worktree-prune"
+[tasks."dot:workbox:prune"]
+description = "Prune merged worktrees older than a week"
+file = "commands/prune"

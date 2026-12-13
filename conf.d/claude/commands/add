@@ -1,0 +1,5 @@
+#!/bin/zsh
+#USAGE arg "<name>" help="Account name: lowercase letters, digits and dashes"
+
+source ~/.local/share/dot/claude.zsh
+cmd_add "$@"

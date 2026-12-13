@@ -1,0 +1,6 @@
+#!/bin/zsh
+#USAGE arg "[name]" help="Account to sync; all accounts when omitted"
+#USAGE complete "name" run="ls -d ~/.claude-*/ | sed 's|.*/.claude-||; s|/$||'"
+
+source ~/.local/share/dot/claude.zsh
+cmd_sync "$@"

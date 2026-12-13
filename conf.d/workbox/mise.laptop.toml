@@ -1,2 +1,3 @@
-[dotfiles]
-"~/.local/bin/workbox-up" = "bin/workbox-up"
+[tasks."dot:workbox:up"]
+description = "Set up a new workbox"
+file = "commands/up"

@@ -36,8 +36,9 @@ source = "user-manager-oom.conf"
 [dotfiles."~/.config/environment.d/path.conf"]
 source = "user-manager-path.conf"
 
-[dotfiles."~/.local/bin/workbox-down"]
-source = "bin/workbox-down"
+[tasks."dot:workbox:down"]
+description = "Back up the workbox before replacing it"
+file = "commands/down"
 
 [task_config]
 includes = ["tasks"]

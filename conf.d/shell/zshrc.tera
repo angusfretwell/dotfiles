@@ -8,6 +8,7 @@ source "$(brew --prefix)/opt/antidote/share/antidote/antidote.zsh"
 antidote load
 
 source ~/.aliases
+source ~/.config/mise/conf.d/dotfiles/dot.zsh
 {%- if os() == "macos" %}
 
 source ~/.orbstack/shell/init.zsh 2>/dev/null || :

@@ -1,5 +1,9 @@
 [dotfiles]
-"~/.local/bin/update-skills" = { source = "bin/update-skills.tera", mode = "template" }
+"~/.local/share/dot/skills-update" = { source = "commands/update.tera", mode = "template" }
 
 [task_config]
 includes = ["tasks"]
+
+[tasks."dot:skills:update"]
+description = "Update installed agent skills"
+run = "~/.local/share/dot/skills-update"

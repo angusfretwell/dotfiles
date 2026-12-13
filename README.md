@@ -15,25 +15,25 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/angusfretwell/dotfiles/m
 From the laptop:
 
 ```bash
-workbox-up
+dot workbox:up
 ```
 
 Before replacing a workbox, run this on the old one:
 
 ```bash
-workbox-down
+dot workbox:down
 ```
 
 ## Update
 
 ```bash
-dot-update
+dot update
 ```
 
 To also upgrade installed packages and tools, and uninstall packages nothing declares any more:
 
 ```bash
-dot-upgrade
+dot upgrade
 ```
 
 ## License

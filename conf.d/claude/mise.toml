@@ -2,9 +2,33 @@
 "~/.config/claudes/settings.json" = "settings.json"
 "~/.config/claudes/CLAUDE.md" = { source = "CLAUDE.md.tera", mode = "template" }
 "~/.local/bin/claude-print" = "bin/claude-print"
-"~/.local/bin/claudes" = { source = "bin/claudes.tera", mode = "template" }
 "~/.local/bin/commit" = "bin/commit"
 "~/.local/bin/help" = "bin/help"
+"~/.local/share/dot/claude.zsh" = { source = "commands/claude.zsh.tera", mode = "template" }
 
 [task_config]
 includes = ["tasks"]
+
+[tasks."dot:claude:add"]
+description = "Add a Claude account"
+file = "commands/add"
+
+[tasks."dot:claude:default"]
+description = "Set the default Claude account"
+file = "commands/default"
+
+[tasks."dot:claude:list"]
+description = "List Claude accounts"
+file = "commands/list"
+
+[tasks."dot:claude:remove"]
+description = "Remove a Claude account"
+file = "commands/remove"
+
+[tasks."dot:claude:rename"]
+description = "Rename a Claude account"
+file = "commands/rename"
+
+[tasks."dot:claude:sync"]
+description = "Apply the managed Claude config to accounts"
+file = "commands/sync"
