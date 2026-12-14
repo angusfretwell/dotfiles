@@ -20,13 +20,6 @@
         "applications": ["Slack"],
         "browser_hosts": ["app.slack.com"],
         "name": "Slack",
-        "post_processing": {
-          "deadline_seconds": 30,
-          "enabled": false,
-          "model": null,
-          "prompt": "Rewrite this dictated Slack message in a casual, relaxed tone, like a quick chat with a coworker. Keep the meaning and every detail, keep it about the same length, and don't add greetings, sign-offs, emoji, or anything I didn't say. Use contractions and plain words. Reply with only the message.",
-          "variant": null
-        },
         "replacements": [],
         "transformations": ["lowercase"]
       }
