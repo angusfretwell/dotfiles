@@ -1,0 +1,70 @@
+{
+  "dictation_hotkey": { "keys": [{ "modifier": "command", "side": "right" }] },
+  "paste_last_hotkey": {
+    "keys": [
+      { "modifier": "option", "side": "any" },
+      { "modifier": "shift", "side": "any" },
+      { "code": 9, "label": "V" }
+    ]
+  },
+  "transcription": { "language": "en", "model": "parakeet_unified_en" },
+  "capture": { "enabled": false },
+  "labs": {
+    "notch_indicator": true,
+    "spoken_formatting": true,
+    "spoken_symbols": true
+  },
+  "dictation_processing": {
+    "modes": [
+      {
+        "applications": ["T3 Code (Nightly)", "T3 Code"],
+        "browser_hosts": [],
+        "name": "T3 Code",
+        "post_processing": {
+          "deadline_seconds": 30,
+          "enabled": false,
+          "model": null,
+          "prompt": "Rewrite the transcript into clear, natural text while preserving the speaker's intended meaning.",
+          "variant": null
+        },
+        "replacements": [],
+        "transformations": ["skill-references"],
+        "vocabulary": [
+          {
+            "sounds_like": [
+              "grill me with ducks",
+              "grow me with dogs",
+              "grill with ducks"
+            ],
+            "term": "grill with docs"
+          }
+        ]
+      },
+      {
+        "applications": ["Slack"],
+        "browser_hosts": ["app.slack.com"],
+        "name": "Slack",
+        "post_processing": {
+          "deadline_seconds": 30,
+          "enabled": false,
+          "model": null,
+          "prompt": "Rewrite this dictated Slack message in a casual, relaxed tone, like a quick chat with a coworker. Keep the meaning and every detail, keep it about the same length, and don't add greetings, sign-offs, emoji, or anything I didn't say. Use contractions and plain words. Reply with only the message.",
+          "variant": null
+        },
+        "replacements": [],
+        "transformations": ["lowercase"]
+      }
+    ]
+  },
+  "vocabulary": [
+    { "sounds_like": ["matched"], "term": "merged" },
+    "mise",
+    { "sounds_like": ["kookabarra", "cook a bara"], "term": "Cookaborough" },
+    { "sounds_like": ["view"], "term": "Vue" },
+    "LaunchDarkly",
+    "Kokoro",
+    "dotfiles",
+    "Youfoodz",
+    { "sounds_like": ["Aaron"], "term": "Erin" }
+  ]
+}

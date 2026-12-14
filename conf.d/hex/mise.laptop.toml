@@ -1,0 +1,6 @@
+[bootstrap.packages]
+"brew-cask:anomalyco/tap/hex" = "latest"
+
+[dotfiles]
+"~/Library/Application Support/hex/settings.json/managed" = { source = "settings.json", merge = true }
+"~/.config/hex/hex.config.ts" = "hex.config.ts"
