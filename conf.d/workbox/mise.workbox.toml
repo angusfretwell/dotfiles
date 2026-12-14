@@ -25,6 +25,18 @@ APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 """
 
+[bootstrap.files."/etc/netplan/60-wired-optional.yaml"]
+mode = "0600"
+content = """
+network:
+  version: 2
+  ethernets:
+    enp11s0:
+      optional: true
+    wired:
+      optional: true
+"""
+
 [bootstrap.files."/etc/sysctl.d/60-unprivileged-userns.conf"]
 content = """
 kernel.apparmor_restrict_unprivileged_userns = 0
