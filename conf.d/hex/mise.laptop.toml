@@ -3,4 +3,4 @@
 
 [dotfiles]
 "~/Library/Application Support/hex/settings.json/managed" = { source = "settings.json", merge = true }
-"~/.config/hex/hex.config.ts" = "hex.config.ts"
+"~/Library/Application Support/hex/settings.json/vocabulary" = { source = "vocabulary.json.tera", merge = true, template = "tera", format = "json" }
