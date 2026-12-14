@@ -17,20 +17,6 @@
   "dictation_processing": {
     "modes": [
       {
-        "applications": ["T3 Code (Nightly)", "T3 Code"],
-        "browser_hosts": [],
-        "name": "T3 Code",
-        "post_processing": {
-          "deadline_seconds": 30,
-          "enabled": false,
-          "model": null,
-          "prompt": "Rewrite the transcript into clear, natural text while preserving the speaker's intended meaning.",
-          "variant": null
-        },
-        "replacements": [],
-        "transformations": []
-      },
-      {
         "applications": ["Slack"],
         "browser_hosts": ["app.slack.com"],
         "name": "Slack",
