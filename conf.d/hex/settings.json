@@ -28,7 +28,7 @@
           "variant": null
         },
         "replacements": [],
-        "transformations": ["skill-references"],
+        "transformations": [],
         "vocabulary": [
           {
             "sounds_like": [
@@ -55,16 +55,5 @@
         "transformations": ["lowercase"]
       }
     ]
-  },
-  "vocabulary": [
-    { "sounds_like": ["matched"], "term": "merged" },
-    "mise",
-    { "sounds_like": ["kookabarra", "cook a bara"], "term": "Cookaborough" },
-    { "sounds_like": ["view"], "term": "Vue" },
-    "LaunchDarkly",
-    "Kokoro",
-    "dotfiles",
-    "Youfoodz",
-    { "sounds_like": ["Aaron"], "term": "Erin" }
-  ]
+  }
 }
