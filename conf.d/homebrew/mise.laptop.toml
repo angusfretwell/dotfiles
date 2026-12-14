@@ -9,7 +9,6 @@
 "brew-cask:font-sf-pro" = "latest"
 
 "brew-cask:1password" = "latest"
-"brew-cask:anomalyco/tap/hex" = "latest"
 "brew-cask:chromedriver" = "latest"
 "brew-cask:claude-duet" = "latest"
 "brew-cask:cleanshot" = "latest"
