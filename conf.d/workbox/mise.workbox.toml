@@ -47,6 +47,10 @@ notify = ["systemd-sysctl"]
 enabled = false
 on_change = "restart"
 
+[bootstrap.services.thermald]
+state = "stopped"
+enabled = false
+
 [dotfiles]
 "~/.config/environment.d/path.conf" = "user-manager-path.conf"
 "~/.config/systemd/user.conf.d/oom.conf" = "user-manager-oom.conf"
