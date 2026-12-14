@@ -28,17 +28,7 @@
           "variant": null
         },
         "replacements": [],
-        "transformations": [],
-        "vocabulary": [
-          {
-            "sounds_like": [
-              "grill me with ducks",
-              "grow me with dogs",
-              "grill with ducks"
-            ],
-            "term": "grill with docs"
-          }
-        ]
+        "transformations": []
       },
       {
         "applications": ["Slack"],
