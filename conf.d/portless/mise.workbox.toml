@@ -1,2 +1,5 @@
+[vars]
+domain = "wbox.dev"
+
 [env]
-PORTLESS_TLD = "wbox.dev"
+PORTLESS_TLD = "{{ vars.domain }}"

@@ -12,7 +12,7 @@ requires_tools = true
 
 [bootstrap.services.dufs-links]
 scope = "user"
-description = "dufs file server for share.wbox.dev"
+description = "dufs file server for public links"
 command = "%h/.local/bin/start-dufs-links"
 requires_tools = true
 

@@ -1,6 +1,6 @@
 #!/bin/zsh
 
-url=$(t3 auth pairing create --base-url https://t3.wbox.dev --json "$@" | jq -er .pairUrl) || exit
+url=$(t3 auth pairing create --base-url "https://t3.$PORTLESS_TLD" --json "$@" | jq -er .pairUrl) || exit
 
 qrencode -t ansiutf8 -- "$url"
 print -r -- "$url"

@@ -42,8 +42,9 @@ install_prerequisites() {
 
 bootstrap_as_user() {
 	loginctl enable-linger "$user"
-	su - "$user" -c 'export XDG_RUNTIME_DIR="/run/user/$(id -u)"; bash -s' <<-'EOF'
+	su - "$user" -c 'export XDG_RUNTIME_DIR="/run/user/$(id -u)"; bash -s -- "$@"' bash "$domain" <<-'EOF'
 		set -euo pipefail
+		domain="$1"
 		repo="$HOME/.dotfiles"
 		curl -fsSL https://mise.run | sh
 		if [[ ! -d $repo ]]; then
@@ -51,6 +52,10 @@ bootstrap_as_user() {
 		fi
 		if [[ ! -e $HOME/.config/mise ]]; then
 			ln -s "$repo" "$HOME/.config/mise"
+		fi
+		if [[ -n $domain ]]; then
+			touch "$repo/config.local.toml"
+			"$HOME/.local/bin/mise" config set --file "$repo/config.local.toml" vars.domain "$domain"
 		fi
 		MISE_ENV=workbox "$repo/conf.d/dotfiles/commands/bootstrap" --yes --save-env --force-dotfiles
 	EOF
@@ -83,6 +88,7 @@ fi
 
 read -rp "Hostname [workbox]: " new_hostname
 new_hostname="${new_hostname:-workbox}"
+read -rp "Domain [the dotfiles default]: " domain
 read -rsp "1Password service account token: " op_token
 echo
 

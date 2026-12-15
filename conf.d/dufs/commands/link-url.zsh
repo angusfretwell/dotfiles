@@ -8,7 +8,7 @@ url_encode() {
 }
 
 link_url() {
-	local url=https://share.wbox.dev/${1:h:t}
+	local url=https://share.$PORTLESS_TLD/${1:h:t}
 	[[ ${1:t} != index.html ]] && url+=/$(url_encode ${1:t})
 	[[ -d $1 ]] && url+=/
 	print -r -- $url

@@ -18,6 +18,13 @@ From the laptop:
 dot workbox:up
 ```
 
+The workbox serves everything under `vars.domain`, set in [`conf.d/portless/mise.workbox.toml`](conf.d/portless/mise.workbox.toml). Setup offers to override it, and keeps the override in `config.local.toml`, which git ignores:
+
+```toml
+[vars]
+domain = "example.com"
+```
+
 Before replacing a workbox, run this on the old one:
 
 ```bash

@@ -1,6 +1,6 @@
 [bootstrap.services.cloudflared]
 scope = "user"
-description = "Cloudflare Tunnel for public wbox.dev hostnames"
+description = "Cloudflare Tunnel for public hostnames"
 command = "%h/.local/bin/start-cloudflared"
 requires_tools = true
 
