@@ -1,6 +1,10 @@
 url_encode() {
-	setopt local_options extended_glob no_multibyte
-	print -r -- ${1//(#m)[^A-Za-z0-9._~-]/%${(l:2::0:)$( ([##16]#MATCH) )}}
+	setopt local_options no_multibyte
+	local char
+	for char in "${(@s::)1}"; do
+		[[ $char == [A-Za-z0-9._~-] ]] || printf -v char '%%%02X' "'$char"
+		print -rn -- $char
+	done
 }
 
 link_url() {
