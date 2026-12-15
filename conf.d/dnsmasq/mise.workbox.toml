@@ -3,6 +3,7 @@
 
 [bootstrap.files."/etc/dnsmasq.d/exec.conf"]
 source = "./exec.conf"
+template = true
 notify = ["dnsmasq"]
 
 [bootstrap.services.dnsmasq]

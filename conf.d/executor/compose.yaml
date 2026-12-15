@@ -11,7 +11,7 @@ services:
     environment:
       HOST: 127.0.0.1
       PORT: 14400
-      BETTER_AUTH_URL: https://exec.wbox.dev
+      BETTER_AUTH_URL: https://exec.${PORTLESS_TLD:?}
       EXECUTOR_APPS_ALLOW_PRIVATE_FETCH: "true"
       DO_NOT_TRACK: "1"
 

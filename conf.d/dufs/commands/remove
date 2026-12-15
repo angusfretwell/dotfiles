@@ -2,7 +2,7 @@
 #USAGE arg "<link>" help="Link or its ID"
 #USAGE complete "link" run="ls ~/.local/share/dufs-links"
 
-id=${${1#https://share.wbox.dev/}%%/*}
+id=${${1#https://share.*/}%%/*}
 
 if [[ ! $id =~ '^[0-9A-Za-z]{22}$' || ! -d ~/.local/share/dufs-links/$id ]]; then
 	print -u2 -r -- "no such link: $1"
