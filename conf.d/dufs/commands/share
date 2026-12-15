@@ -16,6 +16,13 @@ if [[ -n $(find $target -type l -print -quit) ]]; then
 	exit 1
 fi
 
+for link in ~/.local/share/dufs-links/*/*(N@D); do
+	if [[ ${link:A} == $target ]]; then
+		link_url $link
+		exit
+	fi
+done
+
 id=$(LC_ALL=C tr -dc '1-9A-HJ-NP-Za-km-z' </dev/urandom | head -c 22)
 name=${target:t}
 [[ -f $target && $name == *.html ]] && name=index.html

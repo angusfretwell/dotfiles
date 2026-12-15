@@ -1,6 +1,11 @@
+url_encode() {
+	setopt local_options extended_glob no_multibyte
+	print -r -- ${1//(#m)[^A-Za-z0-9._~-]/%${(l:2::0:)$( ([##16]#MATCH) )}}
+}
+
 link_url() {
 	local url=https://share.wbox.dev/${1:h:t}
-	[[ ${1:t} != index.html ]] && url+=/$(jq -rn --arg name ${1:t} '$name | @uri')
+	[[ ${1:t} != index.html ]] && url+=/$(url_encode ${1:t})
 	[[ -d $1 ]] && url+=/
 	print -r -- $url
 }
