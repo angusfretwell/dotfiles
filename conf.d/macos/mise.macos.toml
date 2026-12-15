@@ -56,6 +56,7 @@ AppleShowAllExtensions = true
 "com.apple.trackpad.scaling" = 1.5
 "com.apple.sound.beep.sound" = "/System/Library/Sounds/Tink.aiff"
 AppleInterfaceStyleSwitchesAutomatically = true
+AppleIconAppearanceTheme = "RegularAutomatic"
 WebKitDeveloperExtras = true
 WebAutomaticSpellingCorrectionEnabled = false
 NSAutomaticCapitalizationEnabled = false
