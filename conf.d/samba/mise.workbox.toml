@@ -7,7 +7,7 @@ source = "./smb.conf"
 template = true
 notify = ["smbd"]
 
-[bootstrap.directories."~/dropbox"]
+[bootstrap.directories."~/share"]
 
 [bootstrap.services.smbd]
 on_change = "restart"
