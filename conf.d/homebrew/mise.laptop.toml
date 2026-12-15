@@ -14,6 +14,7 @@
 "brew-cask:anomalyco/tap/hex" = "latest"
 "brew-cask:beeper" = "latest"
 "brew-cask:chromedriver" = "latest"
+"brew-cask:claude-duet" = "latest"
 "brew-cask:cleanshot" = "latest"
 "brew-cask:figma" = "latest"
 "brew-cask:firefox" = "latest"
