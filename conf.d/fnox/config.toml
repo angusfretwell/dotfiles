@@ -14,6 +14,7 @@ REPOS = { value = "op://Workbox/Repos/notesPlain" }
 [profiles.laptop.secrets]
 
 [profiles.workbox.secrets]
+CLOUDFLARED_TOKEN = { value = "op://Workbox/Cloudflare Tunnel/credential" }
 RESTIC_PASSWORD = { value = "op://Workbox/Restic/password" }
 RESTIC_ENDPOINT = { value = "op://Workbox/Restic/endpoint" }
 RESTIC_BUCKET = { value = "op://Workbox/Restic/bucket" }

@@ -1,0 +1,16 @@
+[bootstrap.services.cloudflared]
+scope = "user"
+description = "Cloudflare Tunnel for exec.wbox.dev"
+command = "%h/.local/bin/start-cloudflared"
+requires_tools = true
+
+[bootstrap.secrets]
+cloudflared_token = "CLOUDFLARED_TOKEN"
+
+[dotfiles]
+"~/.local/bin/start-cloudflared" = "bin/start-cloudflared"
+
+[dotfiles."~/.config/cloudflared/token"]
+source = "token.tera"
+mode = "template"
+permissions = "0600"

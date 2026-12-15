@@ -4,4 +4,4 @@
 #MISE depends=["workbox:setup-portless"]
 set -euo pipefail
 
-portless alias dropbox 8765 --force
+portless alias files 8765 --force

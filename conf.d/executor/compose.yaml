@@ -1,0 +1,19 @@
+name: executor
+
+services:
+  executor:
+    image: ghcr.io/usefulsoftwareco/executor-selfhost:2.0.0-beta.90
+    init: true
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - data:/app/data
+    environment:
+      HOST: 127.0.0.1
+      PORT: 14400
+      BETTER_AUTH_URL: https://exec.wbox.dev
+      EXECUTOR_APPS_ALLOW_PRIVATE_FETCH: "true"
+      DO_NOT_TRACK: "1"
+
+volumes:
+  data:
