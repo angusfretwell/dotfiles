@@ -13,10 +13,10 @@ Serve anything the user might open in a browser through portless, and keep it ru
 
 ## Exchanging files
 
-`~/share` is shared with the user's laptops, which mount it at `/Volumes/Workbox`, and dufs serves it at `https://dropbox.wbox.dev/` to every device on the tailnet. Save files meant for the user there and give them both the laptop path and a link:
+`~/share` is shared with the user's laptops, which mount it at `/Volumes/Workbox`, and dufs serves it at `https://files.wbox.dev/` to every device on the tailnet. Save files meant for the user there and give them both the laptop path and a link:
 
-- A file at `~/share/<dir>/<file>`: `/Volumes/Workbox/<dir>/<file>` and its preview link, `https://dropbox.wbox.dev/<dir>?preview=<file>`, which opens the file inside its folder's listing.
-- A folder at `~/share/<dir>`: `/Volumes/Workbox/<dir>` and `https://dropbox.wbox.dev/<dir>`, which opens its file listing.
+- A file at `~/share/<dir>/<file>`: `/Volumes/Workbox/<dir>/<file>` and its preview link, `https://files.wbox.dev/<dir>?preview=<file>`, which opens the file inside its folder's listing.
+- A folder at `~/share/<dir>`: `/Volumes/Workbox/<dir>` and `https://files.wbox.dev/<dir>`, which opens its file listing.
 
 When you need a file from the user, ask them to put it in `/Volumes/Workbox` and read it from `~/share`.
 

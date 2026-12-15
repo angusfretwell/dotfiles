@@ -4,4 +4,4 @@
 #MISE depends=["workbox:setup-portless"]
 set -euo pipefail
 
-portless alias monitor 8090 --force
+portless alias stats 8090 --force
