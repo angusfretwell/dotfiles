@@ -28,9 +28,9 @@ Every other link in this skill opens only on the user's own devices. When the us
 mise run -q dot:share ~/share/<path>
 ```
 
-Give the user the `https://share.wbox.dev/…` link it prints. The user's own shell has the same command as `dot share`.
+Give the user the `https://share.wbox.dev/…` link it prints.
 
-- A link is public and never expires, so create one only when the user asks for it. Share the single file they mean; a folder link exposes everything in the folder, including files added later.
+- A link is public and never expires. Share the single file the user means; a folder link exposes everything in the folder, including files added later.
 - A link serves the live file. To change what it shows, edit the file in place; moving, renaming, or deleting the file breaks the link.
 - An HTML file opens at the bare link. Embed its CSS, scripts, and images, because a file link serves nothing beside the file. For a page with separate assets, name the page `index.html` and share its folder.
 - `mise run -q dot:share:list` shows every link and the file behind it. Reuse an existing link for a file that has one.
