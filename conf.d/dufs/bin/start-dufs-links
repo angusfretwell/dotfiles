@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec dufs "$HOME/.local/share/dufs-links" \
+	--bind 127.0.0.1 --port 8766 --allow-symlink --allow-archive --render-try-index \
+	--hidden "$(printf '[0-9A-Za-z]%.0s' {1..22})" \
+	--assets "$(mise where github:angusfretwell/dufs-ui)"
