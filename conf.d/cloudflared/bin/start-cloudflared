@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec cloudflared tunnel --no-autoupdate run --token-file "$HOME/.config/cloudflared/token"

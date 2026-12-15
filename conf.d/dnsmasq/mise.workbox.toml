@@ -1,0 +1,9 @@
+[bootstrap.packages]
+"apt:dnsmasq" = "latest"
+
+[bootstrap.files."/etc/dnsmasq.d/exec.conf"]
+source = "./exec.conf"
+notify = ["dnsmasq"]
+
+[bootstrap.services.dnsmasq]
+on_change = "restart"
