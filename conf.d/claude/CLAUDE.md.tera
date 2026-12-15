@@ -21,5 +21,5 @@ Parent owns final output and cross-spawn synthesis. User instructions override.
 
 ## Workbox
 
-Load the workbox skill before serving anything the user might open in a browser, or exchanging files with them.
+Load the workbox skill before serving anything the user might open in a browser, exchanging files with them, or making a link to send to someone else.
 {%- endif %}
