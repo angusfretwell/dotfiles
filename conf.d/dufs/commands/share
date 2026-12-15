@@ -1,6 +1,7 @@
 #!/bin/zsh
 #USAGE arg "<path>" help="File or folder under ~/share"
 set -e
+source ${0:A:h}/link-url.zsh
 
 cd ${MISE_ORIGINAL_CWD:-.}
 target=${1:A}
@@ -16,7 +17,11 @@ if [[ -n $(find $target -type l -print -quit) ]]; then
 fi
 
 id=$(LC_ALL=C tr -dc '1-9A-HJ-NP-Za-km-z' </dev/urandom | head -c 22)
-mkdir -p ~/.local/share/dufs-links/$id
-ln -s $target ~/.local/share/dufs-links/$id/
+name=${target:t}
+[[ -f $target && $name == *.html ]] && name=index.html
 
-print -r -- "https://share.wbox.dev/$id/$(jq -rn --arg name ${target:t} '$name | @uri')"
+link=~/.local/share/dufs-links/$id/$name
+mkdir -p ${link:h}
+ln -s $target $link
+
+link_url $link
