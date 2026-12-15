@@ -15,7 +15,7 @@ if [[ -n $(find $target -type l -print -quit) ]]; then
 	exit 1
 fi
 
-id=$(uuidgen -r)
+id=$(LC_ALL=C tr -dc '1-9A-HJ-NP-Za-km-z' </dev/urandom | head -c 22)
 mkdir -p ~/.local/share/dufs-links/$id
 ln -s $target ~/.local/share/dufs-links/$id/
 
