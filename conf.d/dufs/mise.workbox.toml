@@ -10,8 +10,29 @@ description = "dufs file server for ~/share"
 command = "%h/.local/bin/start-dufs"
 requires_tools = true
 
+[bootstrap.services.dufs-links]
+scope = "user"
+description = "dufs file server for share.wbox.dev"
+command = "%h/.local/bin/start-dufs-links"
+requires_tools = true
+
+[bootstrap.directories."~/.local/share/dufs-links"]
+
 [dotfiles]
 "~/.local/bin/start-dufs" = "bin/start-dufs"
+"~/.local/bin/start-dufs-links" = "bin/start-dufs-links"
+
+[tasks."dot:share"]
+description = "Create a public link to a file or folder in ~/share"
+file = "commands/share"
+
+[tasks."dot:share:list"]
+description = "List public links"
+file = "commands/list"
+
+[tasks."dot:share:remove"]
+description = "Remove a public link"
+file = "commands/remove"
 
 [task_config]
 includes = ["tasks"]

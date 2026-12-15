@@ -18,6 +18,8 @@ Serve anything the user might open in a browser through portless, and keep it ru
 - A file at `~/share/<dir>/<file>`: `/Volumes/Workbox/<dir>/<file>` and its preview link, `https://files.wbox.dev/<dir>?preview=<file>`, which opens the file inside its folder's listing.
 - A folder at `~/share/<dir>`: `/Volumes/Workbox/<dir>` and `https://files.wbox.dev/<dir>`, which opens its file listing.
 
+When the user asks for a link to send to someone else, run `dot share <path>` on a file or folder in `~/share`. The `https://share.wbox.dev` link it prints is public: anyone who has it can open the file, and later versions of it, until `dot share:remove <link>`.
+
 When you need a file from the user, ask them to put it in `/Volumes/Workbox` and read it from `~/share`.
 
 ## Signing in to AWS

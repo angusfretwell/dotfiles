@@ -1,0 +1,7 @@
+#!/bin/zsh
+
+for link in ~/.local/share/dufs-links/*/*(N@D); do
+	target=$(readlink $link)
+	[[ -e $target ]] || target+=" (missing)"
+	print -r -- "https://share.wbox.dev/${link:h:t}/$(jq -rn --arg name ${link:t} '$name | @uri')"$'\t'"${target/#$HOME/~}"
+done | column -t -s $'\t'

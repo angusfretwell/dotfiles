@@ -1,0 +1,22 @@
+#!/bin/zsh
+#USAGE arg "<path>" help="File or folder under ~/share"
+set -e
+
+cd ${MISE_ORIGINAL_CWD:-.}
+target=${1:A}
+
+if [[ $target != $HOME/share/* || ! -e $target ]]; then
+	print -u2 -r -- "not a file or folder in ~/share: $1"
+	exit 1
+fi
+
+if [[ -n $(find $target -type l -print -quit) ]]; then
+	print -u2 -r -- "refusing to share a folder that contains symlinks: $1"
+	exit 1
+fi
+
+id=$(uuidgen -r)
+mkdir -p ~/.local/share/dufs-links/$id
+ln -s $target ~/.local/share/dufs-links/$id/
+
+print -r -- "https://share.wbox.dev/$id/$(jq -rn --arg name ${target:t} '$name | @uri')"
