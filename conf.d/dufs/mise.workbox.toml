@@ -2,11 +2,11 @@
 version = "latest"
 
 [tools."github:angusfretwell/dufs-ui"]
-version = "0.2.0"
+version = "0.2.1"
 
 [bootstrap.services.dufs]
 scope = "user"
-description = "dufs file server for ~/dropbox"
+description = "dufs file server for ~/share"
 command = "%h/.local/bin/start-dufs"
 requires_tools = true
 
