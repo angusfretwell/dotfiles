@@ -5,8 +5,10 @@
 vault_dir = "{{ env.HOME }}/Vault"
 
 [dotfiles]
-"~/Vault/.obsidian/appearance.json" = { source = "vault/laptop/appearance.json", mode = "copy" }
 "~/Vault/.obsidian/app.json" = { source = "vault/shared/app.json", mode = "copy" }
+"~/Vault/.obsidian/appearance.json" = { source = "vault/laptop/appearance.json", mode = "copy" }
 "~/Vault/.obsidian/community-plugins.json" = { source = "vault/laptop/community-plugins.json", mode = "copy" }
 "~/Vault/.obsidian/core-plugins.json" = { source = "vault/shared/core-plugins.json", mode = "copy" }
 "~/Vault/.obsidian/hotkeys.json" = { source = "vault/laptop/hotkeys.json", mode = "copy" }
+"~/Vault/.obsidian/plugins/obsidian-hider/data.json" = { source = "~/.config/mise/conf.d/obsidian/vault/laptop/plugins/obsidian-hider/data.json", mode = "copy" }
+"~/Vault/.obsidian/plugins/obsidian-minimal-settings/data.json" = { source = "~/.config/mise/conf.d/obsidian/vault/laptop/plugins/obsidian-minimal-settings/data.json", mode = "copy" }
