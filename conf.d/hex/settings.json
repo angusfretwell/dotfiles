@@ -1,0 +1,28 @@
+{
+  "dictation_hotkey": { "keys": [{ "modifier": "command", "side": "right" }] },
+  "paste_last_hotkey": {
+    "keys": [
+      { "modifier": "option", "side": "any" },
+      { "modifier": "shift", "side": "any" },
+      { "code": 9, "label": "V" }
+    ]
+  },
+  "transcription": { "language": "en", "model": "parakeet_unified_en" },
+  "capture": { "enabled": false },
+  "labs": {
+    "notch_indicator": true,
+    "spoken_formatting": true,
+    "spoken_symbols": true
+  },
+  "dictation_processing": {
+    "modes": [
+      {
+        "applications": ["Slack"],
+        "browser_hosts": ["app.slack.com"],
+        "name": "Slack",
+        "replacements": [],
+        "transformations": ["lowercase"]
+      }
+    ]
+  }
+}

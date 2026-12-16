@@ -1,0 +1,6 @@
+[bootstrap.packages]
+"brew-cask:anomalyco/tap/hex" = "latest"
+
+[dotfiles]
+"~/Library/Application Support/hex/settings.json/managed" = { source = "settings.json", merge = true }
+"~/Library/Application Support/hex/settings.json/vocabulary" = { source = "vocabulary.json.tera", merge = true, template = "tera", format = "json" }
