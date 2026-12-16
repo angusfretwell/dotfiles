@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+window_manager_running() {
+	on-desktop xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null | grep -q "window id"
+}
+
+until window_manager_running; do
+	sleep 1
+done
+
+exec on-desktop "$(mise where github:obsidianmd/obsidian-releases)/obsidian" --password-store=basic "$@"
