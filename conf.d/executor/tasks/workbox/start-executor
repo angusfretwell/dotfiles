@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-#MISE description="Start Executor in Docker and alias it in portless"
+#MISE description="Apply Compose changes to Executor and alias it in portless"
 #MISE dir="{{ env.HOME }}"
 #MISE depends=["workbox:setup-portless"]
 set -euo pipefail
 
-docker compose -f "$HOME/.config/mise/conf.d/executor/compose.yaml" up -d --wait
+start-executor
 portless alias exec 14400 --force

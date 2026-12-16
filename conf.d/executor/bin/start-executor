@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec sg docker -c 'docker compose -f ~/.dotfiles/conf.d/executor/compose.yaml up -d --wait'
