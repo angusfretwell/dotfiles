@@ -6,6 +6,9 @@ export SELKIES_WAYLAND=false
 export SELKIES_FILE_MANAGER_PATH="$HOME/share"
 export SELKIES_UI_TITLE=Desktop
 
+xfconf-query -c xsettings -p /Gdk/WindowScalingFactor -n -t int -s 2
+xfconf-query -c xsettings -p /Gtk/CursorThemeSize -n -t int -s 48
+
 exec "$(mise where github:selkies-project/selkies)/bin/selkies" session --host --session=xfce \
 	--port=8768 --enable-sharing=false \
 	--basic-auth-user="$USER" --basic-auth-password-file="$HOME/.config/selkies/password"
