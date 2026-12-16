@@ -1,6 +1,6 @@
 ---
 name: workbox
-description: Serve pages, exchange files, create public share links, and sign in to AWS on the workbox. Use before starting anything the user might open in a browser, saving a file for the user, asking the user for a file, making a link to send to someone else, or signing in to AWS.
+description: Serve pages, exchange files, create public share links, run GUI apps and headed browsers, and sign in to AWS on the workbox. Use before starting anything the user might open in a browser, saving a file for the user, asking the user for a file, making a link to send to someone else, opening a GUI app or a visible or signed-in browser, or signing in to AWS.
 ---
 
 ## Serving pages
@@ -35,6 +35,14 @@ Give the user the `https://share.{{ vars.domain }}/…` link it prints. Sharing 
 - An HTML file opens at the bare link. Embed its CSS, scripts, and images, because a file link serves nothing beside the file. For a page with separate assets, name the page `index.html` and share its folder.
 - `mise run -q dot:share:list` shows every link and the file behind it.
 - `mise run -q dot:share:remove <link>` revokes a link.
+
+## Using the desktop
+
+Agents share an Xfce desktop on this machine, and the user watches or takes over at `https://desk.{{ vars.domain }}`. Keep browsers headless unless the task needs a visible window, a GUI app, or a site the user has signed in to.
+
+- A GUI app, a headed browser, or `agent-desktop`: prefix the command with `on-desktop`, as in `on-desktop agent-browser --session <name> --headed open <url>`.
+- An app that must keep running after your turn: `systemd-run --user --collect on-desktop <app>`.
+- A site that needs the user's login: run `desktop-chrome`, which opens the Chrome profile that keeps logins, then drive it with `agent-browser --session <name> --cdp 9222 --pin-tab`. Open your own tab with `tab new <url>`, pass the same flags on every command, and finish with `tab close`. If the site is signed out, ask the user to sign in at the desktop link.
 
 ## Signing in to AWS
 

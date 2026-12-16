@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Alias the desktop in portless"
+#MISE dir="{{ env.HOME }}"
+#MISE depends=["workbox:setup-portless"]
+set -euo pipefail
+
+portless alias desk 8768 --force

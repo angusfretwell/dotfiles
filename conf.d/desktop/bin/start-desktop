@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export DISPLAY=:50
+export SELKIES_WAYLAND=false
+export SELKIES_FILE_MANAGER_PATH="$HOME/share"
+export SELKIES_UI_TITLE=Desktop
+
+exec "$(mise where github:selkies-project/selkies)/bin/selkies" session --host --session=xfce \
+	--port=8768 --enable-sharing=false \
+	--basic-auth-user="$USER" --basic-auth-password-file="$HOME/.config/selkies/password"
