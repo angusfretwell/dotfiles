@@ -2,7 +2,7 @@
 #MISE description="Install missing Obsidian community plugins"
 #MISE dir="{{ env.HOME }}"
 #MISE env={VAULT_DIR="{{ vars.vault_dir }}"}
-#MISE depends=["shared:login-gh"]
+#MISE depends=["shared:login-gh", "shared:install-obsidian-theme"]
 set -euo pipefail
 
 config="$VAULT_DIR/.obsidian"
