@@ -1,5 +1,5 @@
 #!/bin/zsh
-#USAGE arg "[file]" help="File under ~/vault/.obsidian to start managing, such as plugins/calendar/data.json"
+#USAGE arg "[file]" help="File under .obsidian in the vault to start managing, such as plugins/calendar/data.json"
 set -e
 
 if [[ $1 == *obsidian-local-rest-api* ]]; then
@@ -11,7 +11,7 @@ if [[ -n $1 ]]; then
 	mise dot add --yes --mode copy \
 		--path ~/.config/mise/conf.d/obsidian/mise.$MISE_ENV.toml \
 		--source ~/.config/mise/conf.d/obsidian/vault/$MISE_ENV/$1 \
-		~/vault/.obsidian/$1
+		$VAULT_DIR/.obsidian/$1
 else
 	mise dot add --yes --changed
 fi

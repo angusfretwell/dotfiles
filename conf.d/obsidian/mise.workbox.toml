@@ -9,11 +9,16 @@ requires_tools = true
 version = "1.15.1"
 asset_pattern = "obsidian-{{ version }}.tar.gz"
 
+[vars]
+vault_dir = "{{ env.HOME }}/vault"
+
 [dotfiles]
 "~/.local/bin/open-obsidian" = "bin/open-obsidian"
 "~/.local/bin/start-obsidian" = "bin/start-obsidian"
 "~/.local/share/applications/md.obsidian.Obsidian.desktop" = "md.obsidian.Obsidian.desktop"
+"~/vault/.obsidian/app.json" = { source = "vault/shared/app.json", mode = "copy" }
 "~/vault/.obsidian/community-plugins.json" = { source = "vault/workbox/community-plugins.json", mode = "copy" }
+"~/vault/.obsidian/core-plugins.json" = { source = "vault/shared/core-plugins.json", mode = "copy" }
 "~/vault/.obsidian/plugins/obsidian-local-rest-api/data.json/managed" = { source = "vault/workbox/local-rest-api.json", merge = true, permissions = "0600" }
 
 [task_config]
