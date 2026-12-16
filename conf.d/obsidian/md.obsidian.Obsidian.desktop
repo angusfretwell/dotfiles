@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Obsidian
+Exec=open-obsidian %u
+Icon=obsidian
+Categories=Office;
+MimeType=x-scheme-handler/obsidian;
+StartupWMClass=md.obsidian.Obsidian

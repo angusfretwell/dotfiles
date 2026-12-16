@@ -1,0 +1,7 @@
+[bootstrap.packages]
+"brew-cask:obsidian" = "latest"
+
+[dotfiles]
+"~/vault/.obsidian/appearance.json" = { source = "vault/laptop/appearance.json", mode = "copy" }
+"~/vault/.obsidian/community-plugins.json" = { source = "vault/laptop/community-plugins.json", mode = "copy" }
+"~/vault/.obsidian/hotkeys.json" = { source = "vault/laptop/hotkeys.json", mode = "copy" }

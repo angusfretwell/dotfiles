@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#MISE description="Install missing Obsidian community plugins"
+#MISE dir="{{ env.HOME }}"
+#MISE depends=["shared:login-gh"]
+set -euo pipefail
+
+config="$HOME/vault/.obsidian"
+registry=https://raw.githubusercontent.com/obsidianmd/obsidian-releases/HEAD/community-plugins.json
+
+ids=$(jq -r '.[]' "$config/community-plugins.json")
+missing=()
+while read -r id; do
+	[[ -f $config/plugins/$id/main.js ]] || missing+=("$id")
+done <<<"$ids"
+((${#missing[@]})) || exit 0
+
+plugins=$(curl -fsSL "$registry")
+for id in "${missing[@]}"; do
+	repo=$(jq -er --arg id "$id" '.[] | select(.id == $id).repo' <<<"$plugins")
+	gh release download --repo "$repo" --dir "$config/plugins/$id" --clobber \
+		--pattern main.js --pattern manifest.json --pattern styles.css
+done
+
+if [[ $MISE_ENV == workbox ]]; then
+	systemctl --user try-restart dev.mise.obsidian.service
+fi

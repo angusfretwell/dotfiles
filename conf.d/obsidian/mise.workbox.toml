@@ -1,0 +1,20 @@
+[bootstrap.services.obsidian]
+scope = "user"
+description = "Obsidian on the shared desktop"
+command = "%h/.local/bin/start-obsidian"
+restart = "always"
+requires_tools = true
+
+[tools."github:obsidianmd/obsidian-releases"]
+version = "1.15.1"
+asset_pattern = "obsidian-{{ version }}.tar.gz"
+
+[dotfiles]
+"~/.local/bin/open-obsidian" = "bin/open-obsidian"
+"~/.local/bin/start-obsidian" = "bin/start-obsidian"
+"~/.local/share/applications/md.obsidian.Obsidian.desktop" = "md.obsidian.Obsidian.desktop"
+"~/vault/.obsidian/community-plugins.json" = { source = "vault/workbox/community-plugins.json", mode = "copy" }
+"~/vault/.obsidian/plugins/obsidian-local-rest-api/data.json/managed" = { source = "vault/workbox/local-rest-api.json", merge = true, permissions = "0600" }
+
+[task_config]
+includes = ["tasks"]

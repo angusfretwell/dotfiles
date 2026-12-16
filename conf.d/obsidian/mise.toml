@@ -1,0 +1,10 @@
+[dotfiles]
+"~/vault/.obsidian/app.json" = { source = "vault/shared/app.json", mode = "copy" }
+"~/vault/.obsidian/core-plugins.json" = { source = "vault/shared/core-plugins.json", mode = "copy" }
+
+[tasks."dot:obsidian:save"]
+description = "Copy Obsidian settings changed in the app back to the dotfiles"
+file = "commands/save"
+
+[task_config]
+includes = ["tasks"]

@@ -1,7 +1,7 @@
 amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
 import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
 
-exclude = "**/*.tera"
+exclude = List("**/*.tera", "conf.d/obsidian/vault/**")
 
 steps {
   ["prettier"] = Builtins.prettier

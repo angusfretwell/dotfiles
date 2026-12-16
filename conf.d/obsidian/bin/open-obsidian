@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if systemctl --user --quiet is-active dev.mise.obsidian.service; then
+	exec start-obsidian "${1:-obsidian://open}"
+fi
+exec systemctl --user start dev.mise.obsidian.service
