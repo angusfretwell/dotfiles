@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+set_property() {
+	xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4"
+}
+
+set_color() {
+	xfconf-query -c "$1" -p "$2" -n -a -t double -s "$3" -t double -s "$4" -t double -s "$5" -t double -s 1
+}
+
+set_property xsettings /Gdk/WindowScalingFactor int 2
+set_property xsettings /Gtk/CursorThemeSize int 48
+set_property xsettings /Gtk/FontName string "Inter 10"
+set_property xsettings /Net/ThemeName string Orchis-Dark
+set_property xsettings /Net/IconThemeName string Papirus-Dark
+
+set_property xfwm4 /general/theme string Default
+set_property xfwm4 /general/title_font string "Inter Semi-Bold 10"
+set_property xfwm4 /general/button_layout string "O|HMC"
+set_property xfwm4 /general/workspace_count int 1
+
+backdrop=/backdrop/screen0/monitorscreen/workspace0
+set_property xfce4-desktop "$backdrop/image-style" int 0
+set_property xfce4-desktop "$backdrop/color-style" int 0
+set_color xfce4-desktop "$backdrop/rgba1" 0 0 0
+set_property xfce4-desktop /desktop-icons/style int 0
+
+xfconf-query -c xfce4-panel -p / -r -R
+set_property xfce4-panel /configver int 2
+xfconf-query -c xfce4-panel -p /panels -n -a -t int -s 1 -t int -s 2
+set_property xfce4-panel /panels/dark-mode bool true
+for panel in 1 2; do
+	set_property xfce4-panel "/panels/panel-$panel/background-style" uint 1
+	set_color xfce4-panel "/panels/panel-$panel/background-rgba" 0.11 0.11 0.13
+	set_property xfce4-panel "/panels/panel-$panel/position-locked" bool true
+done
+
+set_property xfce4-panel /panels/panel-1/position string "p=6;x=0;y=0"
+set_property xfce4-panel /panels/panel-1/length double 100
+set_property xfce4-panel /panels/panel-1/size uint 30
+set_property xfce4-panel /panels/panel-1/icon-size uint 16
+xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -n -a -t int -s 1 -t int -s 2 -t int -s 3 -t int -s 4
+set_property xfce4-panel /plugins/plugin-1 string whiskermenu
+set_property xfce4-panel /plugins/plugin-2 string separator
+set_property xfce4-panel /plugins/plugin-2/expand bool true
+set_property xfce4-panel /plugins/plugin-2/style uint 0
+set_property xfce4-panel /plugins/plugin-3 string systray
+set_property xfce4-panel /plugins/plugin-4 string clock
+set_property xfce4-panel /plugins/plugin-4/mode uint 2
+set_property xfce4-panel /plugins/plugin-4/digital-layout uint 3
+set_property xfce4-panel /plugins/plugin-4/digital-time-format string "%a %d %b  %H:%M"
+set_property xfce4-panel /plugins/plugin-4/digital-time-font string "Inter Medium 10"
+
+set_property xfce4-panel /panels/panel-2/position string "p=10;x=0;y=0"
+set_property xfce4-panel /panels/panel-2/length double 1
+set_property xfce4-panel /panels/panel-2/length-adjust bool true
+set_property xfce4-panel /panels/panel-2/size uint 52
+set_property xfce4-panel /panels/panel-2/icon-size uint 36
+xfconf-query -c xfce4-panel -p /panels/panel-2/plugin-ids -n -a -t int -s 5
+set_property xfce4-panel /plugins/plugin-5 string docklike
