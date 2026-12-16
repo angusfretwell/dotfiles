@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export DISPLAY=:50
+export XAUTHORITY="$XDG_RUNTIME_DIR/Xauthority"
+export XDG_CURRENT_DESKTOP=XFCE
+export XDG_SESSION_TYPE=x11
+
+exec "$@"

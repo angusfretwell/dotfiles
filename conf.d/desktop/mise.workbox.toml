@@ -1,0 +1,77 @@
+[bootstrap.apt.sources.google-chrome]
+uris = "https://dl.google.com/linux/chrome/deb/"
+suites = "stable"
+components = "main"
+architectures = "amd64"
+key = "https://dl.google.com/linux/linux_signing_key.pub"
+fingerprint = "EB4C 1BFD 4F04 2F6D DDCC EC91 7721 F63B D38B 4796"
+
+[bootstrap.files."/etc/default/google-chrome"]
+content = """
+repo_add_once="false"
+repo_reenable_on_distupgrade="false"
+"""
+phase = "pre-packages"
+
+[bootstrap.files."/etc/xdg/xfce4/panel/docklike.rc"]
+content = """
+[user]
+pinned=google-chrome;thunar;xfce4-terminal;
+"""
+
+[bootstrap.hooks.pre-packages]
+description = "Install Xfce without the login screen and screen locker it recommends"
+run = '''
+dpkg -s xfce4 >/dev/null 2>&1 ||
+	{ sudo apt-get update && sudo apt-get install -y --no-install-recommends xfce4; }
+'''
+
+[bootstrap.packages]
+"apt:at-spi2-core" = "latest"
+"apt:fonts-inter" = "latest"
+"apt:google-chrome-stable" = "latest"
+"apt:libva-drm2" = "latest"
+"apt:orchis-gtk-theme" = "latest"
+"apt:papirus-icon-theme" = "latest"
+"apt:xfce4" = "latest"
+"apt:xfce4-docklike-plugin" = "latest"
+"apt:xfce4-terminal" = "latest"
+"apt:xfce4-whiskermenu-plugin" = "latest"
+
+[bootstrap.secrets]
+selkies_password = "SELKIES_PASSWORD"
+
+[bootstrap.services.desktop]
+scope = "user"
+description = "Xfce desktop streamed by Selkies"
+environment = { DISPLAY = ":50", SELKIES_WAYLAND = "false", SELKIES_FILE_MANAGER_PATH = "%h/share", SELKIES_UI_TITLE = "Desktop" }
+command = "%h/.local/bin/start-desktop"
+restart = "always"
+requires_tools = true
+
+[tools."github:selkies-project/selkies"]
+version = "2.3.0"
+asset_pattern = "selkies-{{ version }}-x86_64-linux-gnu.tar.gz"
+
+[dotfiles]
+"~/.local/bin/on-desktop" = "bin/on-desktop"
+"~/.local/bin/desktop-chrome" = "bin/desktop-chrome"
+"~/.local/bin/start-desktop" = "bin/start-desktop"
+"~/.local/bin/style-desktop" = "bin/style-desktop"
+"~/.local/share/applications/google-chrome.desktop" = "google-chrome.desktop"
+
+[dotfiles."~/.local/share/applications/com.google.Chrome.desktop"]
+content = """
+[Desktop Entry]
+Type=Application
+Name=Google Chrome
+Hidden=true
+"""
+
+[dotfiles."~/.config/selkies/password"]
+source = "password.tera"
+mode = "template"
+permissions = "0600"
+
+[task_config]
+includes = ["tasks"]

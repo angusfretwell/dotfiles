@@ -20,3 +20,4 @@ RESTIC_ENDPOINT = { value = "op://Workbox/Restic/endpoint" }
 RESTIC_BUCKET = { value = "op://Workbox/Restic/bucket" }
 RESTIC_USERNAME = { value = "op://Workbox/Restic/username" }
 RESTIC_CREDENTIAL = { value = "op://Workbox/Restic/credential" }
+SELKIES_PASSWORD = { value = "op://Workbox/Selkies/password" }
