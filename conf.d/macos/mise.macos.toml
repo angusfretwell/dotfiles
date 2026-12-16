@@ -27,7 +27,7 @@ apps = [
   "/System/Applications/Mail.app",
   "/System/Applications/Calendar.app",
   "/Applications/Things3.app",
-  "/Applications/Bear.app",
+  "/Applications/Obsidian.app",
   "/System/Applications/Messages.app",
   "/Applications/WhatsApp.app",
   "/Applications/Signal.app",
