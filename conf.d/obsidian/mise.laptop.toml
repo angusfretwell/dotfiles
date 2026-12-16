@@ -1,7 +1,12 @@
 [bootstrap.packages]
 "brew-cask:obsidian" = "latest"
 
+[vars]
+vault_dir = "{{ env.HOME }}/Vault"
+
 [dotfiles]
-"~/vault/.obsidian/appearance.json" = { source = "vault/laptop/appearance.json", mode = "copy" }
-"~/vault/.obsidian/community-plugins.json" = { source = "vault/laptop/community-plugins.json", mode = "copy" }
-"~/vault/.obsidian/hotkeys.json" = { source = "vault/laptop/hotkeys.json", mode = "copy" }
+"~/Vault/.obsidian/appearance.json" = { source = "vault/laptop/appearance.json", mode = "copy" }
+"~/Vault/.obsidian/app.json" = { source = "vault/shared/app.json", mode = "copy" }
+"~/Vault/.obsidian/community-plugins.json" = { source = "vault/laptop/community-plugins.json", mode = "copy" }
+"~/Vault/.obsidian/core-plugins.json" = { source = "vault/shared/core-plugins.json", mode = "copy" }
+"~/Vault/.obsidian/hotkeys.json" = { source = "vault/laptop/hotkeys.json", mode = "copy" }

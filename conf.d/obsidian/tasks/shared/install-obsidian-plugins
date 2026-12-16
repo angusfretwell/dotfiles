@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 #MISE description="Install missing Obsidian community plugins"
 #MISE dir="{{ env.HOME }}"
+#MISE env={VAULT_DIR="{{ vars.vault_dir }}"}
 #MISE depends=["shared:login-gh"]
 set -euo pipefail
 
-config="$HOME/vault/.obsidian"
+config="$VAULT_DIR/.obsidian"
 registry=https://raw.githubusercontent.com/obsidianmd/obsidian-releases/HEAD/community-plugins.json
 
 ids=$(jq -r '.[]' "$config/community-plugins.json")
