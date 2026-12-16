@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#MISE description="Install the Obsidian theme if it is missing"
+#MISE dir="{{ env.HOME }}"
+#MISE env={VAULT_DIR="{{ vars.vault_dir }}"}
+#MISE depends=["shared:login-gh"]
+set -euo pipefail
+
+config="$VAULT_DIR/.obsidian"
+registry=https://raw.githubusercontent.com/obsidianmd/obsidian-releases/HEAD/community-css-themes.json
+
+theme=$(jq -r '.cssTheme // empty' "$config/appearance.json")
+[[ -n $theme && ! -f $config/themes/$theme/theme.css ]] || exit 0
+
+themes=$(curl -fsSL "$registry")
+repo=$(jq -er --arg name "$theme" '.[] | select(.name == $name).repo' <<<"$themes")
+gh release download --repo "$repo" --dir "$config/themes/$theme" --clobber \
+	--pattern theme.css --pattern manifest.json
