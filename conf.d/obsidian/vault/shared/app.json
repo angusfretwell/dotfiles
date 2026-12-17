@@ -5,5 +5,7 @@
   "livePreview": true,
   "showInlineTitle": true,
   "foldHeading": true,
-  "useMarkdownLinks": false
+  "useMarkdownLinks": false,
+  "defaultViewMode": "source",
+  "propertiesInDocument": "visible"
 }

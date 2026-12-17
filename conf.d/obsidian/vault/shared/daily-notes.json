@@ -1,5 +1,5 @@
 {
   "folder": "Notes",
   "format": "YYYY-MM-DD",
-  "template": "Templates/daily-note"
+  "template": "Templates/daily-note.md"
 }
