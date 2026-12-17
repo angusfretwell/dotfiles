@@ -7,5 +7,8 @@
   "foldHeading": true,
   "useMarkdownLinks": false,
   "defaultViewMode": "source",
-  "propertiesInDocument": "visible"
+  "propertiesInDocument": "visible",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "Scratch",
+  "attachmentFolderPath": "Attachments"
 }
