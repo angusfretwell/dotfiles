@@ -2,8 +2,5 @@
 version = "latest"
 allow_low_downloads = true
 
-[dotfiles]
-"~/.local/bin/beeper-mcp-headers" = "bin/beeper-mcp-headers"
-
 [task_config]
 includes = ["tasks"]

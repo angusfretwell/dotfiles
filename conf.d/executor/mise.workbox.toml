@@ -1,2 +1,15 @@
+[bootstrap.linux.systemd.units.executor]
+description = "Executor, run by Docker Compose"
+type = "oneshot"
+remain_after_exit = true
+environment = { PORTLESS_TLD = "{{ vars.domain }}" }
+exec_start = "%h/.local/bin/start-executor"
+exec_stop = "docker compose -f %h/.dotfiles/conf.d/executor/compose.yaml down"
+restart = "on-failure"
+restart_sec = "5s"
+
+[dotfiles]
+"~/.local/bin/start-executor" = "bin/start-executor"
+
 [task_config]
 includes = ["tasks"]
