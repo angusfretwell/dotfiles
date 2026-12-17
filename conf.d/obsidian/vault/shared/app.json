@@ -1,5 +1,9 @@
 {
   "strictLineBreaks": false,
   "settingsPopoutWindow": true,
-  "promptDelete": false
+  "promptDelete": false,
+  "livePreview": true,
+  "showInlineTitle": true,
+  "foldHeading": true,
+  "useMarkdownLinks": false
 }
