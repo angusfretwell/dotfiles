@@ -9,6 +9,11 @@
   "baseline-style@@bold-folders": false,
   "baseline-style@@empty-state-logo-off": false,
   "baseline-style@@file-header-visibility": "view-header-title-hover",
-  "baseline-style@@file-header-justify": "center",
-  "baseline-style@@hide-vault-switcher-off": false
+  "baseline-style@@hide-vault-switcher-off": false,
+  "baseline-style@@file-header-justify": "left",
+  "baseline-style@@anim-motion-baseline": "cubic-bezier(0.1, 0, 0.1, 1.25)",
+  "baseline-style@@anim-speed-modifier": 1,
+  "baseline-style@@hover-ribbon": false,
+  "baseline-style@@tab-top-left-style": "tab-top-left-stacked",
+  "baseline-style@@hover-sidedock": false
 }
