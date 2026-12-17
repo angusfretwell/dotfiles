@@ -1,4 +1,5 @@
 {
   "strictLineBreaks": false,
-  "settingsPopoutWindow": false
+  "settingsPopoutWindow": true,
+  "promptDelete": false
 }

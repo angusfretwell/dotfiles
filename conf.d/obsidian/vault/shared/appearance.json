@@ -1,5 +1,9 @@
 {
-  "cssTheme": "Minimal",
+  "cssTheme": "Baseline",
   "showRibbon": false,
-  "showViewHeader": true
+  "showViewHeader": true,
+  "baseFontSizeAction": false,
+  "translucency": true,
+  "accentColor": "",
+  "theme": "system"
 }
