@@ -1,10 +1,10 @@
 [tools]
 "github:selkies-project/selkies" = { version = "2.3.0", asset_pattern = "selkies-{{ version }}-x86_64-linux-gnu.tar.gz" }
 
-[tools."http:tela-icon-theme"]
-version = "2026-07-07"
-url = "https://github.com/vinceliuice/Tela-icon-theme/archive/refs/tags/{{ version }}.tar.gz"
-postinstall = '"$MISE_TOOL_INSTALL_PATH/install.sh" -d "$HOME/.local/share/icons"'
+[tools."http:raycast-wallpaper"]
+version = "1"
+url = "https://misc-assets.raycast.com/wallpapers/mono_dark_distortion_{{ version }}.heic"
+postinstall = 'magick "$MISE_TOOL_INSTALL_PATH"/*.heic -resize 3840x "$HOME/.config/selkies-desktop/wallpaper.jpg"'
 
 [bootstrap.apt.sources.google-chrome]
 uris = "https://dl.google.com/linux/chrome/deb/"
@@ -14,21 +14,12 @@ architectures = "amd64"
 key = "https://dl.google.com/linux/linux_signing_key.pub"
 fingerprint = "EB4C 1BFD 4F04 2F6D DDCC EC91 7721 F63B D38B 4796"
 
-[bootstrap.hooks.pre-packages]
-description = "Install Xfce without the login screen and screen locker it recommends"
-run = '''
-dpkg -s xfce4 >/dev/null 2>&1 ||
-	{ sudo apt-get update && sudo apt-get install -y --no-install-recommends xfce4; }
-'''
-
 [bootstrap.packages]
 "apt:at-spi2-core" = "latest"
 "apt:fonts-inter" = "latest"
 "apt:google-chrome-stable" = "latest"
 "apt:libva-drm2" = "latest"
-"apt:orchis-gtk-theme" = "latest"
-"apt:plank" = "latest"
-"apt:xfce4" = "latest"
+"apt:papirus-icon-theme" = "latest"
 "apt:xfce4-terminal" = "latest"
 
 [bootstrap.secrets]
@@ -43,29 +34,21 @@ phase = "pre-packages"
 
 [bootstrap.services.desktop]
 scope = "user"
-description = "Xfce desktop streamed by Selkies"
+description = "Selkies desktop"
 environment = { BROWSER = "desktop-chrome", DISPLAY = ":50", SELKIES_WAYLAND = "false", SELKIES_FILE_MANAGER_PATH = "%h/share", SELKIES_UI_TITLE = "Desktop" }
 command = "%h/.local/bin/start-desktop"
 restart = "always"
 requires_tools = true
 
 [dotfiles]
-"~/.config/autostart/plank.desktop" = "/usr/share/applications/plank.desktop"
+"~/.config/selkies-desktop/config" = "selkies-desktop.conf"
 "~/.config/selkies/password" = { source = "password.tera", mode = "template", permissions = "0600" }
 "~/.config/user-dirs.conf" = "user-dirs.conf"
 "~/.config/user-dirs.dirs" = "user-dirs.dirs"
 "~/.local/bin/on-desktop" = "bin/on-desktop"
 "~/.local/bin/desktop-chrome" = "bin/desktop-chrome"
 "~/.local/bin/start-desktop" = "bin/start-desktop"
-"~/.local/bin/style-desktop" = "bin/style-desktop"
 "~/.local/share/applications/google-chrome.desktop" = "google-chrome.desktop"
-"~/.local/share/backgrounds/hills.jpg" = "wallpaper.jpg"
-
-[dotfiles."~/.config/systemd/user/bamfdaemon.service.d/display.conf"]
-content = """
-[Service]
-Environment=DISPLAY=:50 XAUTHORITY=%t/Xauthority
-"""
 
 [dotfiles."~/.local/share/applications/com.google.Chrome.desktop"]
 content = """

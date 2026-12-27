@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-"$HOME/.local/bin/style-desktop"
-
-exec "$(mise where github:selkies-project/selkies)/bin/selkies" session --host --session=xfce \
+exec "$(mise where github:selkies-project/selkies)/bin/selkies" session --host --desktop \
 	--port=8768 --enable-sharing=false \
 	--basic-auth-user="$USER" --basic-auth-password-file="$HOME/.config/selkies/password"

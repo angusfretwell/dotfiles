@@ -38,7 +38,7 @@ Give the user the `https://share.{{ vars.domain }}/…` link it prints. Sharing 
 
 ## Using the desktop
 
-Agents share an Xfce desktop on this machine, and the user watches or takes over at `https://desk.{{ vars.domain }}`. Keep browsers headless unless the task needs a visible window, a GUI app, or a site the user has signed in to.
+Agents share a desktop on this machine, and the user watches or takes over at `https://desk.{{ vars.domain }}`. Keep browsers headless unless the task needs a visible window, a GUI app, or a site the user has signed in to.
 
 - A GUI app, a headed browser, or `agent-desktop`: prefix the command with `on-desktop`, as in `on-desktop agent-browser --session <name> --headed open <url>`.
 - An app that must keep running after your turn: `systemd-run --user --collect on-desktop <app>`.
