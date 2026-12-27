@@ -2,6 +2,7 @@
 
 [tools]
 bun = "latest"
+"github:ddev/ddev" = "latest"
 go = "latest"
 hk = "latest"
 node = { version = "latest", postinstall = "npx --yes corepack enable" }
