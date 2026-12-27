@@ -3,7 +3,7 @@
 
 Load the workbox skill before serving anything the user might open in a browser, exchanging files with them, making a link to send to someone else, or opening a GUI app or a visible or signed-in browser.
 
-## Wiki
+{% endif -%}
+## Notes and wiki
 
-Angus's shared agent wiki is at `~/vault/Wiki`. Read `~/vault/Wiki/AGENTS.md` before writing to it. Before your final reply in a session that changed a project, add an entry to that project's changelog as AGENTS.md describes.
-{%- endif %}
+Look up context on Angus's projects, people and past decisions in the agent wiki, through `/wiki`. When you learn something durable, drop it in the wiki's inbox, also through `/wiki`. Use `/notes` for Angus's own notes.

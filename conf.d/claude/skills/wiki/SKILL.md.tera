@@ -1,0 +1,42 @@
+---
+name: wiki
+description: The agent wiki, a shared memory of Angus's projects, people and past decisions. Use to look up context, to capture something durable you learned (a decision, a gotcha, a correction from Angus), or to ingest or lint the wiki.
+---
+
+The wiki is an Obsidian vault at `{{ vars.wiki_vault }}`. It follows Karpathy's LLM wiki pattern: agents compile sources into interlinked pages and keep them current.
+
+- `AGENTS.md`: the conventions for pages.
+- `index.md`: every page, grouped by type.
+- `log.md`: one line per operation.
+- `inbox/`: captures and sources waiting to be ingested.
+- `raw/`: ingested sources, never edited. Their images are in `raw/assets/`.
+- `pages/`: the pages, in one flat folder. `type` in the frontmatter is project, person, organisation, concept, process, decision, source or synthesis.
+
+Keep secrets (passwords, tokens, keys, codes) out of every file here. Nothing else is off limits, personal details included.
+
+## Capture
+
+When you learn something durable, write one short file, `inbox/YYYY-MM-DD-<short-title>.md`, then go back to your task and leave the pages to ingest. Ingest won't have your session, so make the file stand alone and say where the fact came from.
+
+Capture an answer worth keeping the same way, and say in your reply that you saved it.
+
+If a decision is already in a system of record (the implementation, an ADR, a PR, a Linear issue), capture it only when it is big enough to shape the project, and then briefly, with a link to the record.
+
+## Query
+
+Read `index.md`, then the pages it points to, and cite those pages in your answer.
+
+## Ingest and lint
+
+Both run on a schedule or when Angus asks. Read the steps before you start:
+
+- [`references/ingest.md`](references/ingest.md): nightly on the workbox, turn `inbox/` and changed notes into pages.
+- [`references/lint.md`](references/lint.md): weekly, check the pages for contradictions, stale claims, orphans and missing links.
+
+## Editing pages
+
+Read the wiki's `AGENTS.md` before you edit a page.
+
+- **Changed facts**: rewrite the page to the current understanding, and date any fact that can go stale.
+- **Replaced decisions**: keep them, marked as superseded.
+- **Questions for Angus**: when only Angus can settle something, ask in the thread and put a `> [!question]` callout on the page until it is settled.
