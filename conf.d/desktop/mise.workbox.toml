@@ -16,10 +16,8 @@ fingerprint = "EB4C 1BFD 4F04 2F6D DDCC EC91 7721 F63B D38B 4796"
 
 [bootstrap.packages]
 "apt:at-spi2-core" = "latest"
-"apt:fonts-inter" = "latest"
 "apt:google-chrome-stable" = "latest"
 "apt:libva-drm2" = "latest"
-"apt:papirus-icon-theme" = "latest"
 "apt:xfce4-terminal" = "latest"
 
 [bootstrap.secrets]
