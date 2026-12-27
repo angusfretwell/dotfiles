@@ -1,18 +1,36 @@
+[vars]
+notes_vault = "{{ env.HOME }}/vaults/notes"
+wiki_vault = "{{ env.HOME }}/vaults/wiki"
+
 [tools]
 "npm:@bitbonsai/mcpvault" = "latest"
 "npm:obsidian-headless" = { version = "latest", allow_builds = ["better-sqlite3"] }
 "npm:supergateway" = "latest"
 
-[bootstrap.services.obsidian]
+[bootstrap.services.notes-sync]
 scope = "user"
-description = "Obsidian Sync for the vault"
-command = "%h/.local/share/mise/shims/ob sync --path %h/vault --continuous"
+description = "Obsidian Sync for the notes vault"
+command = "%h/.local/share/mise/shims/ob sync --path %h/vaults/notes --continuous"
 restart = "always"
 requires_tools = true
 
-[bootstrap.services.vault-mcp]
+[bootstrap.services.wiki-sync]
 scope = "user"
-description = "MCP server for the vault"
-command = "%h/.local/share/mise/shims/supergateway --stdio 'mcpvault %h/vault' --outputTransport streamableHttp --host 127.0.0.1 --port 27123 --logLevel none"
+description = "Obsidian Sync for the wiki vault"
+command = "%h/.local/share/mise/shims/ob sync --path %h/vaults/wiki --continuous"
+restart = "always"
+requires_tools = true
+
+[bootstrap.services.notes-mcp]
+scope = "user"
+description = "MCP server for the notes vault"
+command = "%h/.local/share/mise/shims/supergateway --stdio 'mcpvault %h/vaults/notes' --outputTransport streamableHttp --host 127.0.0.1 --port 27123 --logLevel none"
+restart = "always"
+requires_tools = true
+
+[bootstrap.services.wiki-mcp]
+scope = "user"
+description = "MCP server for the wiki vault"
+command = "%h/.local/share/mise/shims/supergateway --stdio 'mcpvault %h/vaults/wiki' --outputTransport streamableHttp --host 127.0.0.1 --port 27124 --logLevel none"
 restart = "always"
 requires_tools = true

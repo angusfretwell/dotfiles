@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#MISE description="Merge the Obsidian settings into each vault already on this machine"
+#MISE env={NOTES_VAULT="{{ vars.notes_vault }}", WIKI_VAULT="{{ vars.wiki_vault }}"}
+set -euo pipefail
+
+merge_json() {
+	local source=$1 target=$2 changed
+	changed=$(jq -n --slurpfile new "$source" --slurpfile old <(cat "$target" 2>/dev/null) '
+		(if $new[0] | type == "object" then ($old[0] // {}) * $new[0] else $new[0] end)
+		| select(. != $old[0])
+	')
+	[[ -n $changed ]] || return 0
+	mkdir -p "$(dirname "$target")"
+	printf '%s\n' "$changed" >"$target.tmp"
+	mv "$target.tmp" "$target"
+}
+
+apply_settings() {
+	local vault=$1 name=$2 layer source
+	[[ -d $vault/.obsidian ]] || return 0
+	for layer in "$MISE_CONFIG_ROOT/settings/"{shared,"$name"}; do
+		while read -r source; do
+			merge_json "$source" "$vault/.obsidian/${source#"$layer/"}"
+		done < <(find "$layer" -name '*.json')
+	done
+}
+
+apply_settings "$NOTES_VAULT" notes
+apply_settings "$WIKI_VAULT" wiki

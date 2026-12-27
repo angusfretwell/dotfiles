@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
-#MISE description="Log in to Obsidian Sync and connect the vault if needed"
+#MISE description="Log in to Obsidian Sync and connect each vault if needed"
+#MISE env={NOTES_VAULT="{{ vars.notes_vault }}", WIKI_VAULT="{{ vars.wiki_vault }}"}
 set -euo pipefail
+
+connect() {
+	local remote=$1 path=$2 password
+	if ob sync-status --path "$path" &>/dev/null; then
+		return
+	fi
+	password=$(op read "op://Workbox/Obsidian encryption/password")
+	ob sync-setup --vault "$remote" --path "$path" --password "$password"
+}
 
 if ! ob sync-list-remote &>/dev/null; then
 	ob login \
@@ -8,7 +18,5 @@ if ! ob sync-list-remote &>/dev/null; then
 		--password "$(op read "op://Workbox/Obsidian/password")"
 fi
 
-if ! ob sync-status --path "$HOME/vault" &>/dev/null; then
-	ob sync-setup --vault Vault --path "$HOME/vault" \
-		--password "$(op read "op://Workbox/Obsidian encryption/password")"
-fi
+connect Notes "$NOTES_VAULT"
+connect Wiki "$WIKI_VAULT"
