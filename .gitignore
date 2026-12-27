@@ -1,2 +1,3 @@
 .DS_Store
 *.local.toml
+conf.d/desktop/selkies-desktop.conf.lock
