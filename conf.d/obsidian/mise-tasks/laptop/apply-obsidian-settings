@@ -11,7 +11,8 @@ merge_json() {
 	')
 	[[ -n $changed ]] || return 0
 	mkdir -p "$(dirname "$target")"
-	printf '%s\n' "$changed" >"$target"
+	printf '%s\n' "$changed" >"$target.tmp"
+	mv "$target.tmp" "$target"
 }
 
 apply_settings() {
