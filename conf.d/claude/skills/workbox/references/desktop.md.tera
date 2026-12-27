@@ -1,0 +1,7 @@
+# Using the desktop
+
+Agents share a desktop on this machine, and the user watches or takes over at `https://desk.{{ vars.domain }}`. Keep browsers headless unless the task needs a visible window, a GUI app, or a site the user has signed in to.
+
+- A GUI app, a headed browser, or `agent-desktop`: prefix the command with `on-desktop`, as in `on-desktop agent-browser --session <name> --headed open <url>`.
+- An app that must keep running after your turn: `systemd-run --user --collect on-desktop <app>`.
+- A site that needs the user's login: run `desktop-chrome`, which opens the Chrome profile that keeps logins, then drive it with `agent-browser --session <name> --cdp 9222 --pin-tab`. Open your own tab with `tab new <url>`, pass the same flags on every command, and finish with `tab close`. If the site is signed out, ask the user to sign in at the desktop link.
