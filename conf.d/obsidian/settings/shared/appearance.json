@@ -1,6 +1,6 @@
 {
   "cssTheme": "Baseline",
-  "showRibbon": false,
+  "showRibbon": true,
   "showViewHeader": false,
   "baseFontSizeAction": false,
   "translucency": true,

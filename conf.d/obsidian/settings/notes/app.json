@@ -1,4 +1,5 @@
 {
+  "trashOption": "local",
   "newFileFolderPath": "Scratch",
   "attachmentFolderPath": "Attachments",
   "userIgnoreFilters": ["Archives/"]
