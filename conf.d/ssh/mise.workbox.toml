@@ -1,3 +1,6 @@
+[bootstrap.secrets]
+id_ed25519 = "ID_ED25519"
+
 [bootstrap.hooks.pre-packages]
 description = "Refuse to harden sshd without authorized keys"
 run = "test -s ~/.ssh/authorized_keys"
@@ -18,3 +21,6 @@ notify = ["ssh"]
 state = "absent"
 
 [bootstrap.services.ssh]
+
+[dotfiles]
+"~/.ssh/id_ed25519" = { source = "id_ed25519.tera", mode = "template", permissions = "0600" }
