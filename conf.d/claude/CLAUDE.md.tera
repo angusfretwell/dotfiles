@@ -1,10 +1,10 @@
 {% if os() == "linux" -%}
 ## Workbox
 
-Load the workbox skill before serving anything the user might open in a browser, exchanging files with them, making a link to send to someone else, or opening a GUI app or a visible or signed-in browser.
+The user works from other devices, so anything they need to open or receive goes through `/workbox`.
 
 {% endif -%}
-## Notes and wiki
+## Vaults
 
-- The agent wiki is at `{{ vars.wiki_vault }}`. Look up context on Angus's projects, people and past decisions there, through `/wiki`. When you learn something durable, drop it in the wiki's inbox, also through `/wiki`.
-- Angus's own notes are at `{{ vars.notes_vault }}`, in the Obsidian vault named `Notes`. Use `/notes` for them.
+- `/wiki`: `{{ vars.wiki_vault }}`
+- `/notes`: `{{ vars.notes_vault }}`, named `Notes` in Obsidian
