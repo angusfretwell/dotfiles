@@ -4,16 +4,24 @@
   "editor.lineHeight": 1.65,
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.minimap.enabled": false,
+
+  "diffEditor.renderSideBySide": false,
 
   "window.autoDetectColorScheme": true,
+  "window.commandCenter": false,
 
-  "workbench.agentsWindowButton.enabled": false,
+  "workbench.activityBar.location": "top",
+  "workbench.browser.showInTitleBar": false,
+  "workbench.preferredLightColorTheme": "Cursor Light",
+  "workbench.startupEditor": "none",
   "workbench.tree.indent": 12,
+
+  "chat.disableAIFeatures": true,
+  "chat.titleBar.openInAgentsWindow.enabled": false,
 
   "security.promptForLocalFileProtocolHandling": false,
   "security.promptForRemoteFileProtocolHandling": false,
-
-  "cursor.cpp.disabledLanguages": ["plaintext"],
 
   // Git
   "git.blame.editorDecoration.enabled": true,
@@ -39,10 +47,7 @@
   // Fallow
   "fallow.license.showStatusBar": false,
 
-  // Markdown & MDX
-  "[md]": {
-    "editor.wordWrap": "on"
-  },
+  // MDX
   "[mdx]": {
     "editor.wordWrap": "on"
   },

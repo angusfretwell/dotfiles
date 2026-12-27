@@ -4,7 +4,7 @@ export EDITOR="micro-auto"
 export MICRO_TRUECOLOR=1
 
 {% if os() == "macos" -%}
-export VISUAL="cursor -w"
+export VISUAL="code -w"
 export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home"
 export ANDROID_HOME="$HOME/Library/Android/sdk"

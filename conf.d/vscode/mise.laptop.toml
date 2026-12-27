@@ -1,0 +1,6 @@
+[bootstrap.packages]
+"brew-cask:visual-studio-code" = "latest"
+
+[dotfiles]
+"~/Library/Application Support/Code/User/settings.json/managed" = { source = "settings.jsonc", merge = true, format = "jsonc" }
+"~/Library/Application Support/Code/User/keybindings.json" = "keybindings.json"

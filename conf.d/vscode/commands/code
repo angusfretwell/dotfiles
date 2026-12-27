@@ -3,6 +3,6 @@
 
 cd ${MISE_ORIGINAL_CWD:-.}
 dir=${${1:-.}:A}
-url="cursor://vscode-remote/ssh-remote+workbox${dir// /%20}"
+url="vscode://vscode-remote/ssh-remote+workbox${dir// /%20}"
 
 rex-open $url || print -r -- $'\e]8;;'"$url"$'\e\\'"$url"$'\e]8;;\e\\'

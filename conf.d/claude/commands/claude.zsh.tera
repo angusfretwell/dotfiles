@@ -81,7 +81,7 @@ install_repo_skills() {
 	done
 	(( $#args )) || return 0
 	gum spin --show-error --title "Installing skills from $repo" -- \
-		npx --yes skills add $repo $args --yes --global --agent codex{% if os() == "macos" %} --agent cursor{% endif %}
+		npx --yes skills add $repo $args --yes --global --agent codex
 }
 
 install_skills() {

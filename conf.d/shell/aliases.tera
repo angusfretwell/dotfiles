@@ -2,9 +2,7 @@
 
 alias mcat="glow"
 
-{% if os() == "macos" -%}
-alias code=cursor
-{%- else -%}
+{% if os() == "linux" -%}
 alias code="dot workbox:code"
 alias open="dot workbox:open"
 {%- endif %}
