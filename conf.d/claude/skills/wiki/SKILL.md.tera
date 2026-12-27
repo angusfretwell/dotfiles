@@ -24,7 +24,13 @@ If a decision is already in a system of record (the implementation, an ADR, a PR
 
 ## Query
 
-Read `index.md`, then the pages it points to, and cite those pages in your answer.
+Read `index.md`, then the pages it points to, and cite those pages in your answer. In a repo, find its page by name:
+
+```bash
+grep -liE '^repos:.*<owner>/<repo>[],]' {{ vars.wiki_vault }}/Pages/*.md
+```
+
+Answer from `Pages/`. `Raw/` holds sources as they were when they were ingested, so use it only to check where a claim came from. Every claim carries a date: check the code or the tracker before you rely on one that may have changed.
 
 ## Ingest and lint
 
@@ -37,6 +43,5 @@ Both run on a schedule or when Angus asks. Read the steps before you start:
 
 Read the wiki's `AGENTS.md` before you edit a page.
 
-- **Changed facts**: rewrite the page to the current understanding, and date any fact that can go stale.
-- **Replaced decisions**: keep them, marked as superseded.
-- **Questions for Angus**: when only Angus can settle something, ask in the thread and put a `> [!question]` callout on the page until it is settled.
+- **History**: date every claim. When something changes, add a new dated claim and mark the old one superseded, leaving it as written.
+- **Questions for Angus**: ask only when sources conflict about what a page should say and nothing else settles it. Ask in the thread, and put a `> [!question]` callout on the page until it is settled.
