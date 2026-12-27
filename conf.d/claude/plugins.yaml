@@ -3,9 +3,11 @@ claudeMarketplaces:
   - max-sixty/worktrunk
   - emilkowalski/skills
   - remotion-dev/claude-code-plugin
+  - angusfretwell/skills
 claudePlugins:
   - mattpocock-skills@claude-plugins-official
   - worktrunk@worktrunk
   - emil@emilkowalski
   - remotion@remotion
+  - angus@angusfretwell
 claudeMcpServers: {}
