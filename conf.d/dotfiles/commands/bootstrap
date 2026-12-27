@@ -8,6 +8,6 @@ if [[ $(uname) == Darwin && -t 0 ]]; then
 fi
 
 with_secrets bash -c '
-	mise bootstrap --skip repos "$@" &&
-		exec mise bootstrap --only repos --skip-dirty "$@"
+	mise bootstrap --yes --skip repos "$@" &&
+		exec mise bootstrap --yes --only repos --skip-dirty "$@"
 ' dot "$@"
