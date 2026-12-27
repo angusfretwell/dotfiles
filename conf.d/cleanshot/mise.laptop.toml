@@ -1,0 +1,7 @@
+[bootstrap.packages]
+"brew-cask:cleanshot" = "latest"
+
+[bootstrap.directories."~/Screenshots"]
+
+[bootstrap.settings.macos.defaults."pl.maketheweb.cleanshotx"]
+exportPath = "/Users/angus/Screenshots"
