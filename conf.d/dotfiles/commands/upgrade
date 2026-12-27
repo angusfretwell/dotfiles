@@ -3,6 +3,7 @@ set -euo pipefail
 
 "$(dirname "$0")/update" --upgrade "$@"
 
+export MISE_IGNORED_CONFIG_PATHS="$CODE_DIR/.worktrees/*dotfiles*/**"
 mise bootstrap packages prune
 if [[ $(uname) == Darwin ]]; then
 	mise bootstrap packages prune --manager brew-cask
