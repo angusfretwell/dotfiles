@@ -18,13 +18,6 @@ From the laptop:
 dot workbox:up
 ```
 
-Then, on the workbox, sign in to Obsidian Sync and connect the vault:
-
-```bash
-ob login
-ob sync-setup --vault "<name>" --path ~/vault
-```
-
 Before replacing a workbox, run this on the old one:
 
 ```bash
@@ -42,19 +35,6 @@ To also upgrade installed packages and tools, and uninstall packages nothing dec
 ```bash
 dot upgrade
 ```
-
-## Layout
-
-Each folder in `conf.d/` is one topic, holding its config and the files it uses:
-
-- `mise.toml` applies to both machines, `mise.laptop.toml` and `mise.workbox.toml` to one.
-- `mise-tasks/{shared,laptop,workbox}/` holds bootstrap steps. One-line steps go in the config instead.
-- `commands/` holds the scripts behind `dot` commands, which the config declares as `dot:*` tasks.
-- `bin/` holds commands linked into `~/.local/bin`.
-
-A topic declares the packages and tools it needs. mise installs languages and developer tools, and Homebrew installs everything else. On the workbox, apt is for system services and desktop packages, and GitHub releases are for apps that neither packages.
-
-Languages and tools without a topic go in `config.toml`, and packages without one go in `conf.d/homebrew/`.
 
 ## License
 
