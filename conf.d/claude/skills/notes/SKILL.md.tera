@@ -1,0 +1,25 @@
+---
+name: notes
+description: Angus's own notes, in an Obsidian vault. Use to find or read something Angus has written, or when Angus asks you to create, edit, file, archive or delete a note.
+---
+
+Angus's notes are in the Obsidian vault at `{{ vars.notes_vault }}`:
+
+- `Scratch/`: daily notes (`YYYY-MM-DD.md`, from `Templates/daily-note.md`) and anything unsorted. New notes start here.
+- `Projects/`, `Areas/`, `Resources/`: filed notes, by PARA.
+- `Archives/`: finished or inactive notes.
+- `Templates/`: templates for new notes.
+- `Attachments/`: images and other files that notes embed.
+- `.trash/`: deleted notes.
+
+## Reading
+
+Read anything in the vault, whenever it helps.
+
+## Writing
+
+Write only what Angus asks for in this session. Then you may create, edit, file and archive notes.
+
+To delete a note, move its file to `.trash/`, so Angus can restore it. With the Obsidian MCP server, pass `trashMode: "local"` to `delete_note`: its default deletes the file permanently.
+
+When you want to record something that Angus didn't ask you to write, put it in the wiki with `/wiki`.

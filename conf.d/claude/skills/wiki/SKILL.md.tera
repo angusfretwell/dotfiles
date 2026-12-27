@@ -1,0 +1,42 @@
+---
+name: wiki
+description: The agent wiki, a shared memory of Angus's projects, people, organisations, processes and decisions. Use to look up context or past decisions, to capture something durable a session learned (a decision, a gotcha, a correction from Angus), or to ingest or lint the wiki.
+---
+
+The wiki is an Obsidian vault at `{{ vars.wiki_vault }}`. Agents write it and Angus reads it. It follows Karpathy's LLM wiki pattern: knowledge from raw sources is compiled into interlinked pages, so no session has to work it out again.
+
+- `AGENTS.md`: the rules for pages.
+- `index.md`: every page, grouped by type.
+- `log.md`: one line per operation.
+- `inbox/`: captures and sources waiting to be ingested.
+- `raw/`: ingested sources, kept as they arrived. Images are in `raw/assets/`.
+- `pages/`: the pages, in one flat folder. `type` in the frontmatter is project, person, organisation, concept, process, decision, source or synthesis.
+
+Passwords, tokens, keys and codes stay out of every file here: write where the secret is kept instead. Everything else may go in, personal details included.
+
+## Capture
+
+When you learn something durable, write one short file, `inbox/YYYY-MM-DD-<short-title>.md`, and go back to your task. Ingest turns it into pages later, so leave the pages alone.
+
+Write it for a reader who has none of this session's context: the fact, why it holds, and where it came from (a repo, PR, thread or link).
+
+Capture an answer worth keeping the same way, and tell Angus in your reply that you saved it.
+
+## Query
+
+Read `index.md`, then the pages it points to. Cite the pages you used in your answer.
+
+## Ingest and lint
+
+Each runs on a schedule, or when Angus asks. Read its steps before you start:
+
+- [`references/ingest.md`](references/ingest.md): turn the inbox and recently changed notes into pages.
+- [`references/lint.md`](references/lint.md): check the pages for contradictions, stale claims, orphans and missing links.
+
+## Editing pages
+
+Read `AGENTS.md` before you edit a page.
+
+- Rewrite a page to the current understanding, and date any fact that can go stale.
+- Keep a replaced decision on its page, marked as superseded, with a link to the decision that replaced it.
+- When only Angus can settle something, ask in the thread and put a `> [!question]` callout on the page. Remove the callout once it is settled.

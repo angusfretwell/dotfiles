@@ -1,6 +1,10 @@
 [dotfiles]
 "~/.config/claudes/settings.json" = "settings.json"
 "~/.config/claudes/CLAUDE.md" = { source = "CLAUDE.md.tera", mode = "template" }
+"~/.config/claudes/skills/notes/SKILL.md" = { source = "skills/notes/SKILL.md.tera", mode = "template" }
+"~/.config/claudes/skills/wiki/SKILL.md" = { source = "skills/wiki/SKILL.md.tera", mode = "template" }
+"~/.config/claudes/skills/wiki/references/ingest.md" = { source = "skills/wiki/references/ingest.md.tera", mode = "template" }
+"~/.config/claudes/skills/wiki/references/lint.md" = { source = "skills/wiki/references/lint.md.tera", mode = "template" }
 "~/.local/bin/claude-print" = "bin/claude-print"
 "~/.local/bin/commit" = "bin/commit"
 "~/.local/bin/help" = "bin/help"

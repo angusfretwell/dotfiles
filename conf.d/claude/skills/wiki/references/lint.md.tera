@@ -1,0 +1,17 @@
+# Lint
+
+Paths are relative to the wiki, `{{ vars.wiki_vault }}`. "Editing pages" in `SKILL.md` applies throughout.
+
+1. Read every page in `pages/`, and check for:
+   - pages that contradict each other
+   - claims that a newer source or page has overtaken, or whose date is too old to trust
+   - orphans: pages that no other page links to, or that `index.md` doesn't list
+   - missing links: names that have a page but aren't linked, and links to pages that don't exist
+
+2. Fix the links and `index.md` yourself.
+
+3. Correct a contradiction or stale claim when a source settles it. Otherwise it is a question for Angus.
+
+4. Add one line to `log.md` with the time, `lint`, and what you fixed and asked.
+
+The lint is done when every page has been read, and every problem is either fixed or asked about.
