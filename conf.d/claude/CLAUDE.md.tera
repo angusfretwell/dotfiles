@@ -8,3 +8,5 @@ The user works from other devices, so anything they need to open or receive goes
 
 - `/wiki`: `{{ vars.wiki_vault }}`
 - `/notes`: `{{ vars.notes_vault }}`
+
+Check `/wiki` before making a decision about the user's projects. When you learn something durable about their projects, people or decisions, capture it through `/wiki` without asking.
