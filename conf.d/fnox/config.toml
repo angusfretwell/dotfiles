@@ -12,6 +12,7 @@ PORTLESS_CA_KEY = { value = "op://Workbox/Workbox CA/workbox-ca.key" }
 REPOS = { value = "op://Workbox/Repos/notesPlain" }
 
 [profiles.laptop.secrets]
+HEX_VOCABULARY = { value = "op://Workbox/Hex Vocabulary/notesPlain" }
 
 [profiles.workbox.secrets]
 CLOUDFLARED_TOKEN = { value = "op://Workbox/Cloudflare Tunnel/credential" }
