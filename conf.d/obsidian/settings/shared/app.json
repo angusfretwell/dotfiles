@@ -3,7 +3,7 @@
   "settingsPopoutWindow": true,
   "promptDelete": false,
   "livePreview": true,
-  "showInlineTitle": true,
+  "showInlineTitle": false,
   "foldHeading": true,
   "useMarkdownLinks": false,
   "defaultViewMode": "source",
