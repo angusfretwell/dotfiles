@@ -1,3 +1,3 @@
 [tasks."dot:workbox:code"]
-description = "Print a Cursor link to a workbox directory"
+description = "Open a workbox directory in Cursor on the laptop"
 file = "commands/code"
