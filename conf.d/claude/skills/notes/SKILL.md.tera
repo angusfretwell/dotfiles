@@ -20,6 +20,8 @@ Read anything in the vault, whenever it helps.
 
 Write only what Angus asks for in this session. Then you may create, edit, file and archive notes.
 
+In `Projects/` and `Areas/`, a project or area gets its own folder when it is broad enough to expect several notes, like an employer. Otherwise it is a single loose note, so make a folder for one note only if Angus asks. A folder's main note, if it has one, shares the folder's name, so existing links keep working. Keep folders one level deep.
+
 To delete a note, move its file to `.trash/`, so Angus can restore it. With the Obsidian MCP server, pass `trashMode: "local"` to `delete_note`: its default deletes the file permanently.
 
 When you want to record something that Angus didn't ask you to write, put it in the wiki with `/wiki`.

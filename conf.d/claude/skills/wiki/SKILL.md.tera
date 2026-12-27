@@ -18,6 +18,8 @@ Passwords, tokens, keys and codes stay out of every file here: write where the s
 
 When you learn something durable, write one short file, `inbox/YYYY-MM-DD-<short-title>.md`, and go back to your task. Ingest turns it into pages later, so leave the pages alone.
 
+Skip a decision that a system of record already holds (the implementation, an ADR, a PR, a Linear issue). If it is big enough to shape the project, capture it briefly, with a link to the record.
+
 Write it for a reader who has none of this session's context: the fact, why it holds, and where it came from (a repo, PR, thread or link).
 
 Capture an answer worth keeping the same way, and tell Angus in your reply that you saved it.
