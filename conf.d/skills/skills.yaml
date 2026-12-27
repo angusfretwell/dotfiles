@@ -1,12 +1,1 @@
-skills:
-  vercel-labs/agent-browser:
-    - agent-browser
-  vercel-labs/agent-desktop:
-    - agent-desktop
-    - agent-desktop-macos
-  vercel-labs/agent-skills:
-    - web-design-guidelines
-  humanlayer/skills:
-    - show-me
-  github/gh-stack:
-    - gh-stack
+skills: {}
