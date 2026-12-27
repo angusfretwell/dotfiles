@@ -2,9 +2,12 @@
 "brew-cask:rex-app" = "latest"
 
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
+SUAutomaticallyUpdate = true
 "Workspace.appearance" = "dark"
+"Workspace.appIcon" = "shell"
 "Workspace.appIconVisibility" = "dockOnly"
 "Workspace.sshAgentChoice" = "1password"
 "Workspace.tabStyle" = "vertical"
 "Workspace.terminalFontName" = "Google Sans Code"
 "Workspace.terminalFontPointSize" = 14.0
+"rex.client.remoteControl" = true
