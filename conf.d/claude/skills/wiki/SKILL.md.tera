@@ -8,15 +8,15 @@ The wiki is an Obsidian vault at `{{ vars.wiki_vault }}`. It follows Karpathy's 
 - `AGENTS.md`: the conventions for pages.
 - `index.md`: every page, grouped by type.
 - `log.md`: one line per operation.
-- `inbox/`: captures and sources waiting to be ingested.
-- `raw/`: ingested sources, never edited. Their images are in `raw/assets/`.
-- `pages/`: the pages, in one flat folder. `type` in the frontmatter is project, person, organisation, concept, process, decision, source or synthesis.
+- `Inbox/`: captures and sources waiting to be ingested.
+- `Raw/`: ingested sources, never edited. Their images are in `Raw/Assets/`.
+- `Pages/`: the pages, in one flat folder. `type` in the frontmatter is project, person, organisation, concept, process, decision, source or synthesis.
 
 Keep secrets (passwords, tokens, keys, codes) out of every file here. Nothing else is off limits, personal details included.
 
 ## Capture
 
-When you learn something durable, write one short file, `inbox/YYYY-MM-DD-<short-title>.md`, then go back to your task and leave the pages to ingest. Ingest won't have your session, so make the file stand alone and say where the fact came from.
+When you learn something durable, write one short file, `Inbox/YYYY-MM-DD-<short-title>.md`, then go back to your task and leave the pages to ingest. Ingest won't have your session, so make the file stand alone and say where the fact came from.
 
 Capture an answer worth keeping the same way, and say in your reply that you saved it.
 
@@ -30,7 +30,7 @@ Read `index.md`, then the pages it points to, and cite those pages in your answe
 
 Both run on a schedule or when Angus asks. Read the steps before you start:
 
-- [`references/ingest.md`](references/ingest.md): nightly on the workbox, turn `inbox/` and changed notes into pages.
+- [`references/ingest.md`](references/ingest.md): nightly on the workbox, turn `Inbox/` and changed notes into pages.
 - [`references/lint.md`](references/lint.md): weekly, check the pages for contradictions, stale claims, orphans and missing links.
 
 ## Editing pages
