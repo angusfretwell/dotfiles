@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ ! " $* " =~ " "(-n|--dry-run)" " ]]; then
+	git -C "$HOME/.config/mise" pull --ff-only
+fi
+
 exec "$(dirname "$0")/bootstrap" --update "$@"
