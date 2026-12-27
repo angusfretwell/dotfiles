@@ -1,0 +1,12 @@
+{
+  "strictLineBreaks": false,
+  "settingsPopoutWindow": true,
+  "promptDelete": false,
+  "livePreview": true,
+  "showInlineTitle": true,
+  "foldHeading": true,
+  "useMarkdownLinks": false,
+  "defaultViewMode": "source",
+  "propertiesInDocument": "visible",
+  "newFileLocation": "folder"
+}

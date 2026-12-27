@@ -1,2 +1,6 @@
+[vars]
+notes_vault = "{{ env.HOME }}/Vaults/Notes"
+wiki_vault = "{{ env.HOME }}/Vaults/Wiki"
+
 [bootstrap.packages]
 "brew-cask:obsidian" = "latest"
