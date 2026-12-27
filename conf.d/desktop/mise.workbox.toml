@@ -1,6 +1,11 @@
 [tools]
 "github:selkies-project/selkies" = { version = "2.3.0", asset_pattern = "selkies-{{ version }}-x86_64-linux-gnu.tar.gz" }
 
+[tools."http:tela-icon-theme"]
+version = "2026-07-07"
+url = "https://github.com/vinceliuice/Tela-icon-theme/archive/refs/tags/{{ version }}.tar.gz"
+postinstall = '"$MISE_TOOL_INSTALL_PATH/install.sh" -d "$HOME/.local/share/icons"'
+
 [bootstrap.apt.sources.google-chrome]
 uris = "https://dl.google.com/linux/chrome/deb/"
 suites = "stable"
@@ -22,7 +27,7 @@ dpkg -s xfce4 >/dev/null 2>&1 ||
 "apt:google-chrome-stable" = "latest"
 "apt:libva-drm2" = "latest"
 "apt:orchis-gtk-theme" = "latest"
-"apt:papirus-icon-theme" = "latest"
+"apt:plank" = "latest"
 "apt:xfce4" = "latest"
 "apt:xfce4-terminal" = "latest"
 
@@ -45,6 +50,7 @@ restart = "always"
 requires_tools = true
 
 [dotfiles]
+"~/.config/autostart/plank.desktop" = "/usr/share/applications/plank.desktop"
 "~/.config/selkies/password" = { source = "password.tera", mode = "template", permissions = "0600" }
 "~/.config/user-dirs.conf" = "user-dirs.conf"
 "~/.config/user-dirs.dirs" = "user-dirs.dirs"
@@ -53,6 +59,13 @@ requires_tools = true
 "~/.local/bin/start-desktop" = "bin/start-desktop"
 "~/.local/bin/style-desktop" = "bin/style-desktop"
 "~/.local/share/applications/google-chrome.desktop" = "google-chrome.desktop"
+"~/.local/share/backgrounds/hills.jpg" = "wallpaper.jpg"
+
+[dotfiles."~/.config/systemd/user/bamfdaemon.service.d/display.conf"]
+content = """
+[Service]
+Environment=DISPLAY=:50 XAUTHORITY=%t/Xauthority
+"""
 
 [dotfiles."~/.local/share/applications/com.google.Chrome.desktop"]
 content = """

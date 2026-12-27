@@ -2,6 +2,6 @@
 set -euo pipefail
 
 exec systemd-run --user --quiet --collect on-desktop google-chrome-stable \
-	--user-data-dir="$HOME/.local/share/desktop-chrome" \
+	--class=desktop-chrome --user-data-dir="$HOME/.local/share/desktop-chrome" \
 	--remote-debugging-port=9222 --force-renderer-accessibility \
 	--no-first-run --no-default-browser-check --password-store=basic "$@"

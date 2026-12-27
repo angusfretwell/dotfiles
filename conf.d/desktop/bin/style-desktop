@@ -5,23 +5,66 @@ set_property() {
 	xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4"
 }
 
-set_color() {
-	xfconf-query -c "$1" -p "$2" -n -a -t double -s "$3" -t double -s "$4" -t double -s "$5" -t double -s 1
+set_dock() {
+	/usr/bin/gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ "$1" "$2"
 }
 
 set_property xsettings /Gdk/WindowScalingFactor int 2
 set_property xsettings /Gtk/CursorThemeSize int 48
 set_property xsettings /Gtk/FontName string "Inter 10"
 set_property xsettings /Net/ThemeName string Orchis-Dark
-set_property xsettings /Net/IconThemeName string Papirus-Dark
+set_property xsettings /Net/IconThemeName string Tela-dark
 
 set_property xfwm4 /general/theme string Default
 set_property xfwm4 /general/title_font string "Inter Semi-Bold 10"
-set_property xfwm4 /general/button_layout string "O|HMC"
+set_property xfwm4 /general/button_layout string "|HMC"
 set_property xfwm4 /general/workspace_count int 1
+set_property xfwm4 /general/show_dock_shadow bool false
+
+set_property thunar /misc-use-csd bool true
+set_property thunar /last-menubar-visible bool false
+set_property thunar /last-statusbar-visible bool false
+set_property thunar /last-icon-view-zoom-level string THUNAR_ZOOM_LEVEL_50_PERCENT
+set_property xfce4-terminal /misc-menubar-default bool false
+set_property xfce4-terminal /color-use-theme bool true
 
 backdrop=/backdrop/screen0/monitorscreen/workspace0
-set_property xfce4-desktop "$backdrop/image-style" int 0
-set_property xfce4-desktop "$backdrop/color-style" int 0
-set_color xfce4-desktop "$backdrop/rgba1" 0 0 0
+set_property xfce4-desktop "$backdrop/image-style" int 5
+set_property xfce4-desktop "$backdrop/last-image" string "$HOME/.local/share/backgrounds/hills.jpg"
 set_property xfce4-desktop /desktop-icons/style int 0
+
+xfconf-query -c xfce4-panel -p /panels -r -R
+xfconf-query -c xfce4-panel -p /plugins -r -R
+set_property xfce4-panel /configver int 2
+xfconf-query -c xfce4-panel -p /panels -n -a -t int -s 1
+set_property xfce4-panel /panels/dark-mode bool true
+set_property xfce4-panel /panels/panel-1/position string "p=6;x=0;y=0"
+set_property xfce4-panel /panels/panel-1/position-locked bool true
+set_property xfce4-panel /panels/panel-1/length double 100
+set_property xfce4-panel /panels/panel-1/size uint 20
+set_property xfce4-panel /panels/panel-1/background-style uint 1
+xfconf-query -c xfce4-panel -p /panels/panel-1/background-rgba -n -a \
+	-t double -s 1 -t double -s 1 -t double -s 1 -t double -s 0.15
+xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -n -a -t int -s 1 -t int -s 2 -t int -s 3
+set_property xfce4-panel /plugins/plugin-1 string applicationsmenu
+set_property xfce4-panel /plugins/plugin-1/show-button-title bool false
+set_property xfce4-panel /plugins/plugin-1/button-icon string start-here
+set_property xfce4-panel /plugins/plugin-2 string separator
+set_property xfce4-panel /plugins/plugin-2/expand bool true
+set_property xfce4-panel /plugins/plugin-2/style uint 0
+set_property xfce4-panel /plugins/plugin-3 string clock
+set_property xfce4-panel /plugins/plugin-3/digital-layout uint 3
+set_property xfce4-panel /plugins/plugin-3/digital-time-font string "Inter 9"
+set_property xfce4-panel /plugins/plugin-3/digital-time-format string "%a %d %b  %H:%M"
+
+dock_launchers="$HOME/.config/plank/dock1/launchers"
+mkdir -p "$dock_launchers"
+printf '[PlankDockItemPreferences]\nLauncher=file://%s\n' \
+	"$HOME/.local/share/applications/google-chrome.desktop" >"$dock_launchers/chrome.dockitem"
+printf '[PlankDockItemPreferences]\nLauncher=file://%s\n' \
+	/usr/share/applications/thunar.desktop >"$dock_launchers/files.dockitem"
+printf '[PlankDockItemPreferences]\nLauncher=file://%s\n' \
+	/usr/share/applications/xfce4-terminal.desktop >"$dock_launchers/terminal.dockitem"
+set_dock dock-items "['chrome.dockitem', 'files.dockitem', 'terminal.dockitem']"
+set_dock icon-size 36
+set_dock theme Gtk+
