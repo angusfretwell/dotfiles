@@ -163,8 +163,6 @@ sync_account() {
 			claude mcp add-json --scope user "{{ name }}" '{{ "{" }}{% for key in servers[name] | keys | sort %}"{{ key }}":{{ servers[name][key] | json_encode() | replace(from='"~/', to='"' ~ env.HOME ~ '/') }}{% if not loop.last %},{% endif %}{% endfor %}{{ "}" }}'
 		fi
 {%- endfor %}
-
-		herdr integration install claude
 	)
 }
 
