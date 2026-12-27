@@ -20,6 +20,7 @@
   "outline": false,
   "word-count": false,
   "slides": false,
+  "templates": false,
   "audio-recorder": false,
   "workspaces": false,
   "file-recovery": true,

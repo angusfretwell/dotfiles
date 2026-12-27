@@ -1,6 +1,6 @@
 ---
 name: workbox
-description: Serve pages, exchange files, create public share links, and run GUI apps and headed browsers on the workbox. Use before starting anything the user might open in a browser, saving a file for the user, asking the user for a file, making a link to send to someone else, or opening a GUI app or a visible or signed-in browser.
+description: Reach the user from the workbox. Use before serving anything they might open in a browser, exchanging files with them, making a link to send to someone else, or opening a GUI app or a visible or signed-in browser.
 ---
 
 The user works from other devices, so reach them through `{{ vars.domain }}` links. Those links open only on the user's own devices, except public `https://share.{{ vars.domain }}/…` links.
