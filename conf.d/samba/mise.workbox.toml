@@ -17,5 +17,5 @@ state = "stopped"
 enabled = false
 
 [tasks."dot:workbox:open"]
-description = "Print a Finder link to a workbox directory"
+description = "Open a URL, file or workbox directory on the laptop"
 file = "commands/open"

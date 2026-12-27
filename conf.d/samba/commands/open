@@ -1,8 +1,14 @@
 #!/bin/zsh
-#USAGE arg "[dir]" help="Directory under your home; the current one when omitted"
+#USAGE arg "[target]" help="URL, file, or directory under your home; the current directory when omitted"
 
 cd ${MISE_ORIGINAL_CWD:-.}
-dir=${${1:-.}:A}
+target=${1:-.}
+
+if [[ ! -d $target ]]; then
+	exec rex-open $target
+fi
+
+dir=${target:A}
 
 if [[ $dir != $HOME && $dir != $HOME/* ]]; then
 	echo >&2 "only paths under $HOME are shared."
@@ -11,4 +17,4 @@ fi
 
 url="smb://workbox/$USER${${dir#$HOME}// /%20}"
 
-print -r -- $'\e]8;;'"$url"$'\e\\'"$url"$'\e]8;;\e\\'
+rex-open $url || print -r -- $'\e]8;;'"$url"$'\e\\'"$url"$'\e]8;;\e\\'
