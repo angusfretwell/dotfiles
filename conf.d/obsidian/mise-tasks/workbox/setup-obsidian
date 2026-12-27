@@ -3,22 +3,12 @@
 #MISE env={NOTES_VAULT="{{ vars.notes_vault }}", WIKI_VAULT="{{ vars.wiki_vault }}"}
 set -euo pipefail
 
-unlink_previous_path() {
-	local remote=$1 id path
-	id=$(ob sync-list-remote --json | jq -r --arg name "$remote" '(.vaults + .shared)[] | select(.name == $name).id')
-	path=$(ob sync-list-local --json | jq -r --arg id "$id" '.vaults[] | select(.id == $id).path')
-	if [[ -n $path ]]; then
-		ob sync-unlink --path "$path"
-	fi
-}
-
 connect() {
 	local remote=$1 path=$2 password
 	if ob sync-status --path "$path" &>/dev/null; then
 		return
 	fi
 	password=$(op read "op://Workbox/Obsidian encryption/password")
-	unlink_previous_path "$remote"
 	ob sync-setup --vault "$remote" --path "$path" --password "$password"
 }
 
@@ -28,5 +18,5 @@ if ! ob sync-list-remote &>/dev/null; then
 		--password "$(op read "op://Workbox/Obsidian/password")"
 fi
 
-connect Vault "$NOTES_VAULT"
+connect Notes "$NOTES_VAULT"
 connect Wiki "$WIKI_VAULT"
