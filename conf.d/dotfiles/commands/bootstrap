@@ -9,5 +9,5 @@ fi
 
 with_secrets bash -c '
 	mise bootstrap --yes --skip repos "$@" &&
-		exec mise bootstrap --yes --only repos --skip-dirty "$@"
+		exec mise bootstrap --only repos --skip-dirty "$@"
 ' dot "$@"
