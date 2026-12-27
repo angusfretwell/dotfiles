@@ -1,3 +1,0 @@
-[tasks."dot:workbox:code"]
-description = "Open a workbox directory in Cursor on the laptop"
-file = "commands/code"

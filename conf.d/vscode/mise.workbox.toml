@@ -1,0 +1,3 @@
+[tasks."dot:workbox:code"]
+description = "Open a workbox directory in VS Code on the laptop"
+file = "commands/code"
