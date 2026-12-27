@@ -6,9 +6,6 @@
 "~/.local/bin/help" = "bin/help"
 "~/.local/share/dot/claude.zsh" = { source = "commands/claude.zsh.tera", mode = "template" }
 
-[task_config]
-includes = ["tasks"]
-
 [tasks."dot:claude:add"]
 description = "Add a Claude account"
 file = "commands/add"
@@ -32,3 +29,14 @@ file = "commands/rename"
 [tasks."dot:claude:sync"]
 description = "Apply the managed Claude config to accounts"
 file = "commands/sync"
+
+[tasks."shared:sync-claudes"]
+description = "Apply the managed Claude config to every account"
+depends = ["shared:install-claude", "shared:update-agent-skills"]
+sources = [
+  "{{ env.HOME }}/.config/claudes/CLAUDE.md",
+  "{{ env.HOME }}/.config/claudes/settings.json",
+  "{{ env.HOME }}/.config/claudes/skills/*/SKILL.md",
+  "{{ env.HOME }}/.local/share/dot/claude.zsh",
+]
+run = { task = "dot:claude:sync" }

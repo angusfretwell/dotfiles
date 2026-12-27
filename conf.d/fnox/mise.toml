@@ -1,2 +1,6 @@
+[tools]
+fnox = "latest"
+op = "latest"
+
 [dotfiles]
 "~/.config/fnox/config.toml" = "config.toml"

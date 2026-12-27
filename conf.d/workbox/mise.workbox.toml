@@ -10,6 +10,15 @@
 "apt:zsh" = "latest"
 "brew:unzip" = "latest"
 
+[bootstrap.users.angus]
+group = "angus"
+groups = ["docker"]
+shell = "/usr/bin/zsh"
+
+[bootstrap.users.linuxuser]
+state = "absent"
+remove_home = true
+
 [bootstrap.files."/etc/apt/apt.conf.d/20auto-upgrades"]
 content = """
 APT::Periodic::Update-Package-Lists "1";
@@ -20,25 +29,16 @@ APT::Periodic::Unattended-Upgrade "1";
 content = """
 kernel.apparmor_restrict_unprivileged_userns = 0
 """
+notify = ["systemd-sysctl"]
 
-[bootstrap.users.angus]
-group = "angus"
-groups = ["docker"]
-shell = "/usr/bin/zsh"
+[bootstrap.services.systemd-sysctl]
+enabled = false
+on_change = "restart"
 
-[bootstrap.users.linuxuser]
-state = "absent"
-remove_home = true
-
-[dotfiles."~/.config/systemd/user.conf.d/oom.conf"]
-source = "user-manager-oom.conf"
-
-[dotfiles."~/.config/environment.d/path.conf"]
-source = "user-manager-path.conf"
+[dotfiles]
+"~/.config/environment.d/path.conf" = "user-manager-path.conf"
+"~/.config/systemd/user.conf.d/oom.conf" = "user-manager-oom.conf"
 
 [tasks."dot:workbox:down"]
 description = "Back up the workbox before replacing it"
 file = "commands/down"
-
-[task_config]
-includes = ["tasks"]

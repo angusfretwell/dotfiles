@@ -1,14 +1,11 @@
-[tools."github:henrygd/beszel"]
-version = "latest"
-asset_pattern = 'beszel_linux_{{ arch(x64="amd64") }}.tar.gz'
-additional_asset_patterns = ['beszel-agent_linux_{{ arch(x64="amd64") }}.tar.gz']
-filter_bins = ["beszel", "beszel-agent"]
+[bootstrap.packages]
+"brew:beszel" = "latest"
+"brew:beszel-agent" = "latest"
 
 [bootstrap.services.beszel-hub]
 scope = "user"
 description = "Beszel hub"
-command = "%h/.local/bin/start-beszel-hub"
-requires_tools = true
+command = "/home/linuxbrew/.linuxbrew/bin/beszel serve --http 127.0.0.1:8090 --dir %h/.local/share/beszel"
 
 [bootstrap.services.beszel-agent]
 scope = "user"
@@ -19,7 +16,8 @@ requires_tools = true
 
 [dotfiles]
 "~/.local/bin/start-beszel-agent" = "bin/start-beszel-agent"
-"~/.local/bin/start-beszel-hub" = "bin/start-beszel-hub"
 
-[task_config]
-includes = ["tasks"]
+[tasks."workbox:alias-beszel"]
+description = "Alias the beszel hub in portless"
+depends = ["workbox:setup-portless"]
+run = "portless alias stats 8090 --force"

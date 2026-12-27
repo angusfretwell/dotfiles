@@ -1,2 +1,5 @@
+[tools]
+ruby = "latest"
+
 [dotfiles]
 "~/.default-gems" = "default-gems"

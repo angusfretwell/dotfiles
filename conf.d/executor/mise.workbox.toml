@@ -4,12 +4,14 @@ type = "oneshot"
 remain_after_exit = true
 environment = { PORTLESS_TLD = "{{ vars.domain }}" }
 exec_start = "%h/.local/bin/start-executor"
-exec_stop = "docker compose -f %h/.dotfiles/conf.d/executor/compose.yaml down"
+exec_stop = "docker compose -f {{ config_root }}/compose.yaml down"
 restart = "on-failure"
 restart_sec = "5s"
 
 [dotfiles]
 "~/.local/bin/start-executor" = "bin/start-executor"
 
-[task_config]
-includes = ["tasks"]
+[tasks."workbox:start-executor"]
+description = "Apply Compose changes to Executor and alias it in portless"
+depends = ["workbox:setup-portless"]
+run = ["start-executor", "portless alias exec 14400 --force"]

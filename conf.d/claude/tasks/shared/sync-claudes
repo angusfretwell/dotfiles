@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-#MISE description="Apply the managed Claude config to every account"
-#MISE dir="{{ env.HOME }}"
-#MISE depends=["shared:install-claude", "shared:update-agent-skills"]
-#MISE sources=["{{ env.HOME }}/.local/share/dot/claude.zsh", "{{ env.HOME }}/.config/claudes/settings.json", "{{ env.HOME }}/.config/claudes/CLAUDE.md", "{{ env.HOME }}/.config/claudes/skills/*/SKILL.md"]
-set -euo pipefail
-
-mise run dot:claude:sync

@@ -1,2 +1,2 @@
-[task_config]
-includes = ["tasks"]
+[tools]
+"npm:vercel" = "latest"

@@ -1,6 +1,2 @@
-[tools."npm:beeper-cli"]
-version = "latest"
-allow_low_downloads = true
-
-[task_config]
-includes = ["tasks"]
+[tools]
+"npm:beeper-cli" = { version = "latest", allow_low_downloads = true }

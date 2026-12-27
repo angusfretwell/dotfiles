@@ -1,2 +1,5 @@
+[tools]
+"npm:agent-browser" = { version = "latest", postinstall = "agent-browser install --with-deps" }
+
 [dotfiles]
 "~/.agent-browser/config.json" = "config.json"

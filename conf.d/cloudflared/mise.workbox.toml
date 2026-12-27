@@ -1,16 +1,14 @@
-[bootstrap.services.cloudflared]
-scope = "user"
-description = "Cloudflare Tunnel for public hostnames"
-command = "%h/.local/bin/start-cloudflared"
-requires_tools = true
+[bootstrap.packages]
+"brew:cloudflared" = "latest"
 
 [bootstrap.secrets]
 cloudflared_token = "CLOUDFLARED_TOKEN"
 
-[dotfiles]
-"~/.local/bin/start-cloudflared" = "bin/start-cloudflared"
+[bootstrap.services.cloudflared]
+scope = "user"
+description = "Cloudflare Tunnel for public hostnames"
+command = "/home/linuxbrew/.linuxbrew/bin/cloudflared tunnel --no-autoupdate run --token-file %h/.config/cloudflared/token"
+requires_tools = true
 
-[dotfiles."~/.config/cloudflared/token"]
-source = "token.tera"
-mode = "template"
-permissions = "0600"
+[dotfiles]
+"~/.config/cloudflared/token" = { source = "token.tera", mode = "template", permissions = "0600" }

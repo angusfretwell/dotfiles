@@ -1,8 +1,10 @@
-[tools."github:sigoden/dufs"]
-version = "latest"
+[tools]
+"github:angusfretwell/dufs-ui" = "0.2.1"
 
-[tools."github:angusfretwell/dufs-ui"]
-version = "0.2.1"
+[bootstrap.packages]
+"brew:dufs" = "latest"
+
+[bootstrap.directories."~/.local/share/dufs-links"]
 
 [bootstrap.services.dufs]
 scope = "user"
@@ -16,11 +18,14 @@ description = "dufs file server for public links"
 command = "%h/.local/bin/start-dufs-links"
 requires_tools = true
 
-[bootstrap.directories."~/.local/share/dufs-links"]
-
 [dotfiles]
 "~/.local/bin/start-dufs" = "bin/start-dufs"
 "~/.local/bin/start-dufs-links" = "bin/start-dufs-links"
+
+[tasks."workbox:alias-dufs"]
+description = "Alias the dufs server in portless"
+depends = ["workbox:setup-portless"]
+run = "portless alias files 8765 --force"
 
 [tasks."dot:share"]
 description = "Create a public link to a file or folder in ~/share"
@@ -33,6 +38,3 @@ file = "commands/list"
 [tasks."dot:share:remove"]
 description = "Remove a public link"
 file = "commands/remove"
-
-[task_config]
-includes = ["tasks"]

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#MISE description="Install missing Cursor extensions"
+#MISE sources=["{{ config_root }}/extensions.txt"]
+set -euo pipefail
+
+missing=$(comm -13 \
+	<(cursor --list-extensions | tr '[:upper:]' '[:lower:]' | sort) \
+	<(tr '[:upper:]' '[:lower:]' <"$MISE_CONFIG_ROOT/extensions.txt" | sort))
+
+for extension in $missing; do
+	cursor --install-extension "$extension"
+done
