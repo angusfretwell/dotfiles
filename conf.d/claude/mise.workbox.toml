@@ -1,2 +1,5 @@
 [dotfiles]
 "~/.config/claudes/skills/workbox/SKILL.md" = { source = "skills/workbox/SKILL.md.tera", mode = "template" }
+"~/.config/claudes/skills/workbox/references/desktop.md" = { source = "skills/workbox/references/desktop.md.tera", mode = "template" }
+"~/.config/claudes/skills/workbox/references/files.md" = { source = "skills/workbox/references/files.md.tera", mode = "template" }
+"~/.config/claudes/skills/workbox/references/servers.md" = { source = "skills/workbox/references/servers.md.tera", mode = "template" }

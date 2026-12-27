@@ -36,7 +36,7 @@ depends = ["shared:install-claude", "shared:update-agent-skills"]
 sources = [
   "{{ env.HOME }}/.config/claudes/CLAUDE.md",
   "{{ env.HOME }}/.config/claudes/settings.json",
-  "{{ env.HOME }}/.config/claudes/skills/*/SKILL.md",
+  "{{ env.HOME }}/.config/claudes/skills/**/*.md",
   "{{ env.HOME }}/.local/share/dot/claude.zsh",
 ]
 run = { task = "dot:claude:sync" }

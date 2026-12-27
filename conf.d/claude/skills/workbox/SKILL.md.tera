@@ -1,49 +1,12 @@
 ---
 name: workbox
-description: Serve pages, exchange files, create public share links, run GUI apps and headed browsers, and sign in to AWS on the workbox. Use before starting anything the user might open in a browser, saving a file for the user, asking the user for a file, making a link to send to someone else, opening a GUI app or a visible or signed-in browser, or signing in to AWS.
+description: Serve pages, exchange files, create public share links, and run GUI apps and headed browsers on the workbox. Use before starting anything the user might open in a browser, saving a file for the user, asking the user for a file, making a link to send to someone else, or opening a GUI app or a visible or signed-in browser.
 ---
 
-## Serving pages
+The user works from other devices, so reach them through `{{ vars.domain }}` links. Those links open only on the user's own devices, except public `https://share.{{ vars.domain }}/…` links.
 
-Serve anything the user might open in a browser through portless, and keep it running after you reply. On this machine portless serves `https://<name>.{{ vars.domain }}` to every device on the user's tailnet, so link that URL in place of `localhost:<port>`. Take the URL from portless's output or `portless get <name>`, since in a worktree portless prefixes the name with the branch.
+Read the reference for the task before you start it:
 
-- A project with portless config (a `"portless"` key in `package.json`, or a `portless.json`): run its dev script.
-- Anything else: `portless <name> <cmd>`. Portless passes the port in `PORT`; hand it to commands that ignore that variable: `portless <name> sh -c 'python3 -m http.server "$PORT"'`.
-- A server already listening on a fixed port, such as a Docker container: `portless alias <name> <port>`.
-
-## Exchanging files
-
-`~/share` is shared with the user's laptops, which mount it at `/Volumes/Workbox`, and dufs serves it at `https://files.{{ vars.domain }}/` to every device on the tailnet. Save files meant for the user there and give them both the laptop path and a link:
-
-- A file at `~/share/<dir>/<file>`: `/Volumes/Workbox/<dir>/<file>` and its preview link, `https://files.{{ vars.domain }}/<dir>?preview=<file>`, which opens the file inside its folder's listing.
-- A folder at `~/share/<dir>`: `/Volumes/Workbox/<dir>` and `https://files.{{ vars.domain }}/<dir>`, which opens its file listing.
-
-When you need a file from the user, ask them to put it in `/Volumes/Workbox` and read it from `~/share`.
-
-## Sharing with other people
-
-Every other link in this skill opens only on the user's own devices. When the user asks for a link that someone else can open, put the file or folder in `~/share` and create a public link:
-
-```bash
-mise run -q dot:share ~/share/<path>
-```
-
-Give the user the `https://share.{{ vars.domain }}/…` link it prints. Sharing the same path again prints the same link.
-
-- A link is public and never expires. Share the single file the user means; a folder link exposes everything in the folder, including files added later.
-- A link serves the live file. To change what it shows, edit the file in place; moving, renaming, or deleting the file breaks the link.
-- An HTML file opens at the bare link. Embed its CSS, scripts, and images, because a file link serves nothing beside the file. For a page with separate assets, name the page `index.html` and share its folder.
-- `mise run -q dot:share:list` shows every link and the file behind it.
-- `mise run -q dot:share:remove <link>` revokes a link.
-
-## Using the desktop
-
-Agents share a desktop on this machine, and the user watches or takes over at `https://desk.{{ vars.domain }}`. Keep browsers headless unless the task needs a visible window, a GUI app, or a site the user has signed in to.
-
-- A GUI app, a headed browser, or `agent-desktop`: prefix the command with `on-desktop`, as in `on-desktop agent-browser --session <name> --headed open <url>`.
-- An app that must keep running after your turn: `systemd-run --user --collect on-desktop <app>`.
-- A site that needs the user's login: run `desktop-chrome`, which opens the Chrome profile that keeps logins, then drive it with `agent-browser --session <name> --cdp 9222 --pin-tab`. Open your own tab with `tab new <url>`, pass the same flags on every command, and finish with `tab close`. If the site is signed out, ask the user to sign in at the desktop link.
-
-## Signing in to AWS
-
-The browser sign-in `aws sso login` uses by default can't reach this machine. When an AWS command fails because the SSO session has expired or is missing, run `aws sso login --use-device-code --no-browser` in the background, give the user the URL and code it prints, and wait for it to exit.
+- [`references/servers.md`](references/servers.md): running a dev server, container, or anything else the user might open in a browser.
+- [`references/files.md`](references/files.md): saving a file for the user, asking them for one, or making a public link to send to someone else.
+- [`references/desktop.md`](references/desktop.md): opening a GUI app, or a visible or signed-in browser.
