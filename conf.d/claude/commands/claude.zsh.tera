@@ -1,11 +1,8 @@
-{%- set skills_data = read_yaml(path=mise_config_dir ~ "/conf.d/skills/skills.yaml") -%}
 {%- set plugin_data = read_yaml(path=mise_config_dir ~ "/conf.d/claude/plugins.yaml") -%}
-{%- set skills = skills_data.skills -%}
 set -euo pipefail
 
 shared=$HOME/.config/claudes
 link=$HOME/.claude
-managed_skills=({% for repo in skills | keys | sort %}{% for skill in skills[repo] %} {{ skill }}{% endfor %}{% endfor %} )
 
 die() {
 	print -u2 -r -- "dot: $*"
@@ -72,62 +69,27 @@ rewrite_paths() {
 	done
 }
 
-install_repo_skills() {
-	local repo=$1 skill
-	local -a args=()
-	shift
-	for skill; do
-		[[ -f $HOME/.agents/skills/$skill/SKILL.md ]] || args+=(--skill $skill)
-	done
-	(( $#args )) || return 0
-	gum spin --show-error --title "Installing skills from $repo" -- \
-		npx --yes skills add $repo $args --yes --global --agent codex
-}
-
-install_skills() {
-{%- for repo in skills | keys | sort %}
-	install_repo_skills "{{ repo }}"{% for skill in skills[repo] %} {{ skill }}{% endfor %}
-{%- endfor %}
-}
-
-link_skill() {
-	local dir=$1 skill=$2 target=$3
-	if [[ -d $dir/skills/$skill && ! -L $dir/skills/$skill ]]; then
-		rm -rf $dir/skills/$skill
-	fi
-	ln -sfn $target $dir/skills/$skill
-}
-
 link_skills() {
 	local dir=$1 skill
 	local state=$dir/.claudes-skills
-	local -a local_skills=($shared/skills/*(N/:t))
-	local -a linked=($managed_skills $local_skills)
+	local -a skills=($shared/skills/*(N/:t))
 	mkdir -p $dir/skills
 
 	if [[ -f $state ]]; then
 		for skill in ${(f)"$(<$state)"}; do
-			if (( ! ${linked[(Ie)$skill]} )) && [[ -L $dir/skills/$skill ]]; then
+			if (( ! ${skills[(Ie)$skill]} )) && [[ -L $dir/skills/$skill ]]; then
 				rm $dir/skills/$skill
 			fi
 		done
 	fi
 
-	for skill in $managed_skills; do
-		link_skill $dir $skill ../../.agents/skills/$skill
+	for skill in $skills; do
+		if [[ -d $dir/skills/$skill && ! -L $dir/skills/$skill ]]; then
+			rm -rf $dir/skills/$skill
+		fi
+		ln -sfn $shared/skills/$skill $dir/skills/$skill
 	done
-	for skill in $local_skills; do
-		link_skill $dir $skill $shared/skills/$skill
-	done
-	print -rl -- $linked >$state
-}
-
-sync_accounts() {
-	local dir
-	install_skills
-	for dir; do
-		sync_account $dir
-	done
+	print -rl -- $skills >$state
 }
 
 sync_account() {
@@ -210,7 +172,7 @@ cmd_add() {
 	fi
 
 	mkdir $dir
-	sync_accounts $dir
+	sync_account $dir
 	if [[ ! -L $link ]]; then
 		ln -s ${dir:t} $link
 	fi
@@ -256,6 +218,7 @@ cmd_default() {
 
 cmd_sync() {
 	local -a dirs
+	local dir
 	if (( $# )); then
 		require_account $1
 		dirs=($(account_dir $1))
@@ -266,5 +229,7 @@ cmd_sync() {
 			dirs+=($link)
 		fi
 	fi
-	sync_accounts $dirs
+	for dir in $dirs; do
+		sync_account $dir
+	done
 }
