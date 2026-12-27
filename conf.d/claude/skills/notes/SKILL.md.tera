@@ -5,7 +5,7 @@ description: Angus's own notes, in Obsidian. Use to find or read something Angus
 
 Angus's notes are in the Obsidian vault at `{{ vars.notes_vault }}`:
 
-- `Scratch/`: unsorted notes, and daily notes, which are named `YYYY-MM-DD.md` and start from `Templates/daily-note.md`.
+- `Scratch/`: unsorted notes, and daily notes, which are named `YYYY-MM-DD.md`.
 - `Projects/`, `Areas/`, `Resources/`, `Archives/`: filed notes, by PARA.
 - `Templates/`: starting points for new notes.
 - `Attachments/`: files that notes embed.
