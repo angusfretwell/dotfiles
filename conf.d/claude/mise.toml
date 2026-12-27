@@ -32,7 +32,7 @@ file = "commands/sync"
 
 [tasks."shared:sync-claudes"]
 description = "Apply the managed Claude config to every account"
-depends = ["shared:install-claude", "shared:update-agent-skills"]
+depends = ["shared:install-claude"]
 sources = [
   "{{ env.HOME }}/.config/claudes/CLAUDE.md",
   "{{ env.HOME }}/.config/claudes/settings.json",

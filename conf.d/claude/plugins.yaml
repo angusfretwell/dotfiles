@@ -1,11 +1,14 @@
 claudeMarketplaces:
-  - anthropics/claude-plugins-official
-  - max-sixty/worktrunk
-  - emilkowalski/skills
-  - remotion-dev/claude-code-plugin
+  - angusfretwell/skills
 claudePlugins:
-  - mattpocock-skills@claude-plugins-official
-  - worktrunk@worktrunk
-  - emil@emilkowalski
-  - remotion@remotion
+  - angus@angusfretwell
+  - mattpocock-skills@angusfretwell
+  - emil@angusfretwell
+  - worktrunk@angusfretwell
+  - remotion@angusfretwell
+  - agent-browser@angusfretwell
+  - agent-desktop@angusfretwell
+  - web-design-guidelines@angusfretwell
+  - gh-stack@angusfretwell
+  - show-me@angusfretwell
 claudeMcpServers: {}
