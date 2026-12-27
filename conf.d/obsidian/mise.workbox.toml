@@ -1,24 +1,18 @@
 [tools]
-"github:obsidianmd/obsidian-releases" = { version = "1.15.1", asset_pattern = "obsidian-{{ version }}.tar.gz" }
+"npm:@bitbonsai/mcpvault" = "latest"
+"npm:obsidian-headless" = { version = "latest", allow_builds = ["better-sqlite3"] }
+"npm:supergateway" = "latest"
 
 [bootstrap.services.obsidian]
 scope = "user"
-description = "Obsidian on the shared desktop"
-command = "%h/.local/bin/start-obsidian"
+description = "Obsidian Sync for the vault"
+command = "%h/.local/share/mise/shims/ob sync --path %h/vault --continuous"
 restart = "always"
 requires_tools = true
 
-[vars]
-vault_dir = "{{ env.HOME }}/vault"
-
-[dotfiles]
-"~/.local/bin/open-obsidian" = "bin/open-obsidian"
-"~/.local/bin/start-obsidian" = "bin/start-obsidian"
-"~/.local/share/applications/md.obsidian.Obsidian.desktop" = "md.obsidian.Obsidian.desktop"
-"~/vault/.obsidian/community-plugins.json" = { source = "vault/workbox/community-plugins.json", mode = "copy" }
-"~/vault/.obsidian/plugins/obsidian-local-rest-api/data.json/managed" = { source = "vault/workbox/local-rest-api.json", merge = true, permissions = "0600" }
-
-[dotfile_groups.obsidian]
-root = "conf.d/obsidian/vault/shared"
-target = "~/vault/.obsidian"
-mode = "copy"
+[bootstrap.services.vault-mcp]
+scope = "user"
+description = "MCP server for the vault"
+command = "%h/.local/share/mise/shims/supergateway --stdio 'mcpvault %h/vault' --outputTransport streamableHttp --host 127.0.0.1 --port 27123 --logLevel none"
+restart = "always"
+requires_tools = true

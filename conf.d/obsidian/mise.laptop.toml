@@ -1,13 +1,2 @@
 [bootstrap.packages]
 "brew-cask:obsidian" = "latest"
-
-[vars]
-vault_dir = "{{ env.HOME }}/Vault"
-
-[dotfiles]
-"~/Vault/.obsidian/community-plugins.json" = { source = "vault/laptop/community-plugins.json", mode = "copy" }
-
-[dotfile_groups.obsidian]
-root = "conf.d/obsidian/vault/shared"
-target = "~/Vault/.obsidian"
-mode = "copy"

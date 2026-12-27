@@ -18,6 +18,13 @@ From the laptop:
 dot workbox:up
 ```
 
+Then, on the workbox, sign in to Obsidian Sync and connect the vault:
+
+```bash
+ob login
+ob sync-setup --vault "<name>" --path ~/vault
+```
+
 Before replacing a workbox, run this on the old one:
 
 ```bash
