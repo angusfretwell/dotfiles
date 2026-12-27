@@ -3,3 +3,9 @@ domain = "wbox.dev"
 
 [env]
 PORTLESS_TLD = "{{ vars.domain }}"
+
+[bootstrap.files."/etc/sysctl.d/60-unprivileged-ports.conf"]
+content = """
+net.ipv4.ip_unprivileged_port_start = 443
+"""
+notify = ["systemd-sysctl"]
