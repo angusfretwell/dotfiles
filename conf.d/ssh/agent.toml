@@ -1,0 +1,6 @@
+[[ssh-keys]]
+item = "id_ed25519"
+vault = "Workbox"
+
+[[ssh-keys]]
+vault = "Private"
