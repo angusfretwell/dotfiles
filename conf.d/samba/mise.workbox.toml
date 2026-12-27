@@ -2,12 +2,12 @@
 "apt:samba" = "latest"
 "apt:samba-vfs-modules" = "latest"
 
+[bootstrap.directories."~/share"]
+
 [bootstrap.files."/etc/samba/smb.conf"]
 source = "./smb.conf"
 template = true
 notify = ["smbd"]
-
-[bootstrap.directories."~/share"]
 
 [bootstrap.services.smbd]
 on_change = "restart"
@@ -19,6 +19,3 @@ enabled = false
 [tasks."dot:workbox:open"]
 description = "Print a Finder link to a workbox directory"
 file = "commands/open"
-
-[task_config]
-includes = ["tasks"]

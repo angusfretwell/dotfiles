@@ -1,2 +1,2 @@
 [tasks.bootstrap]
-depends = ["shared:*", "workbox:*"]
+depends = ["workbox:*"]

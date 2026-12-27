@@ -1,7 +1,5 @@
 [bootstrap.packages]
-"brew:dockutil" = "latest"
 "brew:mas" = "latest"
-"brew:pam-reattach" = "latest"
 "brew:telnet" = "latest"
 
 "brew-cask:font-blex-mono-nerd-font" = "latest"
@@ -12,7 +10,6 @@
 
 "brew-cask:1password" = "latest"
 "brew-cask:anomalyco/tap/hex" = "latest"
-"brew-cask:beeper" = "latest"
 "brew-cask:chromedriver" = "latest"
 "brew-cask:claude-duet" = "latest"
 "brew-cask:cleanshot" = "latest"

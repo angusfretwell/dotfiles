@@ -1,3 +1,6 @@
+[bootstrap.packages]
+"brew:cargo-sweep" = "latest"
+
 [bootstrap.linux.systemd.units.cargo-sweep]
 description = "Sweep stale Rust build artifacts"
 type = "oneshot"

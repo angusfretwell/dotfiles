@@ -1,5 +1,5 @@
-[task_config]
-includes = ["tasks"]
+[bootstrap.packages]
+"brew-cask:rex-app" = "latest"
 
 [bootstrap.settings.macos.defaults."com.superlogical.rex"]
 "Workspace.appearance" = "dark"

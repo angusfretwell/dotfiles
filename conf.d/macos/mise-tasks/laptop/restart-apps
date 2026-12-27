@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Restart apps that read macOS defaults at launch"
+#MISE sources=["{{ config_root }}/mise.laptop.toml"]
+set -euo pipefail
+
+for app in cfprefsd Dock Finder Mail Photos Safari SystemUIServer; do
+	killall "$app" &>/dev/null || true
+done

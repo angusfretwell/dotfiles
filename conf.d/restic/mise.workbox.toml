@@ -1,17 +1,3 @@
-[dotfiles."~/.config/restic/password"]
-source = "password.tera"
-mode = "template"
-permissions = "0600"
-
-[dotfiles."~/.config/restic/env"]
-source = "env.tera"
-mode = "template"
-permissions = "0600"
-
-[tasks."dot:workbox:backup"]
-description = "Back up T3 Code and Claude history to R2"
-file = "commands/backup"
-
 [bootstrap.secrets]
 restic_password = "RESTIC_PASSWORD"
 restic_endpoint = "RESTIC_ENDPOINT"
@@ -23,7 +9,7 @@ restic_credential = "RESTIC_CREDENTIAL"
 description = "Back up T3 Code and Claude Code history to R2"
 type = "oneshot"
 environment_file = ["%h/.config/restic/env"]
-exec_start = "ionice -c3 %h/.config/mise/conf.d/restic/commands/backup"
+exec_start = "ionice -c3 {{ config_root }}/commands/backup"
 nice = 19
 start = false
 wanted_by = []
@@ -34,5 +20,10 @@ randomized_delay_sec = "5min"
 persistent = true
 unit = "workbox-backup"
 
-[task_config]
-includes = ["tasks"]
+[dotfiles]
+"~/.config/restic/env" = { source = "env.tera", mode = "template", permissions = "0600" }
+"~/.config/restic/password" = { source = "password.tera", mode = "template", permissions = "0600" }
+
+[tasks."dot:workbox:backup"]
+description = "Back up T3 Code and Claude history to R2"
+file = "commands/backup"

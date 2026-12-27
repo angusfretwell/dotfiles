@@ -1,13 +1,12 @@
+[tools]
+"github:obsidianmd/obsidian-releases" = { version = "1.15.1", asset_pattern = "obsidian-{{ version }}.tar.gz" }
+
 [bootstrap.services.obsidian]
 scope = "user"
 description = "Obsidian on the shared desktop"
 command = "%h/.local/bin/start-obsidian"
 restart = "always"
 requires_tools = true
-
-[tools."github:obsidianmd/obsidian-releases"]
-version = "1.15.1"
-asset_pattern = "obsidian-{{ version }}.tar.gz"
 
 [vars]
 vault_dir = "{{ env.HOME }}/vault"
@@ -23,6 +22,3 @@ vault_dir = "{{ env.HOME }}/vault"
 root = "conf.d/obsidian/vault/shared"
 target = "~/vault/.obsidian"
 mode = "copy"
-
-[task_config]
-includes = ["tasks"]

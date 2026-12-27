@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="Install missing GitHub CLI extensions"
+#MISE depends=["shared:login-gh"]
+#MISE sources=["{{ config_root }}/extensions.txt"]
+set -euo pipefail
+
+missing=$(comm -13 \
+	<(gh extension list | cut -f2 | sort) \
+	<(sort "$MISE_CONFIG_ROOT/extensions.txt"))
+
+for extension in $missing; do
+	gh extension install "$extension"
+done

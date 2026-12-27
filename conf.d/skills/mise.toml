@@ -1,9 +1,10 @@
 [dotfiles]
 "~/.local/share/dot/skills-update" = { source = "commands/update.tera", mode = "template" }
 
-[task_config]
-includes = ["tasks"]
-
 [tasks."dot:skills:update"]
 description = "Update installed agent skills"
 run = "~/.local/share/dot/skills-update"
+
+[tasks."shared:update-agent-skills"]
+description = "Update installed agent skills"
+run = { task = "dot:skills:update" }

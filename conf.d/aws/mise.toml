@@ -4,7 +4,5 @@
 [bootstrap.secrets]
 aws_config = "AWS_CONFIG"
 
-[dotfiles."~/.aws/config"]
-source = "config.tera"
-mode = "template"
-permissions = "0600"
+[dotfiles]
+"~/.aws/config" = { source = "config.tera", mode = "template", permissions = "0600" }
