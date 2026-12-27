@@ -2,7 +2,7 @@
 
 Follow "Editing pages" in `SKILL.md` for every page you touch.
 
-1. Read every page in `pages/`, and list:
+1. Read every page in `Pages/`, and list:
    - **Contradictions**: pages that disagree.
    - **Stale claims**: claims that a newer source or page has overtaken, or whose date is too old to trust.
    - **Orphans**: pages that no other page links to, or that `index.md` doesn't list.
