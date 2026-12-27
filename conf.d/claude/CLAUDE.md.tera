@@ -6,4 +6,4 @@ Load the workbox skill before serving anything the user might open in a browser,
 {% endif -%}
 ## Notes and wiki
 
-Look in the agent wiki, through `/wiki`, for context on Angus's projects, people and past decisions. When a session learns something durable (a decision, a gotcha, a correction from Angus), drop it in the wiki's inbox through `/wiki`. Use `/notes` for Angus's own notes.
+Look up context on Angus's projects, people and past decisions in the agent wiki, through `/wiki`. When you learn something durable, drop it in the wiki's inbox, also through `/wiki`. Use `/notes` for Angus's own notes.

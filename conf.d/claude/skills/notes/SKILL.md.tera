@@ -1,27 +1,25 @@
 ---
 name: notes
-description: Angus's own notes, in an Obsidian vault. Use to find or read something Angus has written, or when Angus asks you to create, edit, file, archive or delete a note.
+description: Angus's own notes, in Obsidian. Use to find or read something Angus wrote, or when Angus asks you to write, file or delete a note.
 ---
 
 Angus's notes are in the Obsidian vault at `{{ vars.notes_vault }}`:
 
-- `Scratch/`: daily notes (`YYYY-MM-DD.md`, from `Templates/daily-note.md`) and anything unsorted. New notes start here.
-- `Projects/`, `Areas/`, `Resources/`: filed notes, by PARA.
-- `Archives/`: finished or inactive notes.
-- `Templates/`: templates for new notes.
-- `Attachments/`: images and other files that notes embed.
+- `Scratch/`: unsorted notes, and daily notes, which are named `YYYY-MM-DD.md` and start from `Templates/daily-note.md`.
+- `Projects/`, `Areas/`, `Resources/`, `Archives/`: filed notes, by PARA.
+- `Templates/`: starting points for new notes.
+- `Attachments/`: files that notes embed.
 - `.trash/`: deleted notes.
 
-## Reading
+Read anything here. Change notes only when Angus asks you to in this session: you may then create, edit, file and archive them. Anything you want to record on your own initiative goes in the wiki, through `/wiki`.
 
-Read anything in the vault, whenever it helps.
+## Filing
 
-## Writing
+A project or area is a single loose note in `Projects/` or `Areas/`. Give it a folder only when it is broad enough to expect several notes, like an employer, or when Angus asks for one.
 
-Write only what Angus asks for in this session. Then you may create, edit, file and archive notes.
+- If the folder has a main note, name it after the folder (`Projects/<name>/<name>.md`), so existing links keep working.
+- Keep folders one level deep: put notes in them, not more folders.
 
-In `Projects/` and `Areas/`, a project or area gets its own folder when it is broad enough to expect several notes, like an employer. Otherwise it is a single loose note, so make a folder for one note only if Angus asks. A folder's main note, if it has one, shares the folder's name, so existing links keep working. Keep folders one level deep.
+## Deleting
 
-To delete a note, move its file to `.trash/`, so Angus can restore it. With the Obsidian MCP server, pass `trashMode: "local"` to `delete_note`: its default deletes the file permanently.
-
-When you want to record something that Angus didn't ask you to write, put it in the wiki with `/wiki`.
+Delete a note only by moving it to `.trash/`. The Obsidian MCP server's `delete_note` does that when you pass `trashMode: "local"`; without it, the note is deleted permanently.
