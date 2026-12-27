@@ -1,4 +1,0 @@
-[tasks."dot:obsidian:save"]
-description = "Copy Obsidian settings changed in the app back to the dotfiles"
-file = "commands/save"
-env = { VAULT_DIR = "{{ vars.vault_dir }}" }
