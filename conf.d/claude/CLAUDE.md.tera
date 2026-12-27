@@ -7,4 +7,4 @@ The user works from other devices, so anything they need to open or receive goes
 ## Vaults
 
 - `/wiki`: `{{ vars.wiki_vault }}`
-- `/notes`: `{{ vars.notes_vault }}`, named `Notes` in Obsidian
+- `/notes`: `{{ vars.notes_vault }}`
