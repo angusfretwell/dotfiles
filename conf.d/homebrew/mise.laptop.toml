@@ -22,13 +22,10 @@
 "brew-cask:httpie-desktop" = "latest"
 "brew-cask:linear" = "latest"
 "brew-cask:markdown-preview" = "latest"
-"brew-cask:mattermost" = "latest"
 "brew-cask:notion" = "latest"
-"brew-cask:opal-composer" = "latest"
 "brew-cask:paper-design" = "latest"
 "brew-cask:pen" = "latest"
 "brew-cask:postman" = "latest"
-"brew-cask:proxyman" = "latest"
 "brew-cask:raycast" = "latest"
 "brew-cask:sf-symbols" = "latest"
 "brew-cask:signal" = "latest"
@@ -39,7 +36,6 @@
 "brew-cask:zoom" = "latest"
 
 "mas:1569813296" = "latest"  # 1Password for Safari
-"mas:1091189122" = "latest"  # Bear
 "mas:361285480" = "latest"  # Keynote
 "mas:361304891" = "latest"  # Numbers
 "mas:361309726" = "latest"  # Pages
