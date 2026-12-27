@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#MISE description="Log in to Obsidian Sync and connect the vault if needed"
+set -euo pipefail
+
+if ! ob sync-list-remote &>/dev/null; then
+	ob login \
+		--email "$(op read "op://Workbox/Obsidian/username")" \
+		--password "$(op read "op://Workbox/Obsidian/password")"
+fi
+
+if ! ob sync-status --path "$HOME/vault" &>/dev/null; then
+	ob sync-setup --vault Vault --path "$HOME/vault" \
+		--password "$(op read "op://Workbox/Obsidian encryption/password")"
+fi
