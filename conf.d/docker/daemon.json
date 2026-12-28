@@ -1,5 +1,8 @@
 {
   "ip": "127.0.0.1",
+  "default-network-opts": {
+    "bridge": { "com.docker.network.bridge.host_binding_ipv4": "127.0.0.1" }
+  },
   "log-driver": "local",
   "default-address-pools": [{ "base": "172.16.0.0/12", "size": 24 }],
   "builder": {
