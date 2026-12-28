@@ -16,6 +16,7 @@ tombi = "latest"
 [settings]
 github.credential_command = "gh auth token"
 idiomatic_version_file_enable_tools = ["go", "node", "python", "ruby"]
+minimum_release_age = "7d"
 trusted_config_paths = ["~/.config/mise"]
 
 [task_config]
