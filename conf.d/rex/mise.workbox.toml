@@ -11,5 +11,10 @@ fingerprint = "E286 36AC 7190 5C6D DE40 C1ED FAA6 B80F 6413 07A7"
 source = "./apt-preferences"
 phase = "pre-packages"
 
+[bootstrap.files."/etc/apt/apt.conf.d/52unattended-upgrades-rex"]
+content = """
+Unattended-Upgrade::Origins-Pattern:: "origin=Superlogical,label=Rex";
+"""
+
 [bootstrap.services."rex.socket"]
 scope = "user"
