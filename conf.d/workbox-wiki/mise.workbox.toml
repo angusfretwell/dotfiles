@@ -1,0 +1,13 @@
+[bootstrap.services.workbox-wiki]
+scope = "user"
+description = "Web app for the wiki vault"
+command = "%h/.local/bin/start-workbox-wiki"
+requires_tools = true
+
+[dotfiles]
+"~/.local/bin/start-workbox-wiki" = "bin/start-workbox-wiki"
+
+[tasks."workbox:alias-workbox-wiki"]
+description = "Alias the wiki in portless"
+depends = ["workbox:setup-portless"]
+run = "portless alias wiki 8770 --force"
