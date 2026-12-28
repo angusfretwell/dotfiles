@@ -8,6 +8,9 @@ owner = "root"
 group = "wheel"
 mode = "0444"
 
+[bootstrap.macos.firewall]
+state = "enabled"
+
 [bootstrap.settings.macos.keyboard]
 key_repeat = 2
 initial_key_repeat = 15
@@ -86,9 +89,9 @@ DSDontWriteNetworkStores = true
 DSDontWriteUSBStores = true
 
 [bootstrap.settings.macos.defaults."com.apple.frameworks.diskimages"]
-skip-verify = true
-skip-verify-locked = true
-skip-verify-remote = true
+skip-verify = false
+skip-verify-locked = false
+skip-verify-remote = false
 auto-open-ro-root = true
 auto-open-rw-root = true
 
