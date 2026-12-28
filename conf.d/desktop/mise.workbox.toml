@@ -20,9 +20,6 @@ fingerprint = "EB4C 1BFD 4F04 2F6D DDCC EC91 7721 F63B D38B 4796"
 "apt:libva-drm2" = "latest"
 "apt:xfce4-terminal" = "latest"
 
-[bootstrap.secrets]
-selkies_password = "SELKIES_PASSWORD"
-
 [bootstrap.files."/etc/default/google-chrome"]
 content = """
 repo_add_once="false"
@@ -40,7 +37,6 @@ requires_tools = true
 
 [dotfiles]
 "~/.config/selkies-desktop/config" = "selkies-desktop.conf"
-"~/.config/selkies/password" = { source = "password.tera", mode = "template", permissions = "0600" }
 "~/.config/user-dirs.conf" = "user-dirs.conf"
 "~/.config/user-dirs.dirs" = "user-dirs.dirs"
 "~/.local/bin/on-desktop" = "bin/on-desktop"
