@@ -28,6 +28,7 @@ for iface in lo tailscale0 docker0 br+; do
 done
 rule filter DOCKER-USER -m conntrack --ctstate NEW -j DROP
 for bridge in docker0 br+; do
+	ipt iptables filter ufw-before-input -i "$bridge" -j ACCEPT
 	for proto in udp tcp; do
 		ipt iptables mangle FORWARD -i "$bridge" -o tailscale0 -d 100.100.100.100 -p "$proto" --dport 53 -j ACCEPT
 	done

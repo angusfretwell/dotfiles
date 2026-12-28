@@ -27,6 +27,11 @@ repo_reenable_on_distupgrade="false"
 """
 phase = "pre-packages"
 
+[bootstrap.files."/etc/apt/apt.conf.d/52unattended-upgrades-chrome"]
+content = """
+Unattended-Upgrade::Origins-Pattern:: "origin=Google LLC,label=Google,archive=stable";
+"""
+
 [bootstrap.services.desktop]
 scope = "user"
 description = "Selkies desktop"

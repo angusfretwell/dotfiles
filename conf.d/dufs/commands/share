@@ -18,6 +18,7 @@ fi
 
 for link in ~/.local/share/dufs-links/*/*(N@D); do
 	if [[ ${link:A} == $target ]]; then
+		touch ${link:h}
 		link_url $link
 		exit
 	fi
