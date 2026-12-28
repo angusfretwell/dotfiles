@@ -1,5 +1,9 @@
 [bootstrap.packages]
 "brew:gh" = "latest"
 
+[bootstrap.hooks.pre-tools]
+description = "Log in to the GitHub CLI, which tools from private repos need"
+run = "{{ config_root }}/mise-tasks/shared/login-gh"
+
 [dotfiles]
 "~/.config/gh/config.yml/shared" = { source = "config.yml", merge = true }
