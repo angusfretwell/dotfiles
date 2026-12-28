@@ -1,0 +1,10 @@
+[bootstrap.packages]
+"brew-cask:google-chrome" = "latest"
+
+[dotfiles]
+"~/Library/Application Support/Google/Chrome/External Extensions/aeblfdkhhhdcdjpifhhbdiojplfjncoa.json" = { source = "web-store.json", mode = "copy" }  # 1Password
+"~/Library/Application Support/Google/Chrome/External Extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json" = { source = "web-store.json", mode = "copy" }  # Claude
+"~/Library/Application Support/Google/Chrome/External Extensions/lidfahaahiogmnlccifabccgplofocck.json" = { source = "web-store.json", mode = "copy" }  # Paper Snapshot
+"~/Library/Application Support/Google/Chrome/External Extensions/fmkadmapgofadopljbjfkapdkoienihi.json" = { source = "web-store.json", mode = "copy" }  # React Developer Tools
+"~/Library/Application Support/Google/Chrome/External Extensions/ddkjiahejlhfcafbddmgiahcphecmpfh.json" = { source = "web-store.json", mode = "copy" }  # uBlock Origin Lite
+"~/Library/Application Support/Google/Chrome/External Extensions/lahhiofdgnbcgmemekkmjnpifojdaelb.json" = { source = "web-store.json", mode = "copy" }  # Vercel
