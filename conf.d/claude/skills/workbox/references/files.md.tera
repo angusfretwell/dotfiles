@@ -1,11 +1,18 @@
 # Exchanging files
 
-`~/share` is shared with the user's laptops, which mount it at `/Volumes/Workbox`, and dufs serves it at `https://files.{{ vars.domain }}/` to every device on the tailnet. Save files meant for the user there and give them both the laptop path and a link:
+`~/share` is shared with the user's laptops, which mount it at `/Volumes/Workbox`, and dufs serves it at `https://files.{{ vars.domain }}/` to every device on the tailnet. Save files meant for the user there, in their project's folder, and give them both the laptop path and a link:
 
 - A file at `~/share/<dir>/<file>`: `/Volumes/Workbox/<dir>/<file>` and its preview link, `https://files.{{ vars.domain }}/<dir>?preview=<file>`, which opens the file inside its folder's listing.
 - A folder at `~/share/<dir>`: `/Volumes/Workbox/<dir>` and `https://files.{{ vars.domain }}/<dir>`, which opens its file listing.
 
-When you need a file from the user, ask them to put it in `/Volumes/Workbox` and read it from `~/share`.
+When you need a file from the user, ask them to put it in `/Volumes/Workbox` and read it from `~/share`. Move it into its project's folder if you keep it.
+
+## Project folders
+
+`~/share` holds one folder per project, and everything goes inside one: `~/share/<project>/<name>`.
+
+- `<project>`: run `ls ~/share` and reuse the project's folder if it has one. Otherwise create it, named after the project's repo (the repo itself, when you're in a worktree), or a short name for the work when there is no repo.
+- `<name>`: a file, or a folder when several files belong together, named for what it holds. Leave the project out of it: `dotfiles/desktop-options`, not `dotfiles/dotfiles-desktop-options`.
 
 ## Sharing with other people
 
