@@ -15,6 +15,18 @@ description = "dufs file server for public links"
 command = "%h/.local/bin/start-dufs-links"
 requires_tools = true
 
+[bootstrap.linux.systemd.units.dufs-links-expire]
+description = "Remove public links older than 30 days"
+type = "oneshot"
+exec_start = "find %h/.local/share/dufs-links -mindepth 1 -maxdepth 1 -mmin +43200 -exec rm -r {} +"
+start = false
+wanted_by = []
+
+[bootstrap.linux.systemd.units.dufs-links-expire-timer]
+on_calendar = "daily"
+persistent = true
+unit = "dufs-links-expire"
+
 [dotfiles]
 "~/.local/bin/start-dufs" = "bin/start-dufs"
 "~/.local/bin/start-dufs-links" = "bin/start-dufs-links"
