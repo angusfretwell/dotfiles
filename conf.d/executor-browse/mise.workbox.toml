@@ -1,6 +1,6 @@
 [bootstrap.services.executor-browse]
 scope = "user"
-description = "Executor Browse headless browser and sync"
-command = "%h/.local/share/mise/shims/executor-browse serve --name workbox"
+description = "Executor Browse browser and sync"
+command = "%h/.local/bin/on-desktop %h/.local/share/mise/shims/executor-browse serve --name workbox --headed"
 restart = "always"
 requires_tools = true
