@@ -1,9 +1,9 @@
-# The download has no versioned URL, so a new release fails the checksum until both values here change.
+# The URL always serves the latest release, so bump the version and checksum together.
 [tools."http:executor-browse-extension"]
 version = "0.10.6"
 url = "https://executor.sh/browse/executor-browse.zip"
 checksum = "sha256:9e57042abe35746d1f7212774395152df5967b2031443a0a51bf4cfcac880142"
-postinstall = 'mkdir -p "$HOME/.local/share" && rsync -a --delete "$MISE_TOOL_INSTALL_PATH/" "$HOME/.local/share/executor-browse-extension/"'
+postinstall = 'rsync -a --delete "$MISE_TOOL_INSTALL_PATH/" "$HOME/.local/share/executor-browse-extension/"'
 
 [bootstrap.services.executor-browse]
 scope = "user"
