@@ -1,0 +1,13 @@
+[tools."http:executor-browse"]
+version = "0.7.14"
+url = "https://executor.sh/browse/sq/{{ version }}/sq-linux-x64"
+checksum = "sha256:a06e7ed8b1ee965b3bbbf3b0cac2ba64d05fc9d2de9b608dd6fdb19d7c8db98e"
+# Upstream calls it sq, which would shadow the sq OpenPGP tool that dpkg-dev uses.
+bin = "executor-browse"
+
+[bootstrap.services.executor-browse]
+scope = "user"
+description = "Executor Browse headless browser and sync"
+command = "%h/.local/share/mise/shims/executor-browse serve --name workbox"
+restart = "always"
+requires_tools = true
