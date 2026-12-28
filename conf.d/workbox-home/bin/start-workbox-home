@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-exec bun "$(mise where github:angusfretwell/workbox-home)/server.js"
+exec bun "$(mise where github:angusfretwell/workbox-apps)/home/server.js"
