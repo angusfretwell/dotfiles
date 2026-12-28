@@ -16,9 +16,9 @@ HEX_VOCABULARY = { value = "op://Workbox/Hex Vocabulary/notesPlain" }
 
 [profiles.workbox.secrets]
 CLOUDFLARED_TOKEN = { value = "op://Workbox/Cloudflare Tunnel/credential" }
-ID_ED25519 = { value = "op://Workbox/Workbox SSH/private key?ssh-format=openssh" }
 RESTIC_PASSWORD = { value = "op://Workbox/Restic/password" }
 RESTIC_ENDPOINT = { value = "op://Workbox/Restic/endpoint" }
 RESTIC_BUCKET = { value = "op://Workbox/Restic/bucket" }
 RESTIC_USERNAME = { value = "op://Workbox/Restic/username" }
 RESTIC_CREDENTIAL = { value = "op://Workbox/Restic/credential" }
+WORKBOX_SSH_KEY = { value = "op://Workbox/Workbox SSH/private key?ssh-format=openssh" }
