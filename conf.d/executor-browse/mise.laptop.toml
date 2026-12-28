@@ -1,0 +1,10 @@
+[bootstrap.services.executor-browse]
+scope = "user"
+description = "Executor Browse sync for Chrome"
+command = "~/.local/share/mise/shims/executor-browse serve --no-browser"
+restart = "always"
+requires_tools = true
+
+[dotfiles]
+"~/.local/bin/executor-browse-native-host" = "bin/executor-browse-native-host"
+"~/Library/Application Support/Google/Chrome/NativeMessagingHosts/software.squishy.sq.json" = { source = "native-host.json.tera", mode = "template" }
