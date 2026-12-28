@@ -1,0 +1,9 @@
+[bootstrap.packages]
+"brew-cask:google-chrome" = "latest"
+
+# Chrome offers these in every profile. Deleting a line leaves the extension installed.
+# To uninstall it from every profile, set the entry to { mode = "absent" }.
+[dotfiles]
+"~/Library/Application Support/Google/Chrome/External Extensions/aeblfdkhhhdcdjpifhhbdiojplfjncoa.json" = { source = "web-store.json", mode = "copy" }  # 1Password
+"~/Library/Application Support/Google/Chrome/External Extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json" = { source = "web-store.json", mode = "copy" }  # Claude
+"~/Library/Application Support/Google/Chrome/External Extensions/lahhiofdgnbcgmemekkmjnpifojdaelb.json" = { source = "web-store.json", mode = "copy" }  # Vercel
