@@ -3,7 +3,7 @@
 version = "0.10.6"
 url = "https://executor.sh/browse/executor-browse.zip"
 checksum = "sha256:9e57042abe35746d1f7212774395152df5967b2031443a0a51bf4cfcac880142"
-postinstall = 'mkdir -p "$HOME/Applications" && rsync -a --delete "$MISE_TOOL_INSTALL_PATH/" "$HOME/Applications/Executor Browse Extension/"'
+postinstall = 'mkdir -p "$HOME/.local/share" && rsync -a --delete "$MISE_TOOL_INSTALL_PATH/" "$HOME/.local/share/executor-browse-extension/"'
 
 [bootstrap.services.executor-browse]
 scope = "user"
