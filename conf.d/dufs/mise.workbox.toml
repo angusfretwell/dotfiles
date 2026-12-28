@@ -1,5 +1,5 @@
 [tools]
-"github:angusfretwell/dufs-ui" = "0.5.0"
+"github:angusfretwell/dufs-ui" = "0.6.0"
 
 [bootstrap.packages]
 "brew:dufs" = "latest"
