@@ -1,0 +1,16 @@
+[tools]
+"github:angusfretwell/workbox-home" = "0.1.1"
+
+[bootstrap.services.workbox-home]
+scope = "user"
+description = "Home page for the workbox"
+command = "%h/.local/bin/start-workbox-home"
+requires_tools = true
+
+[dotfiles]
+"~/.local/bin/start-workbox-home" = "bin/start-workbox-home"
+
+[tasks."workbox:alias-workbox-home"]
+description = "Alias the home page in portless"
+depends = ["workbox:setup-portless"]
+run = "portless alias home 8769 --force"
