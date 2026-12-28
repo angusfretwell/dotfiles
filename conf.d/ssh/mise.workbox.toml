@@ -1,5 +1,5 @@
 [bootstrap.secrets]
-id_ed25519 = "ID_ED25519"
+workbox_ssh_key = "WORKBOX_SSH_KEY"
 
 [bootstrap.hooks.pre-packages]
 description = "Refuse to harden sshd without authorized keys"
