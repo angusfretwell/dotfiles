@@ -16,3 +16,4 @@ allow_lockout = true
 [[bootstrap.linux.firewall.rules]]
 name = "private-networks"
 source = "172.16.0.0/12"
+state = "absent"
