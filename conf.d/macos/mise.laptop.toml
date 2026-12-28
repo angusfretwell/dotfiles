@@ -69,7 +69,7 @@ NSAutomaticCapitalizationEnabled = false
 "Quit When Finished" = true
 
 [bootstrap.settings.macos.defaults."com.apple.LaunchServices"]
-LSQuarantine = false
+LSQuarantine = true
 
 [bootstrap.settings.macos.defaults."com.apple.screensaver"]
 askForPassword = 1
