@@ -2,5 +2,4 @@
 set -euo pipefail
 
 exec "$(mise where github:selkies-project/selkies)/bin/selkies" session --host --desktop \
-	--port=8768 --enable-sharing=false \
-	--basic-auth-user="$USER" --basic-auth-password-file="$HOME/.config/selkies/password"
+	--port=8768 --enable-sharing=false --enable-basic-auth=false

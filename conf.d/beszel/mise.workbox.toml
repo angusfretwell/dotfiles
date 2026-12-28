@@ -5,6 +5,7 @@
 [bootstrap.services.beszel-hub]
 scope = "user"
 description = "Beszel hub"
+environment = { AUTO_LOGIN = "angusfretwell@me.com" }
 command = "/home/linuxbrew/.linuxbrew/bin/beszel serve --http 127.0.0.1:8090 --dir %h/.local/share/beszel"
 
 [bootstrap.services.beszel-agent]
