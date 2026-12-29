@@ -7,7 +7,6 @@ dhanwanthparameswar.dhanwanths-cursor-themes
 docker.docker
 effectful-tech.effect-vscode
 esbenp.prettier-vscode
-fallow-rs.fallow-vscode
 golang.go
 hashicorp.terraform
 hverlin.mise-vscode
