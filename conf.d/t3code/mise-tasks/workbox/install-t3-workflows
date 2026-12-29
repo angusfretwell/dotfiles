@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+#MISE description="Install or update the T3 Code workflows from angusfretwell/skills"
+#MISE depends=["workbox:install-t3code"]
+set -euo pipefail
+export LC_ALL=C
+
+target=$HOME/.t3/workflows
+manifest=$target/.angusfretwell-skills
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+mkdir "$tmp/workflows"
+curl -fsSL https://github.com/angusfretwell/skills/archive/refs/heads/main.tar.gz |
+	tar -xz -C "$tmp/workflows" --strip-components=2 skills-main/workflows
+find "$tmp/workflows" -type f -printf '%P\n' | sort >"$tmp/manifest"
+
+mkdir -p "$target"
+touch "$manifest"
+
+while read -r file; do
+	if [[ -e $target/$file ]] && ! cmp -s "$tmp/workflows/$file" "$target/$file"; then
+		echo "$target/$file isn't from angusfretwell/skills: rename it, then try again" >&2
+		exit 1
+	fi
+done < <(comm -13 "$manifest" "$tmp/manifest")
+
+cp -r "$tmp/workflows/." "$target/"
+comm -23 "$manifest" "$tmp/manifest" | while read -r file; do
+	rm -f "$target/$file"
+done
+cp "$tmp/manifest" "$manifest"
