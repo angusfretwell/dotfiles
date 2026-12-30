@@ -9,6 +9,12 @@
 
 The user works from other devices, so anything they need to open or receive goes through `/workbox`.
 
+- `sudo` needs no password.
+- For a missing tool, use `npx`, `uvx` or `mise x`. Failing those, install it with `brew` or `apt`, and uninstall it when you're done. To keep a tool installed, also add it to dotfiles in a PR.
+- Other agents share this machine. Before a large build, check `nproc`, `free -h` and `/proc/pressure/{cpu,memory}`. When memory is tight, run one build at a time with fewer workers. After a memory kill, reduce workers before retrying.
+- For work that must outlive the session, use `systemd-run --user --collect -d --expand-environment=no <command>`.
+- Before debugging the machine itself (crashes, network, hardware, services), read the Workbox page in `/wiki`.
+
 {% endif -%}
 ## Vaults
 
