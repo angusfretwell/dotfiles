@@ -1,3 +1,6 @@
+[bootstrap.packages]
+"brew:sqlite-rsync" = "latest"
+
 [bootstrap.secrets]
 restic_password = "RESTIC_PASSWORD"
 restic_endpoint = "RESTIC_ENDPOINT"
