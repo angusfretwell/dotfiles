@@ -26,6 +26,12 @@ fi
 for iface in lo tailscale0 docker0 br+; do
 	rule filter DOCKER-USER -i "$iface" -j RETURN
 done
+for file in /etc/ufw/docker-ports.d/*; do
+	[ -f "$file" ] || continue
+	while IFS=/ read -r port proto; do
+		rule filter DOCKER-USER -p "$proto" -m conntrack --ctorigdstport "$port" -j RETURN
+	done <"$file"
+done
 rule filter DOCKER-USER -m conntrack --ctstate NEW -j DROP
 for bridge in docker0 br+; do
 	ipt iptables filter ufw-before-input -i "$bridge" -j ACCEPT
