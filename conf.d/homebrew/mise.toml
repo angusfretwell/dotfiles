@@ -10,7 +10,6 @@ run = '''
 "brew:curl" = "latest"
 "brew:duf" = "latest"
 "brew:eza" = "latest"
-"brew:ffmpeg" = "latest"
 "brew:fzf" = "latest"
 "brew:glow" = "latest"
 "brew:gnupg" = "latest"
