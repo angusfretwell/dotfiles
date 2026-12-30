@@ -1,0 +1,39 @@
+#!/bin/sh
+
+network_works() {
+	gateway=$(ip route show default | awk '{print $3; exit}')
+	{ [ -n "$gateway" ] && ping -c1 -W3 "$gateway" >/dev/null 2>&1; } ||
+		ping -c1 -W3 1.1.1.1 >/dev/null 2>&1 ||
+		curl -s --max-time 8 -o /dev/null https://pkgs.tailscale.com
+}
+
+tailscale_needs_restart() {
+	systemctl -q is-enabled tailscaled &&
+		! timeout 10 tailscale status --json 2>/dev/null |
+		grep -Eq '"BackendState": "(Running|NeedsLogin|NeedsMachineAuth|Stopped)"'
+}
+
+restart_tailscale() {
+	! systemctl -q is-enabled tailscaled || systemctl restart tailscaled
+}
+
+record_failure() {
+	failures=$(($(cat "/run/net-watchdog.$1" 2>/dev/null || echo 0) + 1))
+	echo "$failures" >"/run/net-watchdog.$1"
+	echo "$1 check failed ($failures)"
+}
+
+if ! network_works; then
+	record_failure network
+	[ $((failures % 2)) -ne 0 ] || netplan apply
+	[ $((failures % 4)) -ne 0 ] || restart_tailscale
+	exit 0
+fi
+rm -f /run/net-watchdog.network
+
+if ! tailscale_needs_restart; then
+	rm -f /run/net-watchdog.tailscale
+	exit 0
+fi
+record_failure tailscale
+[ $((failures % 2)) -ne 0 ] || restart_tailscale
