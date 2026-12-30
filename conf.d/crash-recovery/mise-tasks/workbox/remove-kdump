@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Remove kdump and release the memory it reserves"
+set -euo pipefail
+
+if dpkg-query --show kdump-tools &>/dev/null; then
+	sudo apt-get purge --yes kdump-tools
+	sudo update-grub
+fi
