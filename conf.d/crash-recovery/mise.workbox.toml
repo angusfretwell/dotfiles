@@ -1,0 +1,7 @@
+[bootstrap.files."/etc/sysctl.d/60-crash-recovery.conf"]
+content = """
+kernel.panic = 10
+kernel.panic_on_oops = 1
+kernel.hardlockup_panic = 1
+"""
+notify = ["systemd-sysctl"]
