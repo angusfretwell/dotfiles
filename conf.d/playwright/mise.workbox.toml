@@ -1,0 +1,2 @@
+[tools]
+"npm:playwright" = { version = "latest", postinstall = "playwright install-deps webkit" }
