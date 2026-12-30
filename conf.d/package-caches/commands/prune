@@ -1,22 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+bun_cache="$HOME/.bun/install/cache"
 status=0
 
-for major in 10 11 12; do
+for major in 10 12; do
 	mise exec "pnpm@$major" -- pnpm store prune || status=1
 done
+
 npm cache clean --force || status=1
 uv cache prune || status=1
 
-bun_cache="$HOME/.bun/install/cache"
 if [[ -d $bun_cache ]]; then
-	find "$bun_cache" -maxdepth 1 -name '*.npm' -mtime +7 -delete
-	while read -r package; do
-		if [[ -z $(find "$package" -type f -links +1 -print -quit) ]]; then
-			rm -rf "$package"
-		fi
-	done < <(find "$bun_cache" -mindepth 1 -maxdepth 2 -type d -name '*@@@*' -ctime +7 -prune)
+	find "$bun_cache" -mindepth 2 -maxdepth 3 -path '*@@@[0-9]/package.json' -links 1 -ctime +7 -printf '%h\0' |
+		xargs -0r rm -rf || status=1
 fi
 
 exit "$status"
