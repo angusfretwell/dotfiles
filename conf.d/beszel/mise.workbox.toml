@@ -2,6 +2,11 @@
 "brew:beszel" = "latest"
 "brew:beszel-agent" = "latest"
 
+[bootstrap.files."/etc/modules-load.d/nct6683.conf"]
+content = """
+nct6683
+"""
+
 [bootstrap.services.beszel-hub]
 scope = "user"
 description = "Beszel hub"
