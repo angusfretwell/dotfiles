@@ -12,7 +12,7 @@
 
 [bootstrap.users.angus]
 group = "angus"
-groups = ["docker", "render"]
+groups = ["docker", "kvm", "render"]
 shell = "/usr/bin/zsh"
 
 [bootstrap.users.linuxuser]
