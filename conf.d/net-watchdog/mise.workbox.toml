@@ -1,0 +1,31 @@
+[bootstrap.files."/usr/local/sbin/net-watchdog"]
+source = "./bin/net-watchdog"
+mode = "0755"
+
+[bootstrap.files."/etc/systemd/system/net-watchdog.service"]
+content = """
+[Unit]
+Description=Repair a lost network, then Tailscale
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/net-watchdog
+TimeoutStartSec=5min
+"""
+
+[bootstrap.files."/etc/systemd/system/net-watchdog.timer"]
+content = """
+[Unit]
+Description=Check the network every 2 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=2min
+
+[Install]
+WantedBy=timers.target
+"""
+notify = ["net-watchdog.timer"]
+
+[bootstrap.services."net-watchdog.timer"]
+on_change = "restart"
