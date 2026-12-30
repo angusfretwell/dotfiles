@@ -2,7 +2,7 @@ claudeMarketplaces:
   - angusfretwell/skills
 claudePlugins:
   - angus@angusfretwell
-  - workflows@angusfretwell
+  - workflow@angusfretwell
   - mattpocock-skills@angusfretwell
   - emil@angusfretwell
   - worktrunk@angusfretwell
