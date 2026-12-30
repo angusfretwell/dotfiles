@@ -1,0 +1,3 @@
+[tools]
+android-cli = "latest"
+java = "zulu-17"

@@ -7,7 +7,6 @@ export MICRO_TRUECOLOR=1
 export VISUAL="code -w"
 export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home"
-export ANDROID_HOME="$HOME/Library/Android/sdk"
 {% else -%}
 export VISUAL="micro-auto"
 {% endif -%}
@@ -16,6 +15,7 @@ if [[ -L $HOME/.claude ]]; then
 	export CLAUDE_CONFIG_DIR="${CLAUDE_CONFIG_DIR:-$HOME/$(readlink "$HOME/.claude")}"
 fi
 
+export ANDROID_HOME="$HOME/{{ os(macos="Library/Android/sdk", linux="Android/Sdk") }}"
 export CODE_DIR="{{ env.HOME }}/{{ os(macos="Code", linux="code") }}"
 
 if [[ $LC_SSH_USER == "$USER" ]]; then
@@ -34,6 +34,4 @@ export PATH="{{ system_brew_prefix }}/opt/libpq/bin:$PATH"
 export PATH="{{ system_brew_prefix }}/opt/mysql-client/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.bun/bin:$PATH"
-{%- if os() == "macos" %}
 export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
-{%- endif %}
