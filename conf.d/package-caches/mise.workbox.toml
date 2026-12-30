@@ -1,0 +1,13 @@
+[bootstrap.linux.systemd.units.package-cache-prune]
+description = "Prune unused packages from package manager caches"
+type = "oneshot"
+exec_start = "ionice -c3 {{ config_root }}/commands/prune"
+nice = 19
+start = false
+wanted_by = []
+
+[bootstrap.linux.systemd.units.package-cache-prune-timer]
+on_calendar = "weekly"
+randomized_delay_sec = "1h"
+persistent = true
+unit = "package-cache-prune"
