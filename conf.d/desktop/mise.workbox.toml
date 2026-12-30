@@ -35,7 +35,7 @@ Unattended-Upgrade::Origins-Pattern:: "origin=Google LLC,label=Google,archive=st
 [bootstrap.services.desktop]
 scope = "user"
 description = "Selkies desktop"
-environment = { BROWSER = "desktop-chrome", DISPLAY = ":50", SELKIES_WAYLAND = "false", SELKIES_FILE_MANAGER_PATH = "%h/share", SELKIES_UI_TITLE = "Desktop" }
+environment = { BROWSER = "desktop-chrome", DISPLAY = ":50", SELKIES_AUTO_GPU = "nvidia", SELKIES_WAYLAND = "false", SELKIES_FILE_MANAGER_PATH = "%h/share", SELKIES_UI_TITLE = "Desktop" }
 command = "%h/.local/bin/start-desktop"
 restart = "always"
 requires_tools = true
