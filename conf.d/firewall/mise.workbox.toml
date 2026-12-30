@@ -1,6 +1,8 @@
 [bootstrap.packages]
 "apt:ufw" = "latest"
 
+[bootstrap.directories."/etc/ufw/docker-ports.d"]
+
 [bootstrap.files."/etc/ufw/after.init"]
 source = "./after.init"
 mode = "0750"
