@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
 #MISE description="Install the Android SDK packages and emulator"
+#MISE env={ANDROID_HOME="{{ vars.android_home }}"}
 set -euo pipefail
 
 if [[ $(uname) == Darwin ]]; then
-	export ANDROID_HOME="$HOME/Library/Android/sdk"
 	export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home"
-else
-	export ANDROID_HOME="$HOME/Android/Sdk"
 fi
 
 if [[ ! -d $ANDROID_HOME/platform-tools || ! -d $ANDROID_HOME/emulator ||

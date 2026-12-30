@@ -1,3 +1,9 @@
+[vars]
+android_home = "{{ env.HOME }}/.local/share/android-sdk"
+
 [tools]
 android-cli = "latest"
 java = "zulu-17"
+
+[dotfiles]
+"~/.config/environment.d/android-sdk.conf" = { source = "user-manager-android-sdk.conf.tera", mode = "template" }

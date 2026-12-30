@@ -15,7 +15,7 @@ if [[ -L $HOME/.claude ]]; then
 	export CLAUDE_CONFIG_DIR="${CLAUDE_CONFIG_DIR:-$HOME/$(readlink "$HOME/.claude")}"
 fi
 
-export ANDROID_HOME="$HOME/{{ os(macos="Library/Android/sdk", linux="Android/Sdk") }}"
+export ANDROID_HOME="{{ vars.android_home }}"
 export CODE_DIR="{{ env.HOME }}/{{ os(macos="Code", linux="code") }}"
 
 if [[ $LC_SSH_USER == "$USER" ]]; then

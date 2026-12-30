@@ -1,3 +1,6 @@
+[vars]
+android_home = "{{ env.HOME }}/Library/Android/sdk"
+
 [bootstrap.packages]
 "brew-cask:android-commandlinetools" = "latest"
 "brew-cask:zulu@17" = "latest"
