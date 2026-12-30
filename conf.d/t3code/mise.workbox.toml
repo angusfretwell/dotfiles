@@ -1,3 +1,6 @@
+[bootstrap.packages]
+"brew:expect" = "latest"
+
 [dotfiles]
 "~/.config/systemd/user/t3code-.scope.d/oom.conf" = "scope-oom.conf"
 "~/.t3/userdata/settings.json/managed" = { source = "settings.json", merge = true }
