@@ -9,6 +9,7 @@ claudePlugins:
   - remotion@angusfretwell
   - agent-browser@angusfretwell
   - agent-desktop@angusfretwell
+  - agent-device@angusfretwell
   - web-design-guidelines@angusfretwell
   - gh-stack@angusfretwell
   - show-me@angusfretwell
