@@ -1,0 +1,24 @@
+[tools]
+godot = "latest"
+ttyd = "latest"
+vhs = "latest"
+
+[bootstrap.packages]
+"apt:inkscape" = "latest"
+
+"brew:d2" = "latest"
+"brew:oxipng" = "latest"
+"brew:pandoc" = "latest"
+"brew:resvg" = "latest"
+"brew:typst" = "latest"
+
+"brew-cask:font-bricolage-grotesque" = "latest"
+"brew-cask:font-caveat" = "latest"
+"brew-cask:font-fraunces" = "latest"
+"brew-cask:font-geist" = "latest"
+"brew-cask:font-geist-mono" = "latest"
+"brew-cask:font-instrument-serif" = "latest"
+"brew-cask:font-inter" = "latest"
+"brew-cask:font-jetbrains-mono" = "latest"
+"brew-cask:font-newsreader" = "latest"
+"brew-cask:font-source-serif-4" = "latest"
