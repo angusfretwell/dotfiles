@@ -9,17 +9,19 @@ elif [[ "$(t3 --version)" != *-nightly.* ]]; then
 	t3 update --channel nightly --yes
 fi
 
-expect <<'EXPECT'
-set timeout 60
-spawn t3 service protect
-expect {
-	-re {Also protect[^\n]*\(y/N\)} { send n; exp_continue }
-	-re {Apply these settings\?[^\n]*\(y/N\)} { send y; exp_continue }
-	"Protected T3 Code" {}
-	default { exit 1 }
-}
-expect eof
-EXPECT
+if [[ ! -f ~/.config/systemd/user/t3code.service.d/90-t3code-protect.conf ]]; then
+	expect <<-'EXPECT'
+		set timeout 60
+		spawn t3 service protect
+		expect {
+			-re {Also protect[^\n]*\(y/N\)} { send n; exp_continue }
+			-re {Apply these settings\?[^\n]*\(y/N\)} { send y; exp_continue }
+			"Protected T3 Code" {}
+			default { exit 1 }
+		}
+		expect eof
+	EXPECT
+fi
 
 t3 service install
 t3 connect publish
