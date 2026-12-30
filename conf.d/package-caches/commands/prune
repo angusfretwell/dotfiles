@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+bun_cache="$HOME/.bun/install/cache"
+status=0
+
+for major in 10 12; do
+	mise exec "pnpm@$major" -- pnpm store prune || status=1
+done
+
+npm cache clean --force || status=1
+uv cache prune || status=1
+
+if [[ -d $bun_cache ]]; then
+	find "$bun_cache" -mindepth 2 -maxdepth 3 -path '*@@@[0-9]/package.json' -links 1 -ctime +7 -printf '%h\0' |
+		xargs -0r rm -rf || status=1
+fi
+
+exit "$status"

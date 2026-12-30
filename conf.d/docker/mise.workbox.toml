@@ -29,9 +29,9 @@ notify = ["systemd-sysctl"]
 on_change = "restart"
 
 [bootstrap.linux.systemd.units.docker-prune]
-description = "Prune unused Docker images and networks"
+description = "Prune unused Docker images, networks and anonymous volumes"
 type = "oneshot"
-exec_start = "ionice -c3 sh -c 'docker image prune -af --filter until=168h; docker network prune -f --filter until=24h'"
+exec_start = "ionice -c3 sh -c 'docker image prune -af --filter until=168h; docker network prune -f --filter until=24h; docker volume prune -f'"
 nice = 19
 start = false
 wanted_by = []
