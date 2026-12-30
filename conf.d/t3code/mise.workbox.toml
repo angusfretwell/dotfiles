@@ -1,5 +1,6 @@
 [dotfiles]
 "~/.config/systemd/user/t3code-.scope.d/oom.conf" = "scope-oom.conf"
+"~/.t3/userdata/settings.json/managed" = { source = "settings.json", merge = true }
 
 [tasks."dot:t3:pair"]
 description = "Create a T3 Code pairing link and QR code"
