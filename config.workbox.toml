@@ -1,2 +1,7 @@
+[tools]
+godot = "latest"
+ttyd = "latest"
+vhs = "latest"
+
 [tasks.bootstrap]
 depends = ["workbox:*"]
