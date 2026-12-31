@@ -1,8 +1,3 @@
-[tools]
-godot = "latest"
-ttyd = "latest"
-vhs = "latest"
-
 [bootstrap.packages]
 "apt:inkscape" = "latest"
 
